@@ -11,4 +11,4 @@
 | 13 | [Интеграл второго рода. Формула Остроградского — Гаусса](13.pdf) | [TeX](13.tex) |
 | 14 | [Формула Остроградского — Гаусса. Пример вычисления интеграла](14.pdf) | [TeX](14.tex) |
 
-[Сообщить об ошибке](https://github.com/HaligHealm/MEPhI-Lectures-Public/issues/new?template=correction.yml)
+[Сообщить об ошибке](https://github.com/HaligHealm/LaPlas-Students-Library/issues/new?template=correction.yml)

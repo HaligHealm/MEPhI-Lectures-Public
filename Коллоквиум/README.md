@@ -32,4 +32,4 @@
 
 Исходники по рядам · [Конспект](Конспект.tex) · [Ответы 1–5](Ответы.tex)
 
-[Сообщить об ошибке](https://github.com/HaligHealm/MEPhI-Lectures-Public/issues/new?template=correction.yml)
+[Сообщить об ошибке](https://github.com/HaligHealm/LaPlas-Students-Library/issues/new?template=correction.yml)

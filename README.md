@@ -16,9 +16,11 @@
 
 В скачанном файле можно переходить между билетами, открывать оглавление и алфавитный указатель. Номер листа вверху возвращает к началу билета.
 
+Другие предметы · [ОДУ](ОДУ/README.md)
+
 ## Как помочь
 
-[Сообщить об ошибке](https://github.com/HaligHealm/MEPhI-Lectures-Public/issues/new?template=correction.yml) · [Предложить материал](https://github.com/HaligHealm/MEPhI-Lectures-Public/issues/new?template=material.yml) · [Как внести правку](CONTRIBUTING.md)
+[Сообщить об ошибке](https://github.com/HaligHealm/LaPlas-Students-Library/issues/new?template=correction.yml) · [Предложить материал](https://github.com/HaligHealm/LaPlas-Students-Library/issues/new?template=material.yml) · [Как внести правку](CONTRIBUTING.md)
 
 Подборка неофициальная. Знак † отмечает пояснения редактора.
 

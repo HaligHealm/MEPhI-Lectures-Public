@@ -44,4 +44,4 @@
 |---|---|---|
 | 36 | [Ряд Фурье. Интеграл Дирихле и поточечная сходимость](36.pdf) | [TeX](36.tex) |
 
-[Сообщить об ошибке](https://github.com/HaligHealm/MEPhI-Lectures-Public/issues/new?template=correction.yml)
+[Сообщить об ошибке](https://github.com/HaligHealm/LaPlas-Students-Library/issues/new?template=correction.yml)

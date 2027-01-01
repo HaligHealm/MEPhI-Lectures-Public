@@ -1,0 +1,535 @@
+% !TeX program = xelatex
+% ОДУ. Лекция 4, с. 7–12. Лекция 5, с. 1–2 (до уравнения Риккати).
+% Лекция 6, с. 4–6 (от уравнения Лагранжа, общие страницы с билетом 15).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 13. Линейные уравнения первого порядка. Уравнения Бернулли, Лагранжа и Клеро}}
+\begin{document}
+\lectureinfo{ОДУ}{Билет 13}{Линейные уравнения. Уравнения Бернулли, Лагранжа и Клеро}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\mathspacing{4pt}\setlength{\jot}{2pt}
+\smallskip
+% Лекция 4
+% PAGE 7
+\section{Линейные уравнения первого порядка}
+Уравнение первого порядка называют \emph{линейным}, если его можно записать в виде
+\begin{equation}
+ y'+a(x)y=b(x),\qquad a,b\in C(I),\qquad I=\langle a,b\rangle.
+ \tag{1}\label{linear}
+\end{equation}
+Для $y'=f(x,y)=-a(x)y+b(x)$ имеем $f'_y=-a(x)$. На каждом отрезке внутри $I$
+эта производная ограничена, поэтому решение задачи Коши локально единственно.
+Получим формулу, которая даст решение на всём $I$.
+
+% PAGE 8
+\subsection{Однородное уравнение}
+\begin{equation}
+ y'+a(x)y=0.\tag{2}\label{hom}
+\end{equation}
+Если $u(x)$ и $v(x)$ --- два решения \eqref{hom}, то их линейная комбинация
+$\alpha u(x)+\beta v(x)$ --- тоже решение \eqref{hom}.
+
+Если $y_*$ --- частное решение \eqref{linear}, то для любого другого решения $y$
+вычитание уравнений даёт $(y-y_*)'+a(x)(y-y_*)=0$. Обратно, прибавляя
+к $y_*$ любое решение \eqref{hom}, получаем решение \eqref{linear}.
+
+Зафиксируем $x_0\in I$ и обозначим $A(x)=\int_{x_0}^x a(t)\,dt$.
+В \eqref{hom} при $y\ne0$ разделим переменные
+\[
+ \frac{dy}{y}=-a(x)\,dx,\qquad \ln|y|=-A(x)+C_1,\qquad y=Ce^{-A(x)}.
+\]
+При $C=0$ формула включает и нулевое решение.
+
+\stephead{1}{Метод вариации постоянной (метод Лагранжа)}
+Множитель $e^{-A(x)}$ уже решает \eqref{hom}. Если заменить $C$ функцией $C(x)$,
+то в левой части \eqref{linear} останется лишь слагаемое с $C'$. Подставим $y=C(x)e^{-A(x)}$
+\[
+ C'e^{-A}+\underbrace{C e^{-A}(-a)+aCe^{-A}}_{0}=b,\qquad
+ C'e^{-A}=b,\qquad C'=b e^{A}.\text{\textsuperscript{\textcolor{accent}{\dag1}}}
+\]
+Интегрируя, получаем $C(x)=\varphi(x)+C$, где $\varphi(x)=\int_{x_0}^x b(t)e^{A(t)}\,dt$.
+Значит, общее решение имеет вид
+\[
+ \keyformula{y(x)=\underbrace{\varphi(x)e^{-A(x)}}_{\text{частное решение (1)}}
+ +\underbrace{Ce^{-A(x)}}_{\text{общее решение (2)}}}.
+\]
+\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag1\ \textbf{Комментарий к рукописи.}}
+На с.~8 в формуле для $C'$ записано $b(x)e^{-\int a(x)\,dx}$.
+При делении на $e^{-\int a(x)\,dx}$ знак в показателе меняется.
+\end{minipage}
+
+\newpage
+% PAGE 9
+\mathspacing{4pt}\setlength{\jot}{2pt}
+\stephead{Пример 4}{Вариация постоянной}
+\[
+ xy'-2y=2x^4,\qquad
+ y'\underbrace{{}-\frac2x}_{a(x)}y=\underbrace{2x^3}_{b(x)},\qquad x\ne0.
+\]
+$1)$ Решаем однородное уравнение $y'+a(x)y=0$
+\[
+ \int\frac{dy}{y}=\int\frac2x\,dx,\qquad
+ \ln|y|=\ln|x^2|+C_1,\qquad y=Cx^2.
+\]
+$2)$ Положим $y=C(x)x^2$. Тогда
+\begin{align*}
+ C'(x)x^2+C(x)\cdot2x-\frac2x C(x)x^2&=2x^3,\\
+ C'(x)&=2x,\\
+ C(x)&=\int 2x\,dx=x^2+C.
+\end{align*}
+\[
+ y=(x^2+C)x^2=\underbrace{x^4}_{\text{частное решение}}
+ +\underbrace{Cx^2}_{\text{общее решение однородного уравнения}}.
+\]
+\noindent\textcolor{accent}{\textbf{Ответ.}} $y=x^4+Cx^2$.
+
+\stephead{2}{Метод Бернулли}
+Ищем решение $y=u(x)v(x)$. Один множитель можно выбрать так, чтобы
+уравнение для второго содержало только его производную
+\[
+ u'(x)v(x)+\underbrace{u(x)v'(x)+a(x)u(x)v(x)}_{\text{хотим обратить в нуль}}=b(x).
+\]
+% PAGE 10
+Выберем $v(x)=v_0(x)$ так, чтобы
+\[
+ u(x)[v'(x)+a(x)v(x)]=0,\qquad v_0'(x)+a(x)v_0(x)=0.
+\]
+Берём $v_0$ без нулей. Тогда из $u'(x)v_0(x)=b(x)$ находим $u(x)$ и получаем $y=u(x)v_0(x)$.
+
+При $v_0=e^{-A}$ функция $u$ совпадает с переменной $C(x)$ из первого метода.
+
+\stephead{Пример $4^*$}{То же уравнение методом Бернулли}
+\[
+ xy'-2y=2x^4,\qquad y'-\frac2x y=2x^3,\qquad y=u(x)v(x).
+\]
+\begin{equation}
+ u'(x)v(x)+u(x)v'(x)-\frac2x u(x)v(x)=2x^3.\tag{*}\label{product}
+\end{equation}
+Чтобы $u(x)[v'(x)-\frac2x v(x)]=0$ при любом $u$, приравняем к нулю скобку
+\[
+ \int\frac{dv}{v}=\int\frac{2\,dx}{x},\qquad v=Cx^2.
+\]
+Возьмём $v_0=x^2$ и подставим в \eqref{product}
+\[
+ u'(x)x^2=2x^3,\qquad u'(x)=2x,\qquad u(x)=x^2+C.
+\]
+\noindent\textcolor{accent}{\textbf{Ответ.}} $y=(x^2+C)x^2$.
+% PAGE 11
+Если частное решение $x^4$ угадано и проверено, остаётся прибавить $Cx^2$.
+На контрольной работе преподаватель просит показать ход решения.
+Оба вывода относятся к промежуткам $x>0$ и $x<0$. В точке $x=0$
+исходное уравнение требует $y(0)=0$ и допускает разные $C$ по обе стороны нуля.\textsuperscript{\textcolor{accent}{\dag2}}
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag2\ \textbf{Комментарий к рукописи.}} На с.~9 исключено $x=0$. При продолжении через нуль обе ветви $x^4+Cx^2$ имеют там одинаковые значение и производную, равные нулю.
+\end{minipage}
+
+
+\newpage
+\section{Уравнение Бернулли}
+В \emph{уравнении Бернулли} правая часть содержит степень неизвестной функции
+\[
+ \keyformula{y'+a(x)y=b(x)y^m},\qquad m=\mathrm{const},\qquad a,b\in C(I).
+\]
+При $m=0$ получаем \eqref{linear}, при $m=1$ --- однородное уравнение
+$y'+(a-b)y=0$. Пусть $m\ne0,1$. Если $m>0$, сразу отметим решение $y=0$.
+
+На промежутке, где $y\ne0$ и степени определены, разделим уравнение на $y^m$.
+Тогда справа останется функция $x$, а слева появится степень, производная
+которой пропорциональна первому слагаемому\textsuperscript{\textcolor{accent}{\dag3}}
+\[
+ \frac{y'}{y^m}+a(x)y^{1-m}=b(x),\qquad
+ z=y^{1-m}=\frac1{y^{m-1}},\qquad z'=-\frac{m-1}{y^m}y'.
+\]
+Заменяя $y'/y^m$ на $z'/(1-m)$, получаем линейное уравнение
+\[
+ \keyformula{\frac{1}{1-m}z'+a(x)z=b(x)}.
+\]
+Решаем его и из $y^{1-m}=z(x)$ восстанавливаем все допустимые вещественные ветви.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag3\ \textbf{Комментарий к рукописи.}} На с.~11 не оговорены ограничения $m\ne1$, $y\ne0$. В точках, где $y$ обращается в нуль, возможные продолжения проверяют в исходном уравнении. При $0<m<1$ единственность там может нарушаться.
+\end{minipage}
+
+\stephead{Пример 5}{Сведение к линейному уравнению}
+\[
+ xy'+2y+x^5y^3e^x=0.
+\]
+Здесь $m=3$. При $x\ne0$, $y\ne0$ разделим на $xy^3$
+\[
+ \frac{y'}{y^3}+\frac{2}{xy^2}+x^4e^x=0.
+\]
+Пусть $z=\dfrac1{y^2}$, тогда $z'=-\dfrac{2y'}{y^3}$ и
+\[
+ -\frac12z'+\frac{2z}{x}+x^4e^x=0.
+\]
+$1)$ Решаем однородное уравнение
+\[
+ \frac{dz}{z}=\frac{4\,dx}{x},\qquad z=Cx^4.
+\]
+$2)$ Положим $z=C(x)x^4$. Подставляем
+\begin{align*}
+ -\frac12\bigl[C'(x)x^4+4C(x)x^3\bigr]+\frac2x C(x)x^4+x^4e^x&=0,\\
+ C'(x)x^4&=2x^4e^x,\\
+ C(x)&=2e^x+C.
+\end{align*}
+% PAGE 12
+\[
+ z=(2e^x+C)x^4,\qquad \frac1{y^2}=(2e^x+C)x^4.
+\]
+Левая часть положительна, поэтому требуется $2e^x+C>0$. При делении
+потеряно решение $y=0$, которое удовлетворяет исходному уравнению.
+\[
+ \keyformula{y=\pm\frac1{x^2\sqrt{2e^x+C}}\quad(x\ne0,\ 2e^x+C>0)
+ \qquad\text{или}\qquad y\equiv0}.
+\]
+
+\newpage
+% Лекция 5
+% PAGE 1
+\section{Линейное уравнение в симметрической форме}
+\stephead{1}{Задача Коши}
+При $a,b\in C(I)$ задача Коши $y'+a(x)y=b(x)$, $y(x_0)=y_0$, $x_0\in I$,
+имеет единственное решение. Действительно, в формуле из \S\,1 обе первообразные
+$A$ и $\varphi$ равны нулю при $x=x_0$. Поэтому $C=y_0$ и
+\[
+ \keyformula{y(x)=e^{-A(x)}\left(y_0+\int_{x_0}^{x} b(t)e^{A(t)}\,dt\right)},\qquad x\in I.
+\]
+\noindent\begin{minipage}{.69\linewidth}
+Для общего уравнения $y'=f(x,y)$ условия
+\[
+ f\in C(D),\qquad |f'_y(x,y)|<M
+\]
+дают локальное существование и единственность в окрестности
+начальной точки внутри $D$. В линейном случае $f'_y=-a(x)$,
+а явная формула выше определена на всём промежутке непрерывности коэффициентов.
+\end{minipage}\hfill
+\begin{minipage}{.26\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,scale=.84]
+\draw (0,0) .. controls (-.55,.65) and (.2,3.2) .. (.78,3.38)
+ .. controls (1.55,3.62) and (2.24,3.45) .. (2.18,2.7)
+ .. controls (2.12,1.71) and (2.87,1.16) .. (2.17,.43)
+ .. controls (1.51,-.28) and (.64,-.71) .. cycle;
+\node at (1.67,2.91) {$D$};
+\draw[<->,accent,thick] (.4,.6) node[below]{$a$}--(1.63,.6) node[below]{$b$};
+\end{tikzpicture}
+\end{minipage}
+
+\stephead{2}{Переменные равноправны}
+Запись $dy=(-a(x)y+b(x))\,dx$ позволяет рассматривать кривую и как график $y(x)$,
+и, где возможно, как график $x(y)$. Выбираем ту зависимую переменную,
+относительно которой уравнение линейно.
+\stephead{Пример 1}{Выбор зависимой переменной}
+\[
+ y^2\,dx+(x+e^{2/y})\,dy=0,\qquad
+ y'=-\frac{y^2}{x+e^{2/y}}.
+\]
+Формула для $y'$ имеет смысл при $x+e^{2/y}\ne0$ и нелинейна по $y$.
+Зато $x$ входит в исходное уравнение в первой степени. Обозначим $\dot x=dx/dy$.
+Тогда $\dot x y^2+x=-e^{2/y}$\textsuperscript{\textcolor{accent}{\dag4}}.
+% PAGE 2
+\[
+ \dot x=\frac{dx}{dy}=-\frac{x+e^{2/y}}{y^2}=-\frac{x}{y^2}-\frac{e^{2/y}}{y^2},
+ \qquad \dot x+\frac{x}{y^2}=-\frac{e^{2/y}}{y^2}.
+\]
+Получили линейное уравнение. Значение $y=0$ исключено уже в исходной записи из-за $e^{2/y}$.
+
+$1)$ Решаем однородное уравнение
+\[
+ \frac{dx}{dy}=-\frac{x}{y^2},\qquad \frac{dx}{x}=-\frac{dy}{y^2},\qquad
+ \ln|x|=\frac1y+C_1,\qquad x=Ce^{1/y}.
+\]
+$2)$ Подставим $x=C(y)e^{1/y}$ в неоднородное уравнение
+\begin{align*}
+ \dot C(y)e^{1/y}+C(y)e^{1/y}\left(-\frac1{y^2}\right)+\frac1{y^2}C(y)e^{1/y}
+ &=-\frac1{y^2}e^{2/y},\\
+ \dot C(y)&=-\frac1{y^2}e^{1/y},\\
+ dC&=-\frac1{y^2}e^{1/y}\,dy=e^{1/y}\,d\left(\frac1y\right),\\
+ C(y)&=e^{1/y}+C.
+\end{align*}
+\[
+ \text{Ответ.}\qquad \keyformula{x=e^{2/y}+Ce^{1/y}}.
+\]
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag4\ \textbf{Комментарий к рукописи.}}
+Внизу с.~1 записано $\dot x y^2+x=e^{2/y}$. Знак минус восстановлен по исходному уравнению и первой строке с.~2.
+\end{minipage}
+
+\newpage
+% Лекция 6
+% PAGE 4
+\section{Уравнение Лагранжа}
+\emph{Уравнение Лагранжа} разрешено относительно $y$ и линейно по $x$ при
+фиксированной производной
+\[
+ \keyformula{y=xf(y')+\varphi(y')},\qquad f,\varphi\in C^1,\quad f(p)\not\equiv p.
+\]
+В предыдущем примере линейное уравнение получилось для $x(y)$.
+Здесь роль независимой переменной удобно отвести наклону $p=y'$.
+Действительно, $y$ уже выражен через $x,p$, а соотношение $dy=p\,dx$
+позволит исключить $y$.
+
+\stephead{1}{Постоянный наклон}
+Если $p=c$, то $y=xf(c)+\varphi(c)$ --- прямая с производной $f(c)$.
+Следовательно, проверяем все корни уравнения\textsuperscript{\textcolor{accent}{\dag5}}
+\[
+ \keyformula{c=f(c)\quad\Longrightarrow\quad y=cx+\varphi(c)}.
+\]
+
+\stephead{2}{Переменный наклон}
+Дифференцируем $y=xf(p)+\varphi(p)$ и собираем члены с $dx$
+\begin{align*}
+ p\,dx=dy&=f(p)\,dx+xf'(p)\,dp+\varphi'(p)\,dp,\\
+ (p-f(p))\,dx-xf'(p)\,dp&=\varphi'(p)\,dp.
+\end{align*}
+Там, где $p$ служит параметром и $p-f(p)\ne0$, делим на $dp$ и получаем
+линейное уравнение для $x(p)$
+\[
+ \keyformula{(p-f(p))\frac{dx}{dp}-f'(p)x=\varphi'(p)},\qquad
+ y(p)=x(p)f(p)+\varphi(p).
+\]
+На участках с $dx/dp\ne0$ эта пара задаёт график $y(x)$.
+Действительно, выведенное уравнение обеспечивает $dy/dp=p\,dx/dp$,
+так что $dy/dx=p$. В исключённых точках продолжение проверяем отдельно.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag5\ \textbf{Комментарий к рукописи.}} На с.~4 лекции 6 случай постоянного наклона разобран в примере. Общая проверка вынесена до деления на $dp$, при котором теряются все такие прямые.
+\end{minipage}
+
+\stephead{Пример}{Уравнение Лагранжа}
+\begin{align*}
+ y&=2xy'-(y')^2=2xp-p^2,\\
+ p\,dx=dy&=2x\,dp+2p\,dx-2p\,dp,\\
+ px'_p+2x&=2p.
+\end{align*}
+Условие $c=2c$ даёт только $c=0$, значит, $y=0$. При $p\ne0$ имеем
+\[
+ x'_p+\frac2p x=2,\qquad \frac{dx}{x}=-\frac{2\,dp}{p}
+ \quad\text{для однородного уравнения}.
+\]
+Из $x=C/p^2$ вариацией постоянной получаем $x=C(p)/p^2$. Тогда
+\[
+ \frac{C'(p)}{p^2}-\frac{2C(p)}{p^3}+\frac{2C(p)}{p\cdot p^2}=2,
+ \qquad C'(p)=2p^2,\qquad C(p)=\frac23p^3+C.
+\]
+\[
+ \keyformula{\begin{cases}
+ x=\dfrac23p+\dfrac{C}{p^2},\\[4pt]
+ y=2\left(\dfrac23p+\dfrac{C}{p^2}\right)p-p^2=\dfrac{p^2}{3}+\dfrac{2C}{p}
+ \end{cases}}\qquad\text{или}\qquad y=0.
+\]
+Берём $p\ne0$, $dx/dp=2/3-2C/p^3\ne0$. При $C=0$ ветвь $y=3x^2/4$
+продолжается через $x=0$, что проверяется подстановкой.
+
+\newpage
+% PAGE 5
+\section{Уравнение Клеро}
+Если $f(p)\equiv p$, коэффициент при $dx/dp$ в уравнении Лагранжа
+тождественно равен нулю. Получаем \emph{уравнение Клеро}
+\[
+ \keyformula{y=xy'+\varphi(y')},\qquad y=xp+\varphi(p),\qquad p=y'.
+\]
+При любом фиксированном $p$ правая часть задаёт прямую наклона $p$.
+Чтобы выяснить, может ли наклон меняться, сравним дифференциал этой записи
+с $dy=p\,dx$. Для $\varphi\in C^1$ имеем
+\[
+ p\,dx=dy=p\,dx+x\,dp+\varphi'(p)\,dp,\qquad
+ (x+\varphi'(p))\,dp=0.
+\]
+
+\stephead{1}{Семейство прямых}
+При $dp=0$ имеем $p=C$. Для каждого $C$ из области определения $\varphi$
+производная полученной прямой равна $C$, поэтому общее решение имеет вид
+\[
+ \keyformula{y=Cx+\varphi(C)}.
+\]
+
+\stephead{2}{Огибающая}
+На участках, где $p$ служит параметром, должно выполняться $x+\varphi'(p)=0$.
+Подстановка в $y=xp+\varphi(p)$ даёт кандидата на особое решение
+\[
+ \keyformula{\begin{cases}
+ x=-\varphi'(p),\\
+ y=\varphi(p)-p\varphi'(p).
+ \end{cases}}
+\]
+Проверим, что параметр действительно равен производной.\textsuperscript{\textcolor{accent}{\dag6}}
+Пусть $\varphi\in C^2$ и $\varphi''(p)\ne0$. Тогда
+\[
+ \frac{dx}{dp}=-\varphi''(p)\ne0,\qquad
+ \frac{dy}{dp}=\varphi'(p)-\varphi'(p)-p\varphi''(p)=-p\varphi''(p),
+ \qquad \frac{dy}{dx}=p.
+\]
+Следовательно, кривая локально задаёт функцию $y(x)$, удовлетворяющую
+исходному уравнению. При $dx/dp=0$ это деление невозможно.
+Нужно отдельно выяснить, получается ли график решения.
+
+\begin{stripe}
+\textbf{Почему это огибающая?}
+Возьмём точку кривой с параметром $p_0$. Она лежит на прямой
+$y=p_0x+\varphi(p_0)$, и наклон кривой в этой точке тоже равен $p_0$.
+Значит, прямая семейства с $C=p_0$ касается кривой. Меняя $p_0$,
+получаем все точки касания.
+\end{stripe}
+Через каждую такую точку проходят два различных решения с одинаковой
+производной. Одно из них --- касательная, другое --- сама огибающая.
+Они различны, поскольку вдоль огибающей наклон меняется.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag6\ \textbf{Комментарий к рукописи.}} На с.~5 касание показано для параболы. Здесь дана проверка в общем случае. Условие $\varphi''\ne0$ достаточно для регулярности параметризации. Если $\varphi(p)=ap+b$, формулы дают только точку $(-a,b)$, которая сама по себе решением не является.
+\end{minipage}
+
+\newpage
+\mathspacing{4pt}
+\subsection{Пример. Семейство прямых и парабола}
+\[
+ y=xy'+(y')^2,\qquad dy=x\,dp+p\,dx+2p\,dp,\qquad (x+2p)\,dp=0.
+\]
+$1)$ Если $dp=0$, то $p=C$ и $y=Cx+C^2$.
+
+$2)$ Если $x=-2p$, то
+\[
+ \begin{cases}
+ x=-2p,\\
+ y=xp+p^2
+ \end{cases}
+ \quad\Longrightarrow\quad
+ p=-\frac12 x,\qquad y=x\left(-\frac12\right)x+\frac14 x^2=-\frac14 x^2.
+\]
+\noindent\begin{minipage}{.43\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,scale=.78]
+\draw[->] (-3.75,0)--(3.82,0) node[right]{$x$};
+\draw[->] (0,-3.39)--(0,2.1) node[left]{$y$};
+\draw[ink,thick,domain=-3.48:3.48,samples=60] plot (\x,{-.25*\x*\x});
+\draw[accent,thick] (-3.7,-3.12)--(.15,1.885) (-.75,1.75)--(3.72,-2.72);
+\draw (2,-.08)--(2,.08) node[above]{$x_0$};
+\fill (2,-1) circle(1.7pt) (-2.6,-1.69) circle(1.7pt);
+\node[fill=white,inner sep=1pt] at (-.1,-1.48) {$y=-\frac14 x^2$};
+\node[accent,fill=white,inner sep=1pt] at (.7,-2.78) {$y=Cx+C^2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}
+\textcolor{accent}{\textbf{Касательная.}} Запишем $y-y_0=y'_0(x-x_0)$.
+\[
+ y=-\frac{x^2}{4},\qquad y'=-\frac{x}{2},\qquad y'_0=-\frac{x_0}{2}.
+\]
+\begin{align*}
+ y+\frac{x_0^2}{4}&=-\frac{x_0}{2}(x-x_0),\\
+ y&=-\frac{x_0}{2}x+\frac{x_0^2}{2}-\frac{x_0^2}{4}\\
+ &=-\frac{x_0}{2}x+\left(-\frac{x_0}{2}\right)^2.
+\end{align*}
+Полагая $-\dfrac{x_0}{2}=C$, получим $y=Cx+C^2$.
+\end{minipage}
+
+В точке касания нарушается единственность решения задачи Коши.
+\subsection{Особые решения и их проверка}
+\begin{stripe}\begin{definition}
+Решение называют \emph{особым}, если через каждую его точку проходит другое локальное
+решение с тем же наклоном, не совпадающее с данным ни в какой окрестности
+этой точки.\textsuperscript{\textcolor{accent}{\dag7}}
+\end{definition}\end{stripe}
+Пусть $\Phi(x,y,p)=0$, $p=y'$, $\Phi\in C^1$. При $\Phi_p\ne0$ локально получаем
+ветвь $p=f(x,y)$. Здесь $f_y=-\Phi_y/\Phi_p$ ограничена, так как $|\Phi_y|\le M$
+и $|\Phi_p|$ отделён от нуля в малой окрестности. На этой ветви решение единственно.
+Поэтому для поиска особых решений исключаем $p$ из системы
+\[
+ \keyformula{\Phi(x,y,p)=0,\qquad \Phi_p(x,y,p)=0}.
+\]
+Полученные \emph{$p$-дискриминантные кривые} $\varphi(x,y)=0$ проверяем подстановкой
+$y(x)$ и $y'(x)$ в исходное уравнение. Затем в каждой точке проверяем наличие
+другого решения с тем же наклоном.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag7\ \textbf{Комментарий к рукописи.}} Уточнён смысл неединственности в определении на с.~5.
+Одного пересечения при разных наклонах недостаточно. Разным простым корням по $p$ отвечают разные ветви.
+\end{minipage}
+
+% PAGE 6
+\stephead{Проверка}{Дискриминантная кривая для семейства прямых}
+\[
+ \begin{cases}
+ y-xp-p^2=0,\\
+ -x-2p=0
+ \end{cases}
+ \quad\Longrightarrow\quad p=-\frac{x}{2},\qquad
+ y=-\frac{x^2}{2}+\frac{x^2}{4}=-\frac{x^2}{4}.\text{\textsuperscript{\textcolor{accent}{\dag8}}}
+\]
+Подстановка даёт тождество $-x^2/4=x(-x/2)+x^2/4$. В каждой точке параболы
+с абсциссой $x_0$ её касается прямая $y=Cx+C^2$ при $C=-x_0/2$.
+Значит, $y=-x^2/4$ --- \textbf{особое решение}.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag8\ \textbf{Комментарий к рукописи.}}
+В промежуточной строке на с.~6 после сложения записано $-x^2/2$. В следующей строке и при проверке стоит верный результат $-x^2/4$.
+\end{minipage}
+
+\newpage
+\mathspacing{4pt}
+\subsection{Пример. Семейство окружностей}
+\[
+ \keyformula{y^2\bigl(1+(y')^2\bigr)=1}.
+\]
+Из уравнения следует $0<|y|\le1$. Выразим производную
+\[
+ 1+(y')^2=\frac1{y^2},\qquad
+ (y')^2=\frac1{y^2}-1=\frac{1-y^2}{y^2},\qquad
+ y'=\pm\frac{\sqrt{1-y^2}}{y}.
+\]
+При $0<|y|<1$ разделим переменные и проинтегрируем
+\[
+ \frac{y\,dy}{\sqrt{1-y^2}}=\pm dx,\qquad
+ -\sqrt{1-y^2}=\pm x+C,\qquad
+ 1-y^2=(x+C)^2.
+\]
+Переобозначив постоянную после возведения в квадрат, получаем семейство окружностей
+\[
+ \keyformula{(x+C)^2+y^2=1}.
+\]
+Графиками решений служат верхние и нижние полуокружности $y=\pm\sqrt{1-(x+C)^2}$
+при $|x+C|<1$. Концы исключены, так как там $y=0$. Вершины $(-C,\pm1)$ входят в графики. Из $y'=-(x+C)/y$ видно, что в них $y'=0$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.04]
+\draw[->] (-3.66,0)--(4.5,0) node[right]{$x$};
+\draw[->] (0,-1.95)--(0,2.02) node[left]{$y$};
+\foreach \c in {-2,.55,2.1}{
+ \draw[ink,thick] (\c,0) circle(1);
+ \fill[ink] (\c,0) circle(1.5pt);}
+\draw[accent,thick] (-3.48,1)--(3.87,1) node[right]{$y=1$};
+\draw[accent,thick] (-3.48,-1)--(3.87,-1) node[right]{$y=-1$};
+\end{tikzpicture}
+\end{center}
+\stephead{Особые решения}{Дискриминантные кривые}
+Вернёмся к значениям $y=\pm1$, исключённым при делении на $\sqrt{1-y^2}$.
+\[
+ \begin{cases}
+ y^2(1+p^2)=1,\\
+ 2py^2=0.
+ \end{cases}
+\]
+При $p=0$ из первого уравнения получаем $y^2=1$. Случай $y=0$
+исходному уравнению не удовлетворяет.\textsuperscript{\textcolor{accent}{\dag9}}
+\[
+ \keyformula{y=\pm1}\qquad\text{--- особые решения.}
+\]
+У обеих прямых $y'=0$ и $y^2(1+(y')^2)=1$. В каждой точке $(x_0,\pm1)$
+полуокружность касается прямой при $C=-x_0$, поэтому решение не единственно.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag9\ \textbf{Комментарий к рукописи.}}
+На с.~6 прямая $y=0$ названа дискриминантной кривой. Она удовлетворяет только второму уравнению системы. В первом при $y=0$ получается $0=1$, поэтому эту прямую исключаем.
+\end{minipage}
+
+\stephead{Повторение}{Как распознать уравнение и выбрать метод}
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabular}{@{}l l p{.55\linewidth}@{}}
+\hline
+\textbf{Вид} & \textbf{Уравнение} & \textbf{Первый шаг}\\ \hline
+Линейное & $y'+ay=b$ & $y=C(x)e^{-A(x)}$, где $A'=a$, или $y=uv$, где $v'+av=0$, $v\ne0$.\\
+Бернулли & $y'+ay=by^m$ & При $m\ne0,1$ взять $z=y^{1-m}$, проверить $y=0$.\\
+Лагранжа & $y=xf(p)+\varphi(p)$ & Проверить $c=f(c)$, затем искать $x(p)$ при $p=y'$.\\
+Клеро & $y=xp+\varphi(p)$ & Взять $p=C$ или $x=-\varphi'(p)$ и проверить огибающую.\\ \hline
+\end{tabular}\par}
+\end{document}
