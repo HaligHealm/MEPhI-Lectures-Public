@@ -1,0 +1,220 @@
+% ============================================================
+% Билет 11. Замена переменных в кратном интеграле.
+% Случай сферических координат. (ЛаПлаз, 3 семестр; лекция 5, 21.09)
+% Компилируется и в pdfLaTeX (Overleaf), и в XeLaTeX (tectonic).
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  % pdfLaTeX (Overleaf): кириллица T2A, Times-подобный шрифт Tempora, математика newtx
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{amsmath,amssymb,amsthm,mathtools}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  % XeLaTeX (tectonic): STIX Two (Times-подобный, с кириллицей), подключение по имени файла
+  \usepackage{amsmath,mathtools}
+  \usepackage{unicode-math}
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{russian}
+  \setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setmathfont{STIXTwoMath-Regular.otf}
+  \usepackage{amsthm}
+\fi
+
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Билет 11.\\ Замена переменных в кратном интеграле.\\ Случай сферических координат}
+\author{Коллоквиум, ЛаПлаз, 3 семестр}
+\date{По лекции 5 от 21.09.2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Источник.} Лекция 5, \S5: п.~5.1 (криволинейные координаты, коэффициенты Ламе), п.~5.2~B (сферические координаты), п.~5.3 (теорема о замене переменных, замечание~1~B), замечания~2 и~3 (эллипсоидальные координаты, сложное отображение). Опорные факты: определения и теорема из билета~9; мера нуль (лекция~1).
+
+\section{Ключевая идея}
+
+Сферические координаты $(\rho,\varphi,\theta)$ описывают точку расстоянием $\rho$ до начала координат, долготой $\varphi$ и широтой $\theta$ (угол отсчитывается от плоскости $Oxy$). Они удобны для шаров, шаровых слоёв и конусов. Якобиан равен $\rho^2\cos\theta$: множитель $\rho^2$ растёт вместе с площадью сферы, а $\cos\theta$ учитывает сужение параллелей к полюсам.
+
+\section{Обозначения и теорема о замене}
+
+\begin{center}
+\begin{tabular}{@{}>{$}c<{$}p{0.62\textwidth}@{}}
+\toprule
+\text{Символ} & Смысл \\
+\midrule
+(u,v,w)=(\rho,\varphi,\theta) & сферические координаты, $(u,v,w)\in D\subset\tilde E^3$ \\
+(x,y,z) & декартовы координаты, $(x,y,z)\in\Omega\subset E^3$ \\
+L_1,L_2,L_3 & координатные линии \\
+\vec\tau_1,\vec\tau_2,\vec\tau_3 & касательные векторы к координатным линиям в точке $M_0$ \\
+H_i=|\vec\tau_i| & коэффициенты Ламе \\
+\det J=\dfrac{D(x,y,z)}{D(\rho,\varphi,\theta)} & якобиан отображения \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Теорема о замене переменных (п.~5.3).} Пусть выполнены условия:
+\begin{enumerate}
+\item $\vec y=\vec y(\vec x)$ --- взаимно однозначное отображение, переводящее область $D\subset\tilde E^n_{\vec x}$ в область $\Omega\subset E^n_{\vec y}$;
+\item отображение непрерывно дифференцируемо на $D$, и $\det J=\dfrac{D(\vec y)}{D(\vec x)}\neq0$ в каждой точке $D$;
+\item функция $u=f(\vec y)$ интегрируема на $\Omega$.
+\end{enumerate}
+Тогда выполняется равенство:
+\[
+\int\!\!\dots\!\!\int_{\Omega}f(\vec y)\,dy_1\dots dy_n=\int\!\!\dots\!\!\int_{D}f\bigl(\vec y(\vec x)\bigr)\,|\det J|\,dx_1\dots dx_n .
+\]
+Доказательство на лекции не приводится. Условие~1 нужно, чтобы каждая точка $\Omega$ получалась ровно из одной точки $D$; условие~2 --- чтобы существовал якобиан и отображение было локально обратимо; условие~3 --- чтобы существовала левая часть.
+
+\section{Сферические координаты (п.~5.2~B)}
+
+Пусть $n=3$, $E^3\subset\R^3$, и отображение задано формулами
+\[
+\begin{cases}x=\rho\cos\varphi\cos\theta,\\ y=\rho\sin\varphi\cos\theta,\\ z=\rho\sin\theta,\end{cases}\qquad u=\rho,\quad v=\varphi,\quad w=\theta,
+\]
+где
+\[
+0\le\rho<+\infty,\qquad 0\le\varphi<2\pi,\qquad -\frac\pi2\le\theta\le\frac\pi2 .
+\]
+
+\textbf{Координатные линии в точке $N_0(\rho_0,\varphi_0,\theta_0)$.}
+\[
+\begin{aligned}
+L_1:&\ \ \vec R_1(\rho)=\{\rho\cos\varphi_0\cos\theta_0,\ \rho\sin\varphi_0\cos\theta_0,\ \rho\sin\theta_0\},\\
+L_2:&\ \ \vec R_2(\varphi)=\{\rho_0\cos\varphi\cos\theta_0,\ \rho_0\sin\varphi\cos\theta_0,\ \rho_0\sin\theta_0\},\\
+L_3:&\ \ \vec R_3(\theta)=\{\rho_0\cos\varphi_0\cos\theta,\ \rho_0\sin\varphi_0\cos\theta,\ \rho_0\sin\theta\}.
+\end{aligned}
+\]
+Здесь $L_1$ --- луч из начала координат, $L_2$ --- параллель (горизонтальная окружность), $L_3$ --- меридиан (окружность в плоскости $\varphi=\varphi_0$).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x={(-0.8cm,-0.55cm)},y={(1.4cm,0cm)},z={(0cm,1.3cm)},>=stealth]
+\pgfmathsetmacro{\rr}{2.6}
+\pgfmathsetmacro{\ph}{60}
+\pgfmathsetmacro{\th}{30}
+\pgfmathsetmacro{\rp}{\rr*cos(\th)}
+\coordinate (P) at ({\rr*cos(\ph)*cos(\th)},{\rr*sin(\ph)*cos(\th)},{\rr*sin(\th)});
+\coordinate (Q) at ({\rp*cos(\ph)},{\rp*sin(\ph)},0);
+% оси
+\draw[->] (0,0,0)--(3.6,0,0) node[below left]{$x$};
+\draw[->] (0,0,0)--(0,4.2,0) node[right]{$y$};
+\draw[->] (0,0,0)--(0,0,3.8) node[above]{$z$};
+% параллель L2
+\draw[thick,domain=0:360,samples=90,variable=\t] plot ({\rp*cos(\t)},{\rp*sin(\t)},{\rr*sin(\th)});
+% меридиан L3
+\draw[thick,domain=-15:85,samples=60,variable=\t] plot ({\rr*cos(\ph)*cos(\t)},{\rr*sin(\ph)*cos(\t)},{\rr*sin(\t)});
+% луч L1
+\draw[dashed] (0,0,0)--({3.2*cos(\ph)*cos(\th)},{3.2*sin(\ph)*cos(\th)},{3.2*sin(\th)});
+% проекция точки на плоскость Oxy
+\draw[dotted] (P)--(Q);
+\draw[dotted] (0,0,0)--(Q);
+% дуги углов
+\draw[domain=0:\ph,samples=30,variable=\t] plot ({0.9*cos(\t)},{0.9*sin(\t)},0);
+\draw[domain=0:\th,samples=20,variable=\t] plot ({1.3*cos(\ph)*cos(\t)},{1.3*sin(\ph)*cos(\t)},{1.3*sin(\t)});
+% касательные векторы (направления; длины условные)
+\draw[->,very thick] (P) -- ++({0.9*cos(\ph)*cos(\th)},{0.9*sin(\ph)*cos(\th)},{0.9*sin(\th)}) coordinate (T1);
+\draw[->,very thick] (P) -- ++({-0.9*sin(\ph)},{0.9*cos(\ph)},0) coordinate (T2);
+\draw[->,very thick] (P) -- ++({-0.9*cos(\ph)*sin(\th)},{-0.9*sin(\ph)*sin(\th)},{0.9*cos(\th)}) coordinate (T3);
+\fill (P) circle (1.5pt);
+\node[below right] at (P) {$M_0$};
+\node[above right] at (T1) {$\vec\tau_1$};
+\node[right] at (T2) {$\vec\tau_2$};
+\node[above] at (T3) {$\vec\tau_3$};
+\node[below] at ({1.05*cos(\ph/2)},{1.05*sin(\ph/2)},0) {\small $\varphi_0$};
+\node[left] at ({1.5*cos(\ph)*cos(\th/2)},{1.5*sin(\ph)*cos(\th/2)},{1.5*sin(\th/2)}) {\small $\theta_0$};
+\node[right] at ({\rp*cos(10)},{\rp*sin(10)},{\rr*sin(\th)}) {\small $L_2$};
+\node[right] at ({\rr*cos(\ph)*cos(80)},{\rr*sin(\ph)*cos(80)},{\rr*sin(80)}) {\small $L_3$};
+\node[above left] at ({3.2*cos(\ph)*cos(\th)},{3.2*sin(\ph)*cos(\th)},{3.2*sin(\th)}) {\small $L_1$};
+\end{tikzpicture}
+\caption{Сферические координаты точки $M_0$: долгота $\varphi_0$ отсчитывается в плоскости $Oxy$, широта $\theta_0$ --- от плоскости $Oxy$. Параллель $L_2$ и меридиан $L_3$ проходят через $M_0$, луч $L_1$ (штриховая линия) выходит из начала координат. Векторы $\vec\tau_1,\vec\tau_2,\vec\tau_3$ нарисованы как направления, их длины условны.}
+\label{fig:sph}
+\end{figure}
+
+\textbf{Касательные векторы и коэффициенты Ламе.}
+\[
+\begin{aligned}
+\vec\tau_1&=\frac{d\vec R_1}{d\rho}\Big|_{N_0}=\{\cos\varphi_0\cos\theta_0,\ \sin\varphi_0\cos\theta_0,\ \sin\theta_0\}, & H_1&=|\vec\tau_1|=1,\\[3pt]
+\vec\tau_2&=\frac{d\vec R_2}{d\varphi}\Big|_{N_0}=\{-\rho_0\sin\varphi_0\cos\theta_0,\ \rho_0\cos\varphi_0\cos\theta_0,\ 0\}, & H_2&=|\vec\tau_2|=\rho_0\cos\theta_0,\\[3pt]
+\vec\tau_3&=\frac{d\vec R_3}{d\theta}\Big|_{N_0}=\{-\rho_0\cos\varphi_0\sin\theta_0,\ -\rho_0\sin\varphi_0\sin\theta_0,\ \rho_0\cos\theta_0\}, & H_3&=|\vec\tau_3|=\rho_0 .
+\end{aligned}
+\]
+Здесь $H_2=\rho_0\cos\theta_0\ge0$, так как $\cos\theta_0\ge0$ при $\theta_0\in[-\pi/2,\pi/2]$.
+
+\textbf{Ортогональность} \emph{(на лекции оставлена как домашнее задание; проверка восстановлена)}. Скалярные произведения попарно равны нулю:
+\[
+\begin{aligned}
+(\vec\tau_1,\vec\tau_2)&=-\rho_0\sin\varphi_0\cos\varphi_0\cos^2\theta_0+\rho_0\sin\varphi_0\cos\varphi_0\cos^2\theta_0=0,\\
+(\vec\tau_1,\vec\tau_3)&=-\rho_0\cos\theta_0\sin\theta_0\bigl(\cos^2\varphi_0+\sin^2\varphi_0\bigr)+\rho_0\sin\theta_0\cos\theta_0=0,\\
+(\vec\tau_2,\vec\tau_3)&=\rho_0^2\sin\varphi_0\cos\varphi_0\cos\theta_0\sin\theta_0-\rho_0^2\cos\varphi_0\sin\varphi_0\cos\theta_0\sin\theta_0=0 .
+\end{aligned}
+\]
+Значит, система ортогональна, и $|\det J|=H_1H_2H_3=\rho_0^2\cos\theta_0$.
+
+\textbf{Якобиан.} Строки матрицы $J$ --- векторы $\vec\tau_1,\vec\tau_2,\vec\tau_3$; раскладываем определитель по первой строке (третий элемент строки $\vec\tau_2$ равен нулю):
+\[
+\det J=\begin{vmatrix}
+\cos\varphi_0\cos\theta_0&\sin\varphi_0\cos\theta_0&\sin\theta_0\\
+-\rho_0\sin\varphi_0\cos\theta_0&\rho_0\cos\varphi_0\cos\theta_0&0\\
+-\rho_0\cos\varphi_0\sin\theta_0&-\rho_0\sin\varphi_0\sin\theta_0&\rho_0\cos\theta_0
+\end{vmatrix}
+\]
+\[
+=\underbrace{\rho_0^2\cos^2\varphi_0\cos^3\theta_0+\rho_0^2\sin^2\varphi_0\cos^3\theta_0}_{\rho_0^2\cos^3\theta_0}+\underbrace{\rho_0^2\sin^2\theta_0\cos\theta_0\bigl(\sin^2\varphi_0+\cos^2\varphi_0\bigr)}_{\rho_0^2\sin^2\theta_0\cos\theta_0}
+=\boxed{\,\rho_0^2\cos\theta_0\,}.
+\]
+Результат совпадает с $H_1H_2H_3$; $\det J\ge0$, поэтому тройка $\vec\tau_1,\vec\tau_2,\vec\tau_3$ правая.
+
+\section{Формула замены (замечание 1~B)}
+
+Так как $\det J=\rho^2\cos\theta\ge0$, то $|\det J|=\rho^2\cos\theta$, и теорема даёт
+\[
+\boxed{\,\iiint_{\Omega}f(x,y,z)\,dx\,dy\,dz=\iiint_{D}f(\rho\cos\varphi\cos\theta,\ \rho\sin\varphi\cos\theta,\ \rho\sin\theta)\,\rho^2\cos\theta\,d\rho\,d\varphi\,d\theta\,}
+\]
+
+\textbf{Сверка на $f\equiv1$ (объём шара).} Для шара $\Omega=\{x^2+y^2+z^2\le R^2\}$ область $D=[0,R]\times[0,2\pi]\times[-\tfrac\pi2,\tfrac\pi2]$ --- параллелепипед, и
+\[
+\iiint_{\Omega}dx\,dy\,dz=\int_0^{2\pi}d\varphi\int_0^R\rho^2\,d\rho\int_{-\pi/2}^{\pi/2}\cos\theta\,d\theta=2\pi\cdot\frac{R^3}{3}\cdot2=\frac{4}{3}\pi R^3 .
+\]
+
+\section{Замечание 2: эллипсоидальные координаты}
+
+\textbf{Замечание 2.} Формула замены остаётся справедливой, если взаимная однозначность отображения нарушается на множестве меры нуль.
+
+\textbf{Пример (эллипсоидальные координаты).} Пусть $a,b,c>0$ и
+\[
+\begin{cases}x=a\rho\cos\varphi\cos\theta,\\ y=b\rho\sin\varphi\cos\theta,\\ z=c\rho\sin\theta .\end{cases}
+\]
+Это сложное отображение: сначала сферические координаты
+\[
+x_1=\rho\cos\varphi\cos\theta,\qquad y_1=\rho\sin\varphi\cos\theta,\qquad z_1=\rho\sin\theta,
+\]
+затем растяжение $x=ax_1$, $y=by_1$, $z=cz_1$. Якобиан сложного отображения равен произведению якобианов \emph{(замечание~3 лекции)}:
+\[
+\det J=\frac{D(x,y,z)}{D(\rho,\varphi,\theta)}=\underbrace{\frac{D(x,y,z)}{D(x_1,y_1,z_1)}}_{=\,abc}\cdot\underbrace{\frac{D(x_1,y_1,z_1)}{D(\rho,\varphi,\theta)}}_{=\,\rho^2\cos\theta}=\boxed{\,abc\,\rho^2\cos\theta\,}.
+\]
+Сверка: образ области $0\le\rho\le1$ --- эллипсоид $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}\le1$, и его объём
+\[
+\iiint dx\,dy\,dz=abc\int_0^{2\pi}d\varphi\int_0^1\rho^2\,d\rho\int_{-\pi/2}^{\pi/2}\cos\theta\,d\theta=\frac43\pi abc .
+\]
+
+\section{Оговорки}
+
+\textbf{Широта, а не угол от оси.} Угол $\theta$ отсчитывается от плоскости $Oxy$ ($z=\rho\sin\theta$), поэтому в якобиане стоит $\cos\theta$. Если отсчитывать полярный угол от оси $Oz$ ($z=\rho\cos\vartheta$, $\vartheta\in[0,\pi]$), то вместо $\cos\theta$ получится $\sin\vartheta$.
+
+\textbf{Где нарушается условие~1.} В начале координат ($\rho=0$) вся грань $\rho=0$ параллелепипеда $D$ переходит в одну точку. На полюсах $\theta=\pm\pi/2$ все значения $\varphi$ дают одну и ту же точку оси $Oz$. Грани $\varphi=0$ и $\varphi=2\pi$ переходят в одну и ту же полуплоскость. На $\rho=0$ и на полюсах ещё и $\det J=0$. Все эти множества имеют меру нуль, поэтому формула остаётся верной (замечание~2; формально теорему применяют к открытому параллелепипеду).
+
+\textbf{Диапазон углов.} Условия $0\le\varphi<2\pi$ и $-\pi/2\le\theta\le\pi/2$ существенны: при $\theta\in[-\pi,\pi]$ шар накрывается дважды.
+
+\end{document}

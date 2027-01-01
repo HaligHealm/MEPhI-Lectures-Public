@@ -1,0 +1,243 @@
+% ============================================================
+% Билет 14. Криволинейный интеграл первого рода и его свойства.
+% Вычисление криволинейного интеграла первого рода
+% (ЛаПлаз, 3 семестр 2026). Автономный файл.
+% Компиляция: pdfLaTeX (Overleaf) ИЛИ XeLaTeX (tectonic в Obsidian);
+% преамбула переключается автоматически через \ifPDFTeX.
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{amsmath}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  \usepackage{amsmath}
+  \usepackage{unicode-math}
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{russian}
+  \setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setmathfont{STIXTwoMath-Regular.otf}
+\fi
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=3em
+
+% ---------- обозначения ----------
+\newcommand{\clarified}{\emph{(уточнено по смыслу)}}
+\newcommand{\restored}{\emph{(восстановлено по смыслу)}}
+\newcommand{\qedbox}{\ensuremath{\vbox{\hrule height .4pt\hbox{\vrule width .4pt\kern1.1ex\vbox{\kern1.1ex}\vrule width .4pt}\hrule height .4pt}}}
+\newcommand{\qedmark}{\hfill\qedbox}
+\newcommand{\qedmath}{\qquad\qedbox}
+\newcommand{\rr}{\vec r}
+\newcommand{\arc}[1]{\ensuremath{\overset{\smile}{#1}}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Билет 14\\[2pt]\large Криволинейный интеграл первого рода и его свойства.\\
+Вычисление криволинейного интеграла первого рода}
+\author{ЛаПлаз, 3 семестр, 2026}
+\date{14 октября 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Источники.} Рукописный конспект лекции~7: [Л7, с.\,2--3] --- определения 1--3; [Л7, с.\,3--4] --- теорема~1 о сведении к определённому интегралу с доказательством; [Л7, с.\,4--5] --- свойства 1$^\circ$--4$^\circ$; [Л7, с.\,5] --- пример. Номер страницы --- номер внутри файла лекции. Пометки \clarified{} и \restored{} отмечают места, где запись нечёткая или шаг пропущен; их стоит сверить со своим конспектом. Используется формула длины дуги из билета~13: если кривая гладкая и без особых точек, то длина её дуги между точками с параметрами $\alpha<\beta$ равна $\int_\alpha^\beta|\rr'(t)|\,dt$ (в лекции --- формула~$(*)$).
+
+% =====================================================================
+\section{Определения}
+% =====================================================================
+\textbf{Определение 1 (интегральная сумма) [Л7, с.\,2].}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em]
+\item Пусть $L$ --- кривая с векторным представлением $\rr=\rr(t)$, $t\in[a,b]$, $L=\arc{AB}$, $A=M(\rr(a))$, $B=M(\rr(b))$, причём $L$ спрямляема и не имеет самопересечений.
+\item Пусть $\tau=\{t_i\}_{i=0}^{n}$ --- разбиение отрезка $[a,b]$: $a=t_0<t_1<\dots<t_n=b$; точки $M_i=M(t_i)$, $i=\overline{0,n}$, лежат на $L$.
+\item Пусть $\Delta l_i$ --- длина дуги $\arc{M_{i-1}M_i}$, а
+\[
+\lambda(\tau)=\max_{1\le i\le n}\Delta l_i .
+\]
+По формуле длины дуги $\Delta l_i=\int_{t_{i-1}}^{t_i}|\rr'(t)|\,dt$ (в лекции --- по формуле~$(*)$).
+\item Пусть $\xi_i\in[t_{i-1},t_i]$ и $N_i=M(\xi_i)\in\arc{M_{i-1}M_i}$ (рис.~\ref{fig:sum}).
+\item Пусть на кривой $L$ задана функция $f(M)$ (запись условия на этой строке конспекта нечёткая \clarified). \emph{Интегральной суммой} называется
+\[
+\sigma\bigl(f,\tau,\{\xi_i\}_{i=1}^n\bigr):=\sigma\bigl(f,\tau,\{N_i\}_{i=1}^n\bigr)=\sum_{i=1}^{n}f\bigl(\rr(\xi_i)\bigr)\,\Delta l_i=\sum_{i=1}^{n}f(N_i)\,\Delta l_i ;
+\]
+равенство левой и правой частей в определении верно, так как $L$ --- кривая без самопересечений (точка $N_i$ однозначно определяется параметром $\xi_i$ и наоборот).
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (M0) at (0,0);
+  \coordinate (A1) at (2.8,1.5);
+  \coordinate (N)  at (3.5,1.2);
+  \coordinate (A2) at (4.3,0.8);
+  \coordinate (Mn) at (5.6,1.3);
+  \draw[thick] plot[smooth,tension=0.8] coordinates {(0,0) (1.4,1.3) (2.8,1.5) (3.5,1.2) (4.3,0.8) (5.6,1.3)};
+  \foreach \p in {M0,A1,N,A2,Mn}{\fill (\p) circle (1.6pt);}
+  \node[below left] at (M0) {$M_0=A$};
+  \node[above] at (A1) {$M_{i-1}$};
+  \node[above right] at (N) {$N_i=M(\xi_i)$};
+  \node[below] at (A2) {$M_i$};
+  \node[above right] at (Mn) {$M_n=B$};
+\end{tikzpicture}
+\caption{Разбиение кривой $L$ точками $M_i=M(t_i)$ и выбор точки $N_i=M(\xi_i)$ на дуге $\arc{M_{i-1}M_i}$.}
+\label{fig:sum}
+\end{figure}
+
+\textbf{Определение 2 (предел интегральной суммы) [Л7, с.\,2].} Число $I$ называется \emph{пределом интегральной суммы} $\sigma(f,\tau,\{\xi_i\})$ при $\lambda(\tau)\to0$, если
+\[
+\forall\eps>0\ \exists\delta=\delta(\eps):\ \forall\tau,\ \lambda(\tau)<\delta,\ \forall\{\xi_i\}_{i=1}^n,\ \xi_i\in[t_{i-1},t_i]\ \Rightarrow\ \bigl|\sigma(f,\tau,\{\xi_i\})-I\bigr|<\eps .
+\]
+Обозначение: $I=\lim\limits_{\lambda(\tau)\to0}\sigma(f,\tau,\{\xi_i\})$.
+
+\textbf{Замечание [Л7, с.\,3].} Поскольку $L$ --- кривая без самопересечений, то $I=\lim\limits_{\lambda(\tau)\to0}\sigma(f,\tau,\{N_i\})$ тогда и только тогда, когда
+\[
+\forall\eps>0\ \exists\delta=\delta(\eps)>0:\ \forall\tau,\ \lambda(\tau)<\delta,\ \forall\{N_i\},\ N_i\in\arc{M_{i-1}M_i}\ \Rightarrow\ \bigl|\sigma(f,\tau,\{N_i\})-I\bigr|<\eps .
+\]
+
+\textbf{Определение 3 (криволинейный интеграл 1-го рода) [Л7, с.\,3].} Если существует конечный предел $\lim\limits_{\lambda(\tau)\to0}\sigma(f,\tau,\{\xi_i\})=I\in\mathbb R$, то он называется \emph{криволинейным интегралом 1-го рода} функции $f(M)$ по кривой $L$:
+\[
+\boxed{\ \int_L f(M)\,dl=\int_L f\bigl(x(t),y(t),z(t)\bigr)\,dl:=I=\lim_{\lambda(\tau)\to0}\sum_{i=1}^{n}f(N_i)\,\Delta l_i\ }.
+\]
+
+% =====================================================================
+\section{Вычисление: сведение к определённому интегралу}
+% =====================================================================
+\textbf{Теорема 1 [Л7, с.\,3].} Пусть
+\begin{enumerate}[label=\arabic*),leftmargin=2.2em]
+\item кривая $L=\arc{AB}$ имеет векторное представление $\rr=\rr(t)$, $t\in[a,b]$, $A=M(a)$, $B=M(b)$, и является гладкой без особых точек, то есть $\rr(t)$ непрерывно дифференцируема на $[a,b]$ и $|\rr'(t)|\neq0$;
+\item функция $f(M)$ непрерывна на кривой $L$ (то есть $f(\rr(t))$ непрерывна по $t\in[a,b]$).
+\end{enumerate}
+Тогда криволинейный интеграл 1-го рода существует и
+\begin{equation}\label{eq:reduce}
+\boxed{\ \int_L f(M)\,dl\overset{\text{def}}{=}\int_a^b f\bigl(x(t),y(t),z(t)\bigr)\,|\rr'(t)|\,dt=\int_a^b f\bigl(\rr(t)\bigr)\,|\rr'(t)|\,dt\ }.
+\end{equation}
+
+\section{Доказательство теоремы 1}
+\textbf{Идея.} Интегральная сумма $\sum f(\rr(\xi_i))\Delta l_i$ почти совпадает с интегралом $\int_a^b f(\rr(t))|\rr'(t)|\,dt$, разбитым на куски по отрезкам $[t_{i-1},t_i]$, потому что $\Delta l_i$ --- это как раз $\int_{t_{i-1}}^{t_i}|\rr'|\,dt$. Разность оценивается равномерной непрерывностью $f(\rr(t))$. Обозначим длину кривой $\ell=\int_a^b|\rr'(t)|\,dt>0$ (в лекции она обозначена той же буквой $L$, что и кривая).
+
+\begin{enumerate}[label=\textbf{Шаг \arabic*.},leftmargin=3.6em]
+\item Возьмём разбиение $\tau=\{t_i\}_{i=0}^n$, $a=t_0<t_1<\dots<t_n=b$, и точки $M_i=M(t_i)$.
+\item Длина дуги $\arc{M_{i-1}M_i}$ равна
+\[
+\Delta l_i=\int_{t_{i-1}}^{t_i}|\rr'(t)|\,dt .
+\]
+\item Выберем $N_i=M(\xi_i)$, $\xi_i\in[t_{i-1},t_i]$, $i=\overline{1,n}$, и составим интегральную сумму
+\[
+\sum_{i=1}^{n}f(N_i)\,\Delta l_i=\sum_{i=1}^{n}f\bigl(\rr(\xi_i)\bigr)\int_{t_{i-1}}^{t_i}|\rr'(t)|\,dt .
+\]
+\item Рассмотрим разность $R$ между интегралом из \eqref{eq:reduce} и этой суммой. Разобьём интеграл по отрезкам $[t_{i-1},t_i]$ (аддитивность определённого интеграла \restored{}) и внесём постоянный множитель $f(\rr(\xi_i))$ под знак интеграла:
+\[
+\begin{aligned}
+R&=\Bigl|\int_a^b f(\rr(t))\,|\rr'(t)|\,dt-\sum_{i=1}^{n}f(\rr(\xi_i))\int_{t_{i-1}}^{t_i}|\rr'(t)|\,dt\Bigr|\\
+&=\Bigl|\sum_{i=1}^{n}\int_{t_{i-1}}^{t_i}\bigl[f(\rr(t))-f(\rr(\xi_i))\bigr]\,|\rr'(t)|\,dt\Bigr|\le\sum_{i=1}^{n}\int_{t_{i-1}}^{t_i}\bigl|f(\rr(t))-f(\rr(\xi_i))\bigr|\,|\rr'(t)|\,dt .
+\end{aligned}
+\]
+\item Функция $f(\rr(t))$ непрерывна на отрезке $[a,b]$, значит, равномерно непрерывна на нём (теорема Кантора): для любого $\eps>0$ найдётся $\delta=\delta(\eps)>0$, такое что для всех $t,\xi_i\in[t_{i-1},t_i]$
+\[
+|t-\xi_i|<\delta\ \Rightarrow\ \bigl|f(\rr(t))-f(\rr(\xi_i))\bigr|<\frac{\eps}{2\ell}.
+\]
+\emph{Связь мелкости разбиения по длине дуги и по параметру} \restored{}. Лектор переходит от $\lambda(\tau)\to0$ к условию $|t-\xi_i|<\delta$ без пояснений. Здесь используется $|\rr'(t)|\neq0$: непрерывная функция $|\rr'(t)|$ достигает на $[a,b]$ наименьшего значения $m>0$, поэтому
+\[
+\Delta l_i=\int_{t_{i-1}}^{t_i}|\rr'(t)|\,dt\ge m\,\Delta t_i,\qquad\text{то есть}\qquad\Delta t_i\le\frac{\Delta l_i}{m}\le\frac{\lambda(\tau)}{m}.
+\]
+Значит, при $\lambda(\tau)<m\delta$ длина каждого отрезка разбиения меньше $\delta$, и $|t-\xi_i|\le\Delta t_i<\delta$ для всех $t,\xi_i\in[t_{i-1},t_i]$.
+\item Пусть $\lambda(\tau)<m\delta$. Тогда по шагу~4
+\[
+R\le\sum_{i=1}^{n}\int_{t_{i-1}}^{t_i}\frac{\eps}{2\ell}\,|\rr'(t)|\,dt=\frac{\eps}{2\ell}\int_a^b|\rr'(t)|\,dt=\frac{\eps}{2\ell}\cdot\ell=\frac{\eps}{2}<\eps .
+\]
+Итак, для любого $\eps>0$ найдено $m\delta>0$, такое что при $\lambda(\tau)<m\delta$ и любом выборе точек $N_i$ выполнено $R<\eps$. По определению~2 это значит, что существует
+\[
+\lim_{\lambda(\tau)\to0}\sum_{i=1}^{n}f(N_i)\,\Delta l_i=\int_L f(M)\,dl=\int_a^b f\bigl(x(t),y(t),z(t)\bigr)\,|\rr'(t)|\,dt .\qedmath
+\]
+\end{enumerate}
+
+\textbf{Роль условий \restored.} Непрерывность $f$ даёт равномерную непрерывность $f(\rr(t))$ (шаг~5). Непрерывность $\rr'$ нужна для существования длины $\ell$ и интегрируемости $|\rr'|$. Условие $|\rr'(t)|\neq0$ связывает $\lambda(\tau)\to0$ с измельчением разбиения по параметру. Отсутствие самопересечений нужно, чтобы значение $f(N_i)$ не зависело от выбора параметра $\xi_i$ (определение~1, п.~5).
+
+% =====================================================================
+\section{Свойства криволинейного интеграла 1-го рода}
+% =====================================================================
+Пусть $f(M)$ и $g(M)$, а также кривая $L=\arc{AB}$ удовлетворяют условиям теоремы~1 [Л7, с.\,4].
+
+\textbf{1$^\circ$. Линейность.} Если $f(M),g(M)$ интегрируемы на $L$, то для любых $\alpha,\beta\in\mathbb R$ функция $\alpha f(M)+\beta g(M)$ интегрируема на $L$ и
+\[
+\int_L\bigl[\alpha f(M)+\beta g(M)\bigr]\,dl=\alpha\int_L f(M)\,dl+\beta\int_L g(M)\,dl .
+\]
+
+\textbf{2$^\circ$. Аддитивность.} Если $C\in L$, кривая $L$ удовлетворяет условиям теоремы~1 и $f(M)$ интегрируема на $L$, то $f(M)$ интегрируема на $\arc{AC}$ и $\arc{CB}$, и
+\[
+\int_{\arc{AB}}f(M)\,dl=\int_{\arc{AC}}f(M)\,dl+\int_{\arc{CB}}f(M)\,dl .
+\]
+На полях конспекта отмечено, что верно и обратное утверждение (из интегрируемости на $\arc{AC}$ и $\arc{CB}$ следует интегрируемость на $\arc{AB}$).
+
+\textbf{Замечания [Л7, с.\,4].}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em]
+\item В отличие от однократного интеграла,
+\[
+\int_{\arc{AB}}f(M)\,dl=\int_{\arc{BA}}f(M)\,dl ,
+\]
+то есть интеграл 1-го рода не зависит от направления обхода \restored{} (в определении участвуют длины дуг $\Delta l_i>0$, которые не зависят от направления).
+\item Свойство~2$^\circ$ позволяет распространить криволинейные интегралы 1-го рода на кусочно гладкие кривые (интеграл по такой кривой --- сумма интегралов по гладким кускам).
+\end{enumerate}
+
+\textbf{3$^\circ$. Свойства, выражаемые неравенствами [Л7, с.\,4].}
+\begin{enumerate}[label=\textbf{[\arabic*]},leftmargin=2.6em]
+\item Если $f(M)\le g(M)$ на $L$, то
+\[
+\int_L f(M)\,dl\le\int_L g(M)\,dl .
+\]
+\item Справедливо неравенство Коши--Буняковского:
+\[
+\Bigl|\int_L f(M)\,g(M)\,dl\Bigr|\le\Bigl(\int_L f^2(M)\,dl\Bigr)^{1/2}\cdot\Bigl(\int_L g^2(M)\,dl\Bigr)^{1/2} .
+\]
+\item Если $f(M)$ интегрируема на $\arc{AB}$, то $|f(M)|$ интегрируема на $\arc{AB}$ и
+\[
+\Bigl|\int_{\arc{AB}}f(M)\,dl\Bigr|\le\int_{\arc{AB}}|f(M)|\,dl .
+\]
+\end{enumerate}
+
+\textbf{4$^\circ$. Теорема о среднем [Л7, с.\,5].}
+\begin{enumerate}[label=\arabic*),leftmargin=2.2em]
+\item Если $M_{\sup}=\sup\limits_{M\in\arc{AB}}f(M)$ и $m_{\inf}=\inf\limits_{M\in\arc{AB}}f(M)$ (в лекции --- $M$ и $m$), то
+\[
+\exists\mu\in[m_{\inf},M_{\sup}]:\quad\int_{\arc{AB}}f(M)\,dl=\mu\cdot\ell ,
+\]
+где $\ell$ --- длина дуги $\arc{AB}$.
+\item Если $f(M)$ непрерывна на $\arc{AB}$, то
+\[
+\exists N\in\arc{AB}:\quad\int_{\arc{AB}}f(M)\,dl=f(N)\cdot\ell .
+\]
+\end{enumerate}
+
+\textbf{О доказательствах \restored.} В конспекте доказательств свойств 1$^\circ$--4$^\circ$ нет. Для непрерывных $f,g$ они следуют из формулы \eqref{eq:reduce} и свойств определённого интеграла: например, 1$^\circ$ --- линейность $\int_a^b$, 2$^\circ$ при $C=M(c)$ --- разбиение $\int_a^b=\int_a^c+\int_c^b$, 3$^\circ$ --- монотонность и неравенство Коши--Буняковского для $\int_a^b$ (с весом $|\rr'|\ge0$). Это мой комментарий, не из лекции.
+
+% =====================================================================
+\section{Пример вычисления [Л7, с.\,5]}
+% =====================================================================
+Вычислить $\displaystyle\int_L(x^2+y^2+z^2)\,dl$, где $L$ --- часть винтовой линии
+\[
+L:\ \begin{cases}x=a\cos t,\\ y=a\sin t,\\ z=bt,\end{cases}\qquad t\in[0,2\pi],\quad a,b>0 .
+\]
+Здесь $\rr(t)=\{a\cos t,\ a\sin t,\ bt\}$, $\rr'(t)=\{-a\sin t,\ a\cos t,\ b\}$, и
+\[
+|\rr'(t)|=\sqrt{a^2\sin^2t+a^2\cos^2t+b^2}=\sqrt{a^2+b^2}\neq0 .
+\]
+Кривая гладкая без особых точек, функция $x^2+y^2+z^2$ непрерывна, поэтому по формуле \eqref{eq:reduce}
+\[
+\begin{aligned}
+\int_L(x^2+y^2+z^2)\,dl&=\int_0^{2\pi}\bigl(a^2\cos^2t+a^2\sin^2t+b^2t^2\bigr)\sqrt{a^2+b^2}\,dt\\
+&=\sqrt{a^2+b^2}\int_0^{2\pi}(a^2+b^2t^2)\,dt=\sqrt{a^2+b^2}\Bigl[a^2t+b^2\frac{t^3}{3}\Bigr]_0^{2\pi}\\
+&=\boxed{\ \sqrt{a^2+b^2}\Bigl[2\pi a^2+\frac{8\pi^3}{3}\,b^2\Bigr]\ }.
+\end{aligned}
+\]
+
+\end{document}

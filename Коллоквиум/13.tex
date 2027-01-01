@@ -1,0 +1,195 @@
+% ============================================================
+% Билет 13. Длина гладкой кривой (ЛаПлаз, 3 семестр 2026)
+% Автономный файл. Компиляция: pdfLaTeX (Overleaf) ИЛИ XeLaTeX
+% (tectonic в Obsidian); преамбула переключается через \ifPDFTeX.
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{amsmath}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  \usepackage{amsmath}
+  \usepackage{unicode-math}
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{russian}
+  \setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setmathfont{STIXTwoMath-Regular.otf}
+\fi
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=3em
+
+% ---------- обозначения ----------
+\newcommand{\clarified}{\emph{(уточнено по смыслу)}}
+\newcommand{\restored}{\emph{(восстановлено по смыслу)}}
+\newcommand{\qedbox}{\ensuremath{\vbox{\hrule height .4pt\hbox{\vrule width .4pt\kern1.1ex\vbox{\kern1.1ex}\vrule width .4pt}\hrule height .4pt}}}
+\newcommand{\qedmark}{\hfill\qedbox}
+\newcommand{\qedmath}{\qquad\qedbox}
+\newcommand{\rr}{\vec r}
+\newcommand{\arc}[1]{\ensuremath{\overset{\smile}{#1}}}
+
+\title{Билет 13\\[2pt]\large Длина гладкой кривой}
+\author{ЛаПлаз, 3 семестр, 2026}
+\date{14 октября 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Источники.} Рукописные конспекты лекций~6 и~7: [Л6, с.\,4--6] --- определения, формулировка теоремы и начало доказательства; [Л7, с.\,1] --- окончание доказательства и замечания A и B (начало доказательства повторено на обеих страницах). Номер страницы --- номер внутри файла лекции. Пометки \clarified{} и \restored{} отмечают места, где запись нечёткая или шаг пропущен; их стоит сверить со своим конспектом.
+
+% =====================================================================
+\section{Определения}
+% =====================================================================
+Рассматриваем случай $n=3$ (для $n=2$ очевидно, для $n>3$ аналогично); в $\mathbb R^3$ введена декартова прямоугольная система координат [Л6, с.\,4].
+
+\textbf{Определение 1 (кривая) [Л6, с.\,4].} Пусть на $[a,b]$ задана вектор-функция $\rr=\rr(t)=\{x(t),y(t),z(t)\}$, $t\in[a,b]$. Каждому $t$ соответствует точка $M=M(\rr(t))$. Обозначим $A=M(\rr(a))=M_0$ и $B=M(\rr(b))$. Получим кривую $L=\arc{AB}$. Говорят, что кривая $L$ имеет \emph{векторное представление} $\rr(t)$, $t\in[a,b]$, а $L$ --- годограф $\rr(t)$.
+
+\textbf{Определение 2 [Л6, с.\,4].} Кривая $L$ называется \emph{непрерывной} (дифференцируемой, непрерывно дифференцируемой) на $[a,b]$, если $\rr(t)$ непрерывна (дифференцируема, непрерывно дифференцируема) на $[a,b]$ \clarified{} (первое слово определения на скане читается неуверенно).
+
+\textbf{Определение 3 [Л6, с.\,4--5].} Непрерывно дифференцируемая кривая $L$ называется \emph{гладкой}, если для любого $t\in[a,b]$
+\[
+|\rr'(t)|\neq0 .
+\]
+Точка $M_0=M(\rr(t_0))$ называется \emph{особой точкой} кривой $L$, если $|\rr'(t_0)|=0$. Кривая называется \emph{кусочно гладкой}, если она состоит из конечного числа гладких кривых.
+
+\textbf{Определение 4 (вписанная ломаная, длина кривой) [Л6, с.\,5].} Пусть кривая $L$ имеет векторное представление $\rr=\rr(t)$, $t\in[a,b]$, и является гладкой без особых точек. Рассмотрим разбиение $\tau=\{t_i\}_{i=0}^{n}$ отрезка $[a,b]$:
+\[
+a=t_0<t_1<\dots<t_n=b .
+\]
+На кривой получим точки $M_i=M(\rr(t_i))$, $i=\overline{0,n}$, а ломаная $M_0M_1\dots M_n$ называется \emph{вписанной} в кривую $L$ (рис.~\ref{fig:polyline}). Обозначим длину этой ломаной
+\[
+l_\tau=\sum_{i=1}^{n}\bigl|\overrightarrow{M_{i-1}M_i}\bigr| .
+\]
+Если существует конечный
+\[
+\boxed{\ L=\sup_\tau l_\tau\ },
+\]
+то он называется \emph{длиной кривой} $L$, а сама кривая называется \emph{спрямляемой}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (M0) at (0,0);
+  \coordinate (M1) at (1.2,1.3);
+  \coordinate (M2) at (2.6,1.6);
+  \coordinate (M3) at (3.9,0.8);
+  \coordinate (M4) at (5.2,1.4);
+  \draw[thick] plot[smooth,tension=0.8] coordinates {(0,0) (1.2,1.3) (2.6,1.6) (3.9,0.8) (5.2,1.4)};
+  \draw[dashed] (M0)--(M1)--(M2)--(M3)--(M4);
+  \foreach \p in {0,1,2,3,4}{\fill (M\p) circle (1.6pt);}
+  \node[below left] at (M0) {$M_0=A$};
+  \node[above left] at (M1) {$M_1$};
+  \node[above] at (M2) {$M_{i-1}$};
+  \node[below] at (M3) {$M_i$};
+  \node[above right] at (M4) {$M_n=B$};
+\end{tikzpicture}
+\caption{Кривая $L$ (сплошная линия) и вписанная в неё ломаная $M_0M_1\dots M_n$ (штриховая), $M_i=M(\rr(t_i))$.}
+\label{fig:polyline}
+\end{figure}
+
+\textbf{Замечание [Л6, с.\,6].} Если точка $C\in\arc{AB}$ и кривая $\arc{AB}$ спрямляема, то кривые $\arc{AC}$ и $\arc{CB}$ также спрямляемы.
+
+% =====================================================================
+\section{Теорема о длине кривой}
+% =====================================================================
+\textbf{Теорема 1 [Л6, с.\,6].} Пусть
+\begin{enumerate}[label=\arabic*),leftmargin=2.2em]
+\item кривая $L$ задана вектор-функцией $\rr=\rr(t)$, $t\in[a,b]$;
+\item $L$ --- гладкая кривая без особых точек.
+\end{enumerate}
+Тогда
+\begin{enumerate}[label=\arabic*),leftmargin=2.2em]
+\item $L$ спрямляема;
+\item длина кривой вычисляется по формуле
+\begin{equation}\label{eq:length}
+\boxed{\ L=\int_a^b|\rr'(t)|\,dt\ }.
+\end{equation}
+\end{enumerate}
+
+% =====================================================================
+\section{Доказательство}
+% =====================================================================
+\textbf{Вспомогательная оценка \restored.} Функция $\rr'(t)$ непрерывна, поэтому $|\rr'(t)|$ непрерывна и на любом отрезке достигает наибольшего значения (теорема Вейерштрасса). Для любого отрезка $[\alpha,\beta]\subset[a,b]$ верно
+\begin{equation}\label{eq:est}
+|\rr(\beta)-\rr(\alpha)|\le\max_{[\alpha,\beta]}|\rr'|\cdot(\beta-\alpha).
+\end{equation}
+Действительно, по формуле Ньютона--Лейбница, применённой к каждой координате, $\rr(\beta)-\rr(\alpha)=\int_\alpha^\beta\rr'(t)\,dt$. Если вектор $\vec v=\rr(\beta)-\rr(\alpha)$ ненулевой, возьмём единичный вектор $\vec e=\vec v/|\vec v|$. Тогда по неравенству Коши--Буняковского $|\vec e\cdot\rr'(t)|\le|\rr'(t)|$, и
+\[
+|\vec v|=\vec e\cdot\vec v=\int_\alpha^\beta\vec e\cdot\rr'(t)\,dt\le\int_\alpha^\beta|\rr'(t)|\,dt\le\max_{[\alpha,\beta]}|\rr'|\cdot(\beta-\alpha).
+\]
+
+\textbf{Оговорка о шаге лектора.} Лектор записывает $\overrightarrow{M_{i-1}M_i}=\rr(t_i)-\rr(t_{i-1})=\rr'(\xi_i)\,\Delta t_i$ ``по теореме Лагранжа'', $\xi_i\in[t_{i-1},t_i]$ [Л6, с.\,6; Л7, с.\,1]. Для вектор-функции равенство с одной точкой $\xi_i$ в общем случае неверно: у окружности $\rr(t)=\{\cos t,\sin t\}$ на $[0,2\pi]$ левая часть равна нулю, а $\rr'\neq0$ всюду. Для доказательства достаточно неравенства по модулю \eqref{eq:est}, поэтому ниже используется оно; в обозначениях лектора $|\rr'(\xi_i)|$ заменяется на $\max_{[t_{i-1},t_i]}|\rr'|$.
+
+\textbf{Шаг 1: кривая спрямляема [Л7, с.\,1].} Пусть $K=\max_{[a,b]}|\rr'(t)|$ (лектор обозначает эту величину $M=\sup|\rr'(t)|$; переобозначено, чтобы не путать с точками $M_i$; максимум существует по непрерывности). Для любого разбиения $\tau$ по оценке~\eqref{eq:est}
+\[
+l_\tau=\sum_{i=1}^{n}\bigl|\rr(t_i)-\rr(t_{i-1})\bigr|\le\sum_{i=1}^{n}K\,\Delta t_i=K\sum_{i=1}^{n}\Delta t_i=K(b-a).
+\]
+Значит, множество $\{l_\tau\}$ ограничено сверху, его точная верхняя грань конечна: $L\le K(b-a)<+\infty$, то есть $L=\arc{AB}$ спрямляема.
+
+\textbf{Шаг 2: длина переменной дуги [Л7, с.\,1].} Для $t\in[a,b]$ пусть $M=M(t)$ и $L(t)$ --- длина дуги $\arc{AM}$; тогда $L(a)=0$, $L(b)=L$. Дуга $\arc{AM(t)}$ спрямляема по замечанию из п.~1. Длина аддитивна \restored: добавление точки к разбиению не уменьшает длину вписанной ломаной (неравенство треугольника), поэтому $\sup$ можно брать по разбиениям, содержащим точку деления; такие разбиения составлены из разбиений двух частей кривой, и $l_\tau$ равна сумме длин двух ломаных. Отсюда при $\Delta t>0$
+\[
+L(t+\Delta t)-L(t)=\text{длина дуги }\arc{M(t)M(t+\Delta t)}.
+\]
+
+\textbf{Шаг 3: $L'(t)=|\rr'(t)|$ [Л7, с.\,1].} Пусть $\Delta t>0$. Оценим длину дуги $\arc{M(t)M(t+\Delta t)}$.
+\begin{itemize}
+\item Снизу: длина дуги не меньше длины вписанной ломаной с единственным звеном $M(t)M(t+\Delta t)$, то есть не меньше $|\rr(t+\Delta t)-\rr(t)|$.
+\item Сверху: по шагу~1, применённому к отрезку $[t,t+\Delta t]$ (то есть по оценке~\eqref{eq:est} для каждого звена любой вписанной ломаной), длина не больше $|\rr'(\eta)|\,\Delta t$, где $\eta\in[t,t+\Delta t]$ --- точка, в которой $|\rr'|$ достигает наибольшего значения на этом отрезке.
+\end{itemize}
+Итак,
+\[
+|\rr(t+\Delta t)-\rr(t)|\le L(t+\Delta t)-L(t)\le|\rr'(\eta)|\,\Delta t,\qquad\eta\in[t,t+\Delta t].
+\]
+Разделим на $\Delta t>0$:
+\[
+\Bigl|\frac{\rr(t+\Delta t)-\rr(t)}{\Delta t}\Bigr|\le\frac{L(t+\Delta t)-L(t)}{\Delta t}\le|\rr'(\eta)|,\qquad\eta\in[t,t+\Delta t].
+\]
+При $\Delta t\to0$ имеем $\eta\to t$. Левая часть стремится к $|\rr'(t)|$ по определению производной, правая --- к $|\rr'(t)|$ по непрерывности $\rr'$. По теореме о зажатой функции существует
+\[
+L'(t)=|\rr'(t)| .
+\]
+Для $\Delta t<0$ рассуждение то же, с отрезком $[t+\Delta t,t]$ \restored; на концах $a$ и $b$ производная односторонняя. Функция $L'(t)=|\rr'(t)|$ непрерывна.
+
+\textbf{Шаг 4: формула Ньютона--Лейбница [Л7, с.\,1].} Так как $L(t)$ --- первообразная непрерывной функции $|\rr'(t)|$ на $[a,b]$, а $L(a)=0$,
+\[
+L=L(b)-L(a)=\int_a^b|\rr'(t)|\,dt.\qedmath
+\]
+
+\textbf{Роль условий \restored.} Непрерывность $\rr'$ нужна для максимума $|\rr'|$ на отрезке (шаг~1), для перехода к пределу $\eta\to t$ (шаг~3) и для интегрируемости в \eqref{eq:length}. Условие $|\rr'(t)|\neq0$ в доказательстве не использовалось: формула \eqref{eq:length} верна для любой непрерывно дифференцируемой кривой, а отсутствие особых точек в формулировке лектора лишь стандартное требование гладкости.
+
+% =====================================================================
+\section{Частные случаи формулы длины [Л7, с.\,1--2]}
+% =====================================================================
+\textbf{A. Кривая --- график функции $y=y(x)$.} Пусть $L$: $\begin{cases}x=t,\\ y=y(x),\end{cases}$ $a\le t\le b$, то есть $L$ --- график функции $y=y(x)$, $x\in[a,b]$. Тогда
+\[
+\rr(t)=\rr(x)=\{x,\,y(x)\},\qquad\rr'(x)=\{1,\,y'(x)\},\qquad|\rr'(x)|=\sqrt{1+(y_x')^2},
+\]
+и по формуле~\eqref{eq:length}
+\[
+\boxed{\ L=\int_a^b\sqrt{1+(y_x')^2}\,dx\ }.
+\]
+Особых точек нет: $|\rr'(x)|\ge1$.
+
+\textbf{B. Кривая в полярных координатах $\rho=\rho(\varphi)$.} Пусть $L$: $\rho=\rho(\varphi)$, $\begin{cases}x=\rho(\varphi)\cos\varphi,\\ y=\rho(\varphi)\sin\varphi,\end{cases}$ $\alpha\le\varphi\le\beta$. Тогда $\rr=\rr(\varphi)=\{\rho(\varphi)\cos\varphi,\ \rho(\varphi)\sin\varphi\}$ и
+\[
+\rr'(\varphi)=\{\rho_\varphi'\cos\varphi-\rho(\varphi)\sin\varphi,\ \rho_\varphi'\sin\varphi+\rho(\varphi)\cos\varphi\},\qquad|\rr'(\varphi)|=\sqrt{(\rho_\varphi')^2+(\rho(\varphi))^2}.
+\]
+По формуле~\eqref{eq:length}
+\[
+\boxed{\ L=\int_\alpha^\beta\sqrt{(\rho_\varphi')^2+(\rho(\varphi))^2}\,d\varphi\ }.
+\]
+Здесь особая точка возможна лишь там, где $\rho=\rho'=0$; по замечанию выше формула верна и в этом случае (достаточно, чтобы $\rho$ была непрерывно дифференцируема).
+
+\end{document}

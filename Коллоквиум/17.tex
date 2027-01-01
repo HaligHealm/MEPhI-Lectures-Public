@@ -1,0 +1,257 @@
+% ============================================================
+% Билет 17. Условия независимости криволинейного интеграла
+% от пути интегрирования на плоскости и в пространстве
+% (ЛаПлаз, 3 семестр 2026). Автономный файл.
+% Компиляция: pdfLaTeX (Overleaf) ИЛИ XeLaTeX (tectonic в Obsidian);
+% преамбула переключается автоматически через \ifPDFTeX.
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{amsmath}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  \usepackage{amsmath}
+  \usepackage{unicode-math}
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{russian}
+  \setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setmathfont{STIXTwoMath-Regular.otf}
+\fi
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{decorations.markings}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=3em
+
+% ---------- обозначения ----------
+\newcommand{\clarified}{\emph{(уточнено по смыслу)}}
+\newcommand{\restored}{\emph{(восстановлено по смыслу)}}
+\newcommand{\qedbox}{\ensuremath{\vbox{\hrule height .4pt\hbox{\vrule width .4pt\kern1.1ex\vbox{\kern1.1ex}\vrule width .4pt}\hrule height .4pt}}}
+\newcommand{\qedmark}{\hfill\qedbox}
+\newcommand{\qedmath}{\qquad\qedbox}
+\newcommand{\FF}{\vec F}
+\newcommand{\rr}{\vec r}
+\newcommand{\arc}[1]{\ensuremath{\overset{\smile}{#1}}}
+\newcommand{\Gb}{\overline G}
+
+% стрелка по середине линии (направление обхода)
+\tikzset{midarrow/.style={decoration={markings,mark=at position 0.5 with {\arrow[scale=1.5]{>}}},postaction={decorate}}}
+
+\title{Билет 17\\[2pt]\large Условия независимости криволинейного интеграла\\
+от пути интегрирования на плоскости и в пространстве}
+\author{ЛаПлаз, 3 семестр, 2026}
+\date{15 октября 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Источники.} Рукописные конспекты лекций~9 (12.10.2026) и~10 (14.10.2026), §5: [Л9, с.\,4] --- определение односвязной области и условия теоремы~1; [Л9, с.\,5] --- утверждения (1)--(4) и доказательство переходов $[1]\to[2]$, начало $[2]\to[3]$; [Л10, с.\,1] --- окончание $[2]\to[3]$, переходы $[3]\to[4]$, $[4]\to[1]$, замечание~1; [Л10, с.\,2] --- пример. Номер страницы --- номер внутри файла лекции. Пометки \clarified{} и \restored{} отмечают места, где запись нечёткая или шаг пропущен; их стоит сверить со своим конспектом. Ссылки на билеты~15 и~16 --- на криволинейный интеграл 2-го рода и на формулу Грина. \emph{В конспекте разобран только плоский случай; про пространство см. в конце.}
+
+% =====================================================================
+\section{Определение односвязной области}
+% =====================================================================
+\textbf{Определение 1 [Л9, с.\,4].} Пусть $G\subset\mathbb R^2$ --- некоторая область (открытое связное множество). Область $G$ называется \emph{односвязной}, если любой контур, целиком лежащий в области $G$, ограничивает область, целиком лежащую в $G$ (рис.~\ref{fig:conn}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % ---- односвязная ----
+  \begin{scope}
+    \draw[thick] (0,0) ellipse (2 and 1.4);
+    \fill[gray!25] (0.2,0.1) ellipse (1.0 and 0.65);
+    \draw[thick,midarrow] (0.2,0.1) ellipse (1.0 and 0.65);
+    \node at (-1.5,0.9) {$G$};
+    \node at (0.2,0.1) {$G_L$};
+    \node at (1.55,0.05) {$L$};
+    \node at (0,-2.0) {односвязная};
+  \end{scope}
+  % ---- неодносвязная ----
+  \begin{scope}[xshift=7cm]
+    \fill[gray!12] (0,0) ellipse (2 and 1.4);
+    \draw[thick] (0,0) ellipse (2 and 1.4);
+    \fill[white] (0,0) ellipse (0.6 and 0.42);
+    \draw[thick] (0,0) ellipse (0.6 and 0.42);
+    \draw[thick,midarrow] (0,0) ellipse (1.25 and 0.9);
+    \node at (-1.65,0.95) {$G$};
+    \node at (0,0) {\small $\notin G$};
+    \node at (1.0,0.9) {$L$};
+    \node at (0,-2.0) {неодносвязная};
+  \end{scope}
+\end{tikzpicture}
+\caption{Слева: контур $L$ ограничивает область $G_L\subset G$. Справа: контур $L$ охватывает «дыру», и область, которую он ограничивает, целиком в $G$ не лежит.}
+\label{fig:conn}
+\end{figure}
+
+% =====================================================================
+\section{Теорема об условиях независимости от пути}
+% =====================================================================
+\textbf{Теорема 1 [Л9, с.\,4--5].} Пусть
+\begin{enumerate}[label=\arabic*),leftmargin=2.2em]
+\item $G\subset\mathbb R^2$ --- ограниченная односвязная область;
+\item $\Gamma=\partial G$ --- кусочно гладкая ориентированная кривая;
+\item функции $P(x,y)$, $Q(x,y)$ непрерывны на $\Gb=G\cup\Gamma$ вместе с $\dfrac{\partial P}{\partial y}$ и $\dfrac{\partial Q}{\partial x}$.
+\end{enumerate}
+Тогда следующие утверждения равносильны:
+\begin{enumerate}[label=\textbf{[\arabic*]},leftmargin=2.6em]
+\item $\displaystyle\oint_L P\,dx+Q\,dy=0$, где $L$ --- любой замкнутый контур, целиком содержащийся в $G$;
+\item $\displaystyle\int_{\arc{AB}}P\,dx+Q\,dy$ не зависит от формы пути $\arc{AB}$, а зависит только от точек $A,B\in G$;
+\item существует функция $u(x,y)$, определённая на $\Gb$, такая что $du=P\,dx+Q\,dy$;
+\item на области $G$ выполнено $\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}$.
+\end{enumerate}
+
+% =====================================================================
+\section{Доказательство теоремы 1}
+% =====================================================================
+\textbf{Идея.} Доказательство идёт по циклу $[1]\to[2]\to[3]\to[4]\to[1]$: тогда каждое утверждение следует из любого другого, то есть все четыре равносильны. Переход $[1]\to[2]$ --- чистая алгебра интегралов (билет~15), $[2]\to[3]$ --- построение потенциала интегралом с переменным концом, $[3]\to[4]$ --- равенство смешанных производных, $[4]\to[1]$ --- формула Грина (билет~16).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % ---- два пути ----
+  \begin{scope}
+    \draw[thick,midarrow] plot[smooth] coordinates {(0,0)(1.2,1.1)(2.8,1.2)(4,0.4)};
+    \draw[thick,midarrow] plot[smooth] coordinates {(0,0)(1.3,-0.7)(2.8,-0.6)(4,0.4)};
+    \fill (0,0) circle (1.4pt) node[left] {$A$};
+    \fill (4,0.4) circle (1.4pt) node[right] {$B$};
+    \node at (2.0,1.45) {$m$};
+    \node at (2.0,-1.15) {$n$};
+    \node at (2.0,-1.8) {$[1]\to[2]$};
+  \end{scope}
+  % ---- путь ABM ----
+  \begin{scope}[xshift=7.2cm]
+    \draw[thick,midarrow] plot[smooth] coordinates {(0,0)(0.8,0.9)(1.5,0.8)(2.2,1.2)};
+    \draw[thick,midarrow] (2.2,1.2)--(3.8,1.2);
+    \fill (0,0) circle (1.4pt) node[left] {$A$};
+    \fill (2.2,1.2) circle (1.4pt) node[above left] {$B(x,y)$};
+    \fill (3.8,1.2) circle (1.4pt) node[above right] {$M(x+\Delta x,y)$};
+    \node[below] at (3.0,1.15) {\small $y=\mathrm{const}$};
+    \node at (2.0,-1.7) {$[2]\to[3]$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Слева: два пути $\arc{AmB}$ и $\arc{AnB}$ с общими концами. Справа: путь $\arc{ABM}$ складывается из $\arc{AB}$ и горизонтального отрезка $BM$.}
+\label{fig:paths}
+\end{figure}
+
+\begin{enumerate}[label=\textbf{Шаг \arabic*.},leftmargin=3.6em]
+\item \textbf{$[1]\to[2]$ [Л9, с.\,5].} Пусть $A,B\in G$ и $\arc{AmB}$, $\arc{AnB}$ --- два пути в $G$ с общими концами (рис.~\ref{fig:paths}, слева). Тогда $\arc{AmBnA}$ --- замкнутый контур, целиком лежащий в $G$, и по~$[1]$
+\[
+0=\oint_{\arc{AmBnA}}P\,dx+Q\,dy=\int_{\arc{AmB}}P\,dx+Q\,dy-\int_{\arc{AnB}}P\,dx+Q\,dy,
+\]
+то есть
+\[
+\int_{\arc{AmB}}P\,dx+Q\,dy=\int_{\arc{AnB}}P\,dx+Q\,dy .
+\]
+(Знак минус --- от смены ориентации пути $\arc{BnA}\to\arc{AnB}$, свойство~$1^\circ$ билета~15.) Пути $m$ и $n$ произвольны, значит, интеграл зависит только от $A$ и $B$. \emph{Если пути имеют общие точки, кроме концов, контур $\arc{AmBnA}$ разбивается на конечное число замкнутых контуров, и рассуждение применяется к каждому \restored{}.}\qedmark
+
+\item \textbf{$[2]\to[3]$ [Л9, с.\,5; Л10, с.\,1].} Пусть интеграл $\int_{\arc{AB}}P\,dx+Q\,dy$ не зависит от формы пути, $A(x_0,y_0)$ --- фиксированная точка, $B(x,y)\in G$ --- произвольная. Определим
+\[
+u(x,y)=u(B):=\int_{\arc{AB}}P\,dx+Q\,dy .
+\]
+(Определение корректно: по~$[2]$ значение не зависит от пути; любую точку $B$ можно соединить с $A$ кусочно гладким путём в $G$, так как $G$ связна \restored.)
+
+Возьмём точку $M(x+\Delta x,y)$ при малом $\Delta x$ (отрезок $BM$ лежит в $G$, так как $G$ открыта \restored; рис.~\ref{fig:paths}, справа). Так как интеграл не зависит от пути, $u(M)$ можно считать по пути $\arc{ABM}$, и по аддитивности (свойство~$2^\circ$ билета~15)
+\[
+\begin{aligned}
+\frac1{\Delta x}\bigl[u(x+\Delta x,y)-u(x,y)\bigr]&=\frac1{\Delta x}\Bigl[\int_{\arc{ABM}}P\,dx+Q\,dy-\int_{\arc{AB}}P\,dx+Q\,dy\Bigr]\\
+&=\frac1{\Delta x}\int_{BM}P\,dx+Q\,dy .
+\end{aligned}
+\]
+На отрезке $BM$ имеем $y=\mathrm{const}$, $dy=0$, поэтому по теореме о среднем ($P$ непрерывна)
+\[
+\begin{aligned}
+\frac1{\Delta x}\int_{BM}P\,dx+Q\,dy&=\frac1{\Delta x}\int_x^{x+\Delta x}P(t,y)\,dt=\frac1{\Delta x}\,P(x+\theta\Delta x,\,y)\int_x^{x+\Delta x}dt\\
+&=P(x+\theta\Delta x,\,y)\xrightarrow[\Delta x\to0]{}P(x,y),
+\end{aligned}
+\]
+где $0<\theta<1$. Итак,
+\[
+\lim_{\Delta x\to0}\frac{u(x+\Delta x,y)-u(x,y)}{\Delta x}=u'_x=P(x,y).
+\]
+Аналогично (отрезок с $x=\mathrm{const}$, $dx=0$) получаем $u'_y=Q(x,y)$.
+В силу непрерывности $P$ и $Q$ получаем: функция $u(x,y)$ определена (в конспекте --- на $\Gb$), её частные производные непрерывны, и
+\[
+du(x,y)=P(x,y)\,dx+Q(x,y)\,dy .\qedmark
+\]
+
+\item \textbf{$[3]\to[4]$ [Л10, с.\,1].} Пусть существует $u(x,y)$ с $du=P\,dx+Q\,dy$. Тогда $P=\dfrac{\partial u}{\partial x}$, $Q=\dfrac{\partial u}{\partial y}$ непрерывны на $\Gb$ вместе с $\dfrac{\partial P}{\partial y}$ и $\dfrac{\partial Q}{\partial x}$ (условие~3 теоремы), то есть непрерывны смешанные производные $u_{xy}$ и $u_{yx}$. По теореме о смешанных производных
+\[
+\frac{\partial P}{\partial y}=\frac{\partial^2u}{\partial y\,\partial x}=\frac{\partial^2u}{\partial x\,\partial y}=\frac{\partial Q}{\partial x}\quad\text{на }\Gb.\qedmark
+\]
+
+\item \textbf{$[4]\to[1]$ [Л10, с.\,1].} Пусть $\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}$ на $\Gb$, и $L$ --- замкнутый контур в $G$. Так как $G$ односвязна, $L$ ограничивает область $G_L\subset G$ (определение~1), и к ней применима формула Грина (билет~16; для отрицательной ориентации $L$ интеграл лишь меняет знак \restored{}):
+\[
+\oint_L P\,dx+Q\,dy\overset{\text{ф-ла Грина}}{=}\iint_{G_L}\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\,dx\,dy=\iint_{G_L}0\,dx\,dy=0 .\qedmath
+\]
+\end{enumerate}
+
+\textbf{Роль условий \restored.} Односвязность используется ровно в шаге~4: именно она гарантирует, что контур $L$ ограничивает область, лежащую в $G$, где выполнено $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$ и можно применить формулу Грина. Непрерывность $P$ и $Q$ нужна в шаге~2 (теорема о среднем, существование $du$), непрерывность $\frac{\partial P}{\partial y}$ и $\frac{\partial Q}{\partial x}$ --- в шагах 3 (смешанные производные) и 4 (формула Грина).
+
+\textbf{Контрпример: без односвязности теорема неверна (не из лекции).} Пусть $G=\{\tfrac12<x^2+y^2<2\}$ (кольцо) и
+\[
+P=-\frac{y}{x^2+y^2},\qquad Q=\frac{x}{x^2+y^2}.
+\]
+Тогда $\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}=\dfrac{y^2-x^2}{(x^2+y^2)^2}$, то есть условие~[4] выполнено. Но для окружности $x=\cos t$, $y=\sin t$ получаем
+\[
+\oint_L P\,dx+Q\,dy=\int_0^{2\pi}\bigl(\sin^2t+\cos^2t\bigr)\,dt=2\pi\ne0 ,
+\]
+то есть~[1] не выполнено. Контур $L$ охватывает «дыру» (рис.~\ref{fig:conn}, справа), и формулу Грина к нему применить нельзя.
+
+% =====================================================================
+\section{Потенциал векторного поля}
+% =====================================================================
+\textbf{Замечание 1 [Л10, с.\,1--2].}
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item На области $G$ задано плоское векторное поле $\FF=\{P,Q\}$: в каждой точке $G$ задан вектор $\FF$.
+\item Векторное поле $\FF=\{P,Q\}$ называется \emph{потенциальным}, если существует скалярная функция $u(x,y)$ на $G$, такая что $du=P\,dx+Q\,dy$, то есть $\exists\,\dfrac{\partial u}{\partial x}=P$, $\exists\,\dfrac{\partial u}{\partial y}=Q$. Функция $u(x,y)$ называется \emph{потенциалом} плоского векторного поля $\FF$. Теорема~1 указывает условия существования потенциального векторного поля.
+\item Из теоремы~1 следует, что потенциал находится с точностью до константы, и
+\[
+\boxed{\ \int_{\arc{AB}}P\,dx+Q\,dy=\int_{\arc{AB}}(\FF,\vec e)\,dl=u(B)-u(A)\ },
+\]
+где $\vec e$ --- единичный (касательный) вектор.
+\end{enumerate}
+\emph{Пояснения \restored{}.} Формула в п.~3 --- аналог формулы Ньютона--Лейбница: если $\arc{AB}$ задана параметрически, $\rr=\rr(t)$, $t\in[a,b]$, то $\dfrac d{dt}u(x(t),y(t))=P\,x'(t)+Q\,y'(t)$, и интеграл $\int_a^b(Px'+Qy')\,dt$ равен $u(B)-u(A)$. Первое равенство --- связь интегралов 2-го и 1-го рода (свойство~$4^\circ$ билета~15). У разности двух потенциалов градиент равен нулю, поэтому в связной области она постоянна.
+
+% =====================================================================
+\section{Пример нахождения потенциала [Л10, с.\,2]}
+% =====================================================================
+Найти функцию $z(x,y)$, если
+\[
+dz=\underbrace{(x^2+2xy-y^2)}_{P(x,y)}\,dx+\underbrace{(x^2-2xy-y^2)}_{Q(x,y)}\,dy .
+\]
+\begin{enumerate}[label=\arabic*),leftmargin=2.2em]
+\item Проверим условие потенциальности~[4] теоремы~1:
+\[
+P'_y=2x-2y=Q'_x=2x-2y .
+\]
+($P,Q$ --- многочлены, поэтому условия теоремы выполнены в любой ограниченной односвязной области, например в круге \restored{}.)
+\item Из $z'_x=P$ интегрируем по $x$ (константа интегрирования зависит от $y$):
+\[
+z(x,y)=\int P(x,y)\,dx=\int(x^2+2xy-y^2)\,dx=\frac{x^3}3+x^2y-xy^2+C(y).
+\]
+\item Из $z'_y=Q$ находим $C(y)$: считаем производную по $y$,
+\[
+z'_y=x^2-2xy+C'(y)=x^2-2xy-y^2\ \Rightarrow\ C'(y)=-y^2\ \Rightarrow\ C(y)=-\frac{y^3}3+c .
+\]
+\item Ответ:
+\[
+\boxed{\ z(x,y)=\frac{x^3}3+x^2y-xy^2-\frac{y^3}3+c\ }.
+\]
+\end{enumerate}
+
+% =====================================================================
+\section{Пространственный случай}
+% =====================================================================
+В конспектах лекций~9--10 (§5) условия независимости от пути разобраны \emph{только для плоскости}. Формулировка и доказательство для $\mathbb R^3$ (поле $\FF=\{P,Q,R\}$ в односвязной области пространства) в лекциях не изложены; чтобы не придумывать недостающего, их нужно брать из учебника или из следующих лекций.
+
+\end{document}

@@ -1,0 +1,240 @@
+% ============================================================
+% Билет 15. Криволинейный интеграл второго рода и его свойства.
+% Вычисление криволинейного интеграла второго рода
+% (ЛаПлаз, 3 семестр 2026). Автономный файл.
+% Компиляция: pdfLaTeX (Overleaf) ИЛИ XeLaTeX (tectonic в Obsidian);
+% преамбула переключается автоматически через \ifPDFTeX.
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{amsmath}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  \usepackage{amsmath}
+  \usepackage{unicode-math}
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{russian}
+  \setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setmathfont{STIXTwoMath-Regular.otf}
+\fi
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=3em
+
+% ---------- обозначения ----------
+\newcommand{\clarified}{\emph{(уточнено по смыслу)}}
+\newcommand{\restored}{\emph{(восстановлено по смыслу)}}
+\newcommand{\qedbox}{\ensuremath{\vbox{\hrule height .4pt\hbox{\vrule width .4pt\kern1.1ex\vbox{\kern1.1ex}\vrule width .4pt}\hrule height .4pt}}}
+\newcommand{\qedmark}{\hfill\qedbox}
+\newcommand{\qedmath}{\qquad\qedbox}
+\newcommand{\rr}{\vec r}
+\newcommand{\FF}{\vec F}
+\newcommand{\arc}[1]{\ensuremath{\overset{\smile}{#1}}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Билет 15\\[2pt]\large Криволинейный интеграл второго рода и его свойства.\\
+Вычисление криволинейного интеграла второго рода}
+\author{ЛаПлаз, 3 семестр, 2026}
+\date{14 октября 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Источники.} Рукописный конспект лекции~8 (05.10.2026): [Л8, с.\,1--2] --- определения; [Л8, с.\,2--3] --- теорема~1 о сведении к определённому интегралу с доказательством; [Л8, с.\,4] --- частные случаи и свойства 1$^\circ$--3$^\circ$; [Л8, с.\,4--5] --- свойство~4$^\circ$ и пример. Номер страницы --- номер внутри файла лекции. Пометки \clarified{} и \restored{} отмечают места, где запись нечёткая или шаг пропущен; их стоит сверить со своим конспектом. Гладкость, особые точки и длина кривой --- как в билете~13.
+
+% =====================================================================
+\section{Определения}
+% =====================================================================
+\textbf{Определение 1 (интегральная сумма, интеграл 2-го рода) [Л8, с.\,1--2].} Пусть в $\mathbb R^3$ задано евклидово пространство и декартова прямоугольная система координат $Oxyz$.
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em]
+\item Пусть $\Gamma=\arc{AB}$ --- спрямляемая кривая без самопересечений и особых точек с векторным представлением $\rr=\rr(t)=\{x(t),y(t),z(t)\}$, $t\in[a,b]$:
+\[
+\Gamma=\{M\in\mathbb R^3:\ M(\rr(t))=M(x(t),y(t),z(t)),\ t\in[a,b]\}.
+\]
+\item Пусть $A=A(\rr(a))$, $B=B(\rr(b))$. Рассмотрим разбиение $\tau=\{t_i\}_{i=0}^n$ отрезка $[a,b]$ и получим точки $M_i=M(\rr(t_i))$ и векторы
+\[
+\Delta\rr_i=\rr(t_i)-\rr(t_{i-1})=\{\Delta x_i,\Delta y_i,\Delta z_i\},\qquad\Delta x_i=x(t_i)-x(t_{i-1}),\ \text{и т.\,д.}
+\]
+\item Введём \emph{ориентацию} кривой $\Gamma=\arc{AB}$: при росте параметра $t$ от $a$ к $b$ точка $M(t)$ <<пробегает>> кривую от начальной точки $A$ к точке $B$; такое направление считается \emph{положительным} (заданным).
+\item Пусть на кривой $\Gamma$ задана вектор-функция $\FF(\rr(t))$, $t\in[a,b]$, где
+\[
+\FF=\{P(x,y,z),\,Q(x,y,z),\,R(x,y,z)\}.
+\]
+\item На каждом отрезке $[t_{i-1},t_i]$ выберем точку $\xi_i$ и соответствующую ей точку $N_i=N(\rr(\xi_i))\in\arc{M_{i-1}M_i}$ (рис.~\ref{fig:sum2}) и составим \emph{интегральную сумму}
+\[
+\sigma\bigl(\FF,\tau,\{N_i\}_{i=1}^n\bigr)=\sum_{i=1}^{n}\bigl(\FF(N_i),\Delta\rr_i\bigr)=\sum_{i=1}^{n}\bigl[P(N_i)\,\Delta x_i+Q(N_i)\,\Delta y_i+R(N_i)\,\Delta z_i\bigr].
+\]
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (M0) at (0,0);
+  \coordinate (A1) at (2.8,1.5);
+  \coordinate (N)  at (3.5,1.2);
+  \coordinate (A2) at (4.3,0.8);
+  \coordinate (Mn) at (5.6,1.3);
+  \draw[thick] plot[smooth,tension=0.8] coordinates {(0,0) (1.4,1.3) (2.8,1.5) (3.5,1.2) (4.3,0.8) (5.6,1.3)};
+  \draw[->,thick] (A1)--(A2) node[pos=0.8,right=3pt] {$\Delta\vec r_i$};
+  \draw[->,thick] (N)--(4.4,1.75) node[right] {$\vec F(N_i)$};
+  \foreach \p in {M0,A1,N,A2,Mn}{\fill (\p) circle (1.6pt);}
+  \node[below left] at (M0) {$A$};
+  \node[above left] at (A1) {$M_{i-1}$};
+  \node[below left] at (N) {$N_i$};
+  \node[below] at (A2) {$M_i$};
+  \node[above right] at (Mn) {$B$};
+  \draw[->] (0.2,-0.5) -- (1.2,-0.5) node[midway,below] {\small ориентация $\Gamma$};
+\end{tikzpicture}
+\caption{К определению интегральной суммы: векторы $\Delta\vec r_i=\overrightarrow{M_{i-1}M_i}$ и значения $\vec F(N_i)$ в промежуточных точках.}
+\label{fig:sum2}
+\end{figure}
+
+\textbf{Замечание [Л8, с.\,2].} $\sigma(\FF,\tau,\{N_i\})=\sigma(\FF,\tau,\{\xi_i\})$; это равенство справедливо в силу того, что $\Gamma=\arc{AB}$ не содержит самопересечений.
+
+\textbf{Определение 2 [Л8, с.\,2].} Если существует конечный предел
+\[
+\lim_{\lambda(\tau)\to0}\sigma\bigl(\FF,\tau,\{N_i\}_{i=1}^n\bigr)=I\in\mathbb R,\qquad\lambda(\tau)=\max_{1\le i\le n}|\Delta\rr_i|,
+\]
+то $\FF(M)$ называется \emph{интегрируемой} по кривой $\Gamma=\arc{AB}$, а
+\[
+\boxed{\ I=\int_\Gamma\FF(M)\,d\rr:=\int_{\arc{AB}}\bigl(\FF(\rr(t)),\Delta\rr(t)\bigr)\ }
+\]
+называется \emph{криволинейным интегралом 2-го рода} функции $\FF(M)$ по ориентированной кривой $\Gamma$. Мелкость $\lambda(\tau)$ здесь --- наибольшая длина хорды $|\Delta\rr_i|$.
+
+\textbf{Замечание [Л8, с.\,2].} Равенство $I=\lim\limits_{\lambda(\tau)\to0}\sigma(\FF,\tau,\{N_i\})$ означает, что
+\[
+\forall\eps>0\ \exists\delta=\delta(\eps)>0:\ \forall\tau,\ \lambda(\tau)<\delta,\ \forall\{N_i\},\ N_i\in\arc{M_{i-1}M_i}\ \Rightarrow\ \bigl|\sigma(\FF,\tau,\{N_i\})-I\bigr|<\eps .
+\]
+
+% =====================================================================
+\section{Вычисление: сведение к определённому интегралу}
+% =====================================================================
+\textbf{Теорема 1 [Л8, с.\,2--3].} Пусть
+\begin{enumerate}[label=\arabic*),leftmargin=2.2em]
+\item кривая $\Gamma=\arc{AB}$ гладкая, без особых точек и самопересечений, с векторным представлением $\rr=\rr(t)$, $t\in[a,b]$;
+\item $\Gamma$ ориентирована при изменении параметра от $a$ к $b$;
+\item задана вектор-функция $\FF=\{P(x,y,z),Q(x,y,z),R(x,y,z)\}$, непрерывная вдоль $\Gamma$.
+\end{enumerate}
+Тогда интеграл существует и
+\begin{equation}\label{eq:reduce2}
+\boxed{\ \int_\Gamma\FF(M)\,d\rr=\int_{\arc{AB}}\bigl(\FF(\rr(t)),\Delta\rr(t)\bigr)=\int_a^b\bigl(\FF(\rr(t)),\rr'(t)\bigr)\,dt\ }.
+\end{equation}
+
+\section{Доказательство теоремы 1}
+\textbf{Идея.} Приращение $\Delta\rr_i$ равно $\int_{t_{i-1}}^{t_i}\rr'(t)\,dt$, поэтому интегральная сумма почти совпадает с интегралом $\int_a^b(\FF(\rr(t)),\rr'(t))\,dt$, разбитым на куски. Разность оценивается равномерной непрерывностью $\FF(\rr(t))$. Длину кривой $\Gamma$ обозначим $\ell=\int_a^b|\rr'(t)|\,dt>0$ (в лекции она обозначена буквой $L$).
+
+\begin{enumerate}[label=\textbf{Шаг \arabic*.},leftmargin=3.6em]
+\item Возьмём разбиение $\tau=\{t_i\}_{i=0}^n$, $a=t_0<t_1<\dots<t_n=b$, и точки $M_i=M(t_i)$. Тогда
+\[
+\Delta\rr_i=\rr(t_i)-\rr(t_{i-1})=\int_{t_{i-1}}^{t_i}\rr'(t)\,dt .
+\]
+(Формула Ньютона--Лейбница для каждой координаты; $\rr'$ непрерывна \restored.)
+\item На каждом $[t_{i-1},t_i]$ выберем $\xi_i$, получим $N_i=N(\rr(\xi_i))$ и составим интегральную сумму
+\[
+\sigma\bigl(\FF,\tau,\{N_i\}\bigr)=\sum_{i=1}^{n}\bigl(\FF(N_i),\Delta\rr_i\bigr)=\sum_{i=1}^{n}\Bigl(\FF(\rr(\xi_i)),\int_{t_{i-1}}^{t_i}\rr'(t)\,dt\Bigr).
+\]
+\item Рассмотрим разность $A$ между интегралом из \eqref{eq:reduce2} и этой суммой. Разобьём интеграл по отрезкам $[t_{i-1},t_i]$ и внесём постоянный вектор $\FF(\rr(\xi_i))$ под знак интеграла:
+\[
+\begin{aligned}
+A&=\Bigl|\int_a^b\bigl(\FF(\rr(t)),\rr'(t)\bigr)\,dt-\sum_{i=1}^{n}\Bigl(\FF(\rr(\xi_i)),\int_{t_{i-1}}^{t_i}\rr'(t)\,dt\Bigr)\Bigr|\\
+&=\Bigl|\sum_{i=1}^{n}\int_{t_{i-1}}^{t_i}\bigl(\FF(\rr(t))-\FF(\rr(\xi_i)),\ \rr'(t)\bigr)\,dt\Bigr|\le\sum_{i=1}^{n}\int_{t_{i-1}}^{t_i}\bigl|\FF(\rr(t))-\FF(\rr(\xi_i))\bigr|\,|\rr'(t)|\,dt .
+\end{aligned}
+\]
+Последний переход --- неравенство Коши--Буняковского для скалярного произведения: $|(\vec u,\vec v)|\le|\vec u|\,|\vec v|$.
+\item Функция $\FF(\rr(t))$ непрерывна на $[a,b]$, значит, равномерно непрерывна на нём (теорема Кантора): для любого $\eps>0$ найдётся $\delta=\delta(\eps)>0$, такое что для всех $t,\xi_i\in[t_{i-1},t_i]$
+\[
+|t-\xi_i|<\delta\ \Rightarrow\ \bigl|\FF(\rr(t))-\FF(\rr(\xi_i))\bigr|<\frac{\eps}{2\ell}.
+\]
+\emph{Связь мелкости $\lambda(\tau)$ с шагом по параметру} \restored{}. Лектор переходит от $\lambda(\tau)\to0$ к условию $|t-\xi_i|<\delta$ без пояснений. Здесь используется отсутствие самопересечений: $\rr$ непрерывна и взаимно однозначна на отрезке $[a,b]$, поэтому обратное отображение $\rr^{-1}:\Gamma\to[a,b]$ непрерывно на компакте $\Gamma$, а значит, равномерно непрерывно. Следовательно, найдётся $\eta>0$, такое что $|\rr(s)-\rr(t)|<\eta\Rightarrow|s-t|<\delta$. Если $\lambda(\tau)<\eta$, то $|\Delta\rr_i|=|\rr(t_i)-\rr(t_{i-1})|<\eta$, откуда $\Delta t_i=t_i-t_{i-1}<\delta$ при всех $i$, и тогда $|t-\xi_i|\le\Delta t_i<\delta$ для всех $t,\xi_i\in[t_{i-1},t_i]$.
+\item Пусть $\lambda(\tau)<\eta$. Тогда по шагу~3
+\[
+A\le\sum_{i=1}^{n}\int_{t_{i-1}}^{t_i}\frac{\eps}{2\ell}\,|\rr'(t)|\,dt=\frac{\eps}{2\ell}\int_a^b|\rr'(t)|\,dt=\frac{\eps}{2\ell}\cdot\ell=\frac{\eps}{2}<\eps .
+\]
+Итак, $0\le A<\eps$ при $\lambda(\tau)<\eta$ и любом выборе точек $N_i$, а $\eps>0$ произвольно. По определению~2 это значит, что существует
+\[
+\int_\Gamma\bigl(\FF(\rr(t)),\Delta\rr(t)\bigr)=\int_a^b\bigl(\FF(\rr(t)),\rr'(t)\bigr)\,dt .\qedmath
+\]
+\end{enumerate}
+
+\textbf{Роль условий \restored.} Непрерывность $\FF$ даёт равномерную непрерывность $\FF(\rr(t))$ (шаг~4). Непрерывная дифференцируемость $\rr$ нужна для формулы $\Delta\rr_i=\int\rr'\,dt$ и для конечности длины $\ell$. Отсутствие самопересечений связывает $\lambda(\tau)\to0$ с $\Delta t_i\to0$ (шаг~4) и делает интегральную сумму не зависящей от выбора параметра. Ориентация $a\to b$ задаёт знак интеграла: см. свойство~1$^\circ$.
+
+% =====================================================================
+\section{Частные случаи формулы \eqref{eq:reduce2}}
+% =====================================================================
+\textbf{A. Кривая --- график функции $y=y(x)$ [Л8, с.\,4].} Пусть $\Gamma$: $\begin{cases}x=t,\\ y=y(x),\end{cases}$ $a\le t\le b$, и $\FF=\{P(x,y),Q(x,y)\}$ непрерывна вдоль $\Gamma$. Тогда $\rr(t)=\{t,y(t)\}$, $\rr(x)=\{x,y(x)\}$, $\rr'(x)=\{1,y_x'(x)\}$, и по формуле~\eqref{eq:reduce2}
+\[
+\boxed{\ \int_\Gamma\FF(\rr(t))\,d\rr=\int_a^b\bigl(P(x,y)\cdot1+Q(x,y)\cdot y_x'\bigr)\,dx\ }.
+\]
+
+\textbf{B. Кривая --- вертикальный отрезок [Л8, с.\,4].} Пусть $\Gamma$: $\begin{cases}x=a,\\ y=t,\end{cases}$ $c\le t\le d$, и $\FF=\{P(x,y),0\}$. Тогда $\rr(t)=\{a,t\}$, $\rr'(t)=\{0,1\}$ и
+\[
+\int_\Gamma\FF(\rr(t))\,d\rr=\int_c^d\bigl(P(a,t)\cdot0+0\cdot1\bigr)\,dt=0 .
+\]
+Интеграл $\int P\,dx$ по вертикальному отрезку равен нулю.
+
+% =====================================================================
+\section{Свойства криволинейного интеграла 2-го рода}
+% =====================================================================
+Пусть кривая $\Gamma=\arc{AB}$ и вектор-функция $\FF(M)$ удовлетворяют условиям теоремы~1 [Л8, с.\,4].
+
+\textbf{1$^\circ$. Смена ориентации.}
+\[
+\int_{\arc{AB}}\FF(M)\,d\rr=-\int_{\arc{BA}}\FF(M)\,d\rr .
+\]
+Это следует из направления вектора $\Delta\rr_i$: при смене ориентации каждый $\Delta\rr_i$ меняет знак, а вместе с ним --- интегральная сумма и её предел. (В отличие от интеграла 1-го рода, где $\Delta l_i>0$ и от направления обхода ничего не зависит.)
+
+\textbf{2$^\circ$. Аддитивность.} Если $C\in\arc{AB}$ и кривые $\arc{AC}$, $\arc{CB}$ ориентированные, гладкие (удовлетворяют условиям теоремы~1), то
+\[
+\int_{\arc{AB}}\FF(M)\,d\rr=\int_{\arc{AC}}\FF(M)\,d\rr+\int_{\arc{CB}}\FF(M)\,d\rr .
+\]
+
+\textbf{3$^\circ$. Линейность.} Для любых $\alpha,\beta\in\mathbb R$ и $\FF(M),\vec G(M)$, удовлетворяющих условиям теоремы~1 на кривой $\Gamma=\arc{AB}$,
+\[
+\int_\Gamma\bigl(\alpha\,\FF(M)+\beta\,\vec G(M)\bigr)\,d\rr=\alpha\int_\Gamma\FF(M)\,d\rr+\beta\int_\Gamma\vec G(M)\,d\rr .
+\]
+
+\textbf{4$^\circ$. Связь криволинейных интегралов 1-го и 2-го рода [Л8, с.\,4--5].} Пусть $\vec e=\dfrac{\rr'(t)}{|\rr'(t)|}$ --- единичный вектор, сонаправленный с вектором $\rr'(t)$ (то есть единичный касательный вектор к $\Gamma$ в направлении ориентации). Тогда
+\[
+\int_{\arc{AB}}\FF(M)\,d\rr=\int_a^b\bigl(\FF(\rr(t)),\rr'(t)\bigr)\,dt=\int_a^b\Bigl(\FF(\rr(t)),\frac{\rr'(t)}{|\rr'(t)|}\Bigr)|\rr'(t)|\,dt=\int_a^b\bigl(\FF(\rr(t)),\vec e\bigr)\,|\rr'(t)|\,dt .
+\]
+Так как $dl=|\rr'(t)|\,dt$ (билеты~13 и~14), получаем
+\[
+\boxed{\ \int_{\arc{AB}}\FF(M)\,d\rr=\int_\Gamma\bigl(\FF(M),\vec e\bigr)\,dl\ },
+\]
+то есть интеграл 2-го рода --- это интеграл 1-го рода от проекции $\FF$ на касательное направление.
+
+\textbf{О доказательствах \restored.} В конспекте доказательств свойств 2$^\circ$ и 3$^\circ$ нет, а для 1$^\circ$ дано только пояснение выше. Для непрерывных $\FF,\vec G$ эти свойства следуют из формулы \eqref{eq:reduce2} и свойств определённого интеграла (при $C=M(c)$ --- разбиение $\int_a^b=\int_a^c+\int_c^b$; линейность $\int_a^b$). Это мой комментарий, не из лекции.
+
+% =====================================================================
+\section{Пример вычисления [Л8, с.\,5]}
+% =====================================================================
+Вычислить интеграл по замкнутому контуру
+\[
+I=\oint_\Gamma(x+y)\,dx+(x-y)\,dy,\qquad\Gamma:\ \frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\quad a,b>0
+\]
+(криволинейный интеграл 2-го рода, $\FF=\{x+y,\ x-y\}$). Параметризуем эллипс:
+\[
+\begin{cases}x=a\cos\varphi,\\ y=b\sin\varphi,\end{cases}\qquad0\le\varphi\le2\pi,
+\]
+(на конспекте заготовка $x=ar\cos\varphi$, $y=br\sin\varphi$ при $r=1$). Тогда $dx=-a\sin\varphi\,d\varphi$, $dy=b\cos\varphi\,d\varphi$, и по формуле \eqref{eq:reduce2}
+\[
+\begin{aligned}
+I&=\int_0^{2\pi}\Bigl[(a\cos\varphi+b\sin\varphi)(-a\sin\varphi)+(a\cos\varphi-b\sin\varphi)\,b\cos\varphi\Bigr]d\varphi\\
+&=\int_0^{2\pi}\Bigl(-a^2\cos\varphi\sin\varphi-ab\sin^2\varphi+ab\cos^2\varphi-b^2\sin\varphi\cos\varphi\Bigr)d\varphi=\boxed{\ 0\ }.
+\end{aligned}
+\]
+Слагаемые с $\sin\varphi\cos\varphi=\tfrac12\sin2\varphi$ дают нуль на $[0,2\pi]$, а $-ab\sin^2\varphi+ab\cos^2\varphi=ab\cos2\varphi$ тоже даёт нуль (на конспекте использованы формулы понижения степени $\sin^2\varphi=\frac{1-\cos2\varphi}{2}$, $\cos^2\varphi=\frac{1+\cos2\varphi}{2}$).
+
+\end{document}

@@ -1,0 +1,301 @@
+% ============================================================
+% Билет 16. Формула Грина на плоскости. Вычисление площади
+% плоской фигуры при помощи криволинейного интеграла
+% (ЛаПлаз, 3 семестр 2026). Автономный файл.
+% Компиляция: pdfLaTeX (Overleaf) ИЛИ XeLaTeX (tectonic в Obsidian);
+% преамбула переключается автоматически через \ifPDFTeX.
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{amsmath}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  \usepackage{amsmath}
+  \usepackage{unicode-math}
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{russian}
+  \setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setmathfont{STIXTwoMath-Regular.otf}
+\fi
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{decorations.markings}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\emergencystretch=3em
+
+% ---------- обозначения ----------
+\newcommand{\clarified}{\emph{(уточнено по смыслу)}}
+\newcommand{\restored}{\emph{(восстановлено по смыслу)}}
+\newcommand{\qedbox}{\ensuremath{\vbox{\hrule height .4pt\hbox{\vrule width .4pt\kern1.1ex\vbox{\kern1.1ex}\vrule width .4pt}\hrule height .4pt}}}
+\newcommand{\qedmark}{\hfill\qedbox}
+\newcommand{\qedmath}{\qquad\qedbox}
+\newcommand{\FF}{\vec F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Gb}{\overline G}
+
+% стрелка по середине линии (направление обхода)
+\tikzset{midarrow/.style={decoration={markings,mark=at position 0.5 with {\arrow[scale=1.5]{>}}},postaction={decorate}}}
+
+\title{Билет 16\\[2pt]\large Формула Грина на плоскости.\\
+Вычисление площади плоской фигуры при помощи криволинейного интеграла}
+\author{ЛаПлаз, 3 семестр, 2026}
+\date{15 октября 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Источники.} Рукописный конспект лекции~9 (12.10.2026), §4: [Л9, с.\,1--2] --- области типа I и II, простая область, ориентация границы; [Л9, с.\,2--3] --- теорема~1 (формула Грина) и её доказательство; [Л9, с.\,3] --- замечание~1; [Л9, с.\,3--4] --- замечание~2 (площадь) и пример. Номер страницы --- номер внутри файла лекции. Пометки \clarified{} и \restored{} отмечают места, где запись нечёткая или шаг пропущен; их стоит сверить со своим конспектом. Ссылки на билеты~8 и~15 --- на сведение двойного интеграла к повторному и на криволинейный интеграл 2-го рода.
+
+% =====================================================================
+\section{Определения}
+% =====================================================================
+\textbf{Определение 1 [Л9, с.\,1].} Множество $G\subset\mathbb R^2$ называется \emph{областью типа~I}, если
+\[
+G=\{(x,y):\ a\le x\le b,\ y_1(x)\le y\le y_2(x)\},
+\]
+где $y=y_1(x)$ и $y=y_2(x)$ --- кусочно гладкие функции на $[a,b]$. Множество $G\subset\mathbb R^2$ называется \emph{областью типа~II}, если
+\[
+G=\{(x,y):\ c\le y\le d,\ x_1(y)\le x\le x_2(y)\},
+\]
+где $x=x_1(y)$ и $x=x_2(y)$ --- кусочно гладкие функции на $[c,d]$ (рис.~\ref{fig:types}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % ---- тип I ----
+  \begin{scope}
+    \draw[->] (-0.3,0)--(4.3,0) node[right]{$x$};
+    \draw[->] (0,-0.3)--(0,3.3) node[above]{$y$};
+    \draw[thick] plot[smooth] coordinates {(0.7,0.7)(1.6,0.4)(2.6,0.6)(3.6,1.0)};
+    \draw[thick] plot[smooth] coordinates {(0.7,2.5)(1.6,2.9)(2.6,2.6)(3.6,2.8)};
+    \draw[thick] (0.7,0.7)--(0.7,2.5);
+    \draw[thick] (3.6,1.0)--(3.6,2.8);
+    \draw[dashed] (0.7,0)--(0.7,0.7);
+    \draw[dashed] (3.6,0)--(3.6,1.0);
+    \node[below] at (0.7,0) {$a$};
+    \node[below] at (3.6,0) {$b$};
+    \node at (2.2,1.6) {$G$};
+    \node[above] at (1.4,2.95) {\small $y=y_2(x)$};
+    \node[above] at (1.8,0.62) {\small $y=y_1(x)$};
+    \node at (2.0,-1.0) {область типа I};
+  \end{scope}
+  % ---- тип II ----
+  \begin{scope}[xshift=7cm]
+    \draw[->] (-1.5,0)--(5.6,0) node[right]{$x$};
+    \draw[->] (-1.5,-0.3)--(-1.5,3.3) node[above]{$y$};
+    \draw[thick] plot[smooth] coordinates {(0.8,0.6)(0.5,1.4)(0.9,2.1)(0.7,2.8)};
+    \draw[thick] plot[smooth] coordinates {(3.5,0.6)(3.8,1.4)(3.3,2.1)(3.6,2.8)};
+    \draw[thick] (0.8,0.6)--(3.5,0.6);
+    \draw[thick] (0.7,2.8)--(3.6,2.8);
+    \draw[dashed] (-1.5,0.6)--(0.8,0.6);
+    \draw[dashed] (-1.5,2.8)--(0.7,2.8);
+    \node[left] at (-1.5,0.6) {$c$};
+    \node[left] at (-1.5,2.8) {$d$};
+    \node at (2.2,1.7) {$G$};
+    \node[right] at (3.85,1.4) {\small $x=x_2(y)$};
+    \node[left] at (0.4,1.4) {\small $x=x_1(y)$};
+    \node at (2.2,-1.0) {область типа II};
+  \end{scope}
+\end{tikzpicture}
+\caption{Области типа I и типа II.}
+\label{fig:types}
+\end{figure}
+
+\textbf{Определение 2 [Л9, с.\,2].} Область $G\subset\mathbb R^2$ называется \emph{простой}, если она может быть представлена в виде конечного числа как областей типа~I, так и областей типа~II (куски --- без общих внутренних точек \restored).
+
+\textbf{Определение 3 [Л9, с.\,2].} Кривая $\Gamma=\partial G$, ограничивающая простую область $G$, называется \emph{ориентированной положительно}, если область $G$ остаётся слева при обходе по $\Gamma$. В противном случае кривая называется \emph{ориентированной отрицательно}. (Положительная ориентация --- обход против часовой стрелки; для области с «дырками» граница состоит из нескольких контуров \restored.)
+
+% =====================================================================
+\section{Формула Грина}
+% =====================================================================
+\textbf{Теорема 1 (формула Грина) [Л9, с.\,2].} Пусть
+\begin{enumerate}[label=\arabic*),leftmargin=2.2em]
+\item $G\subset\mathbb R^2$ --- простая область;
+\item кривая $\Gamma=\partial G$ ориентирована положительно;
+\item $\Gamma$ --- кусочно гладкая кривая;
+\item функция $\FF=\{P(x,y),Q(x,y)\}$ непрерывна на $\Gb=G\cup\Gamma$ вместе с $\dfrac{\partial Q}{\partial x}$ и $\dfrac{\partial P}{\partial y}$.
+\end{enumerate}
+Тогда справедлива формула
+\begin{equation}\label{eq:green}
+\boxed{\ \oint_\Gamma P\,dx+Q\,dy=\iint_G\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\,dx\,dy\ }.
+\end{equation}
+
+% =====================================================================
+\section{Доказательство теоремы 1}
+% =====================================================================
+\textbf{Идея \restored.} Формула~\eqref{eq:green} складывается из двух независимых равенств:
+\[
+\text{(1)}\ \ -\iint_G\frac{\partial P}{\partial y}\,dx\,dy=\oint_\Gamma P\,dx,\qquad
+\text{(2)}\ \ \iint_G\frac{\partial Q}{\partial x}\,dx\,dy=\oint_\Gamma Q\,dy .
+\]
+Каждое получается так: двойной интеграл сводится к повторному (билет~8), внутренний интеграл берётся по формуле Ньютона--Лейбница, а результат узнаётся как криволинейные интегралы 2-го рода по сторонам контура (билет~15). Равенство~(1) доказывается для областей типа~I, равенство~(2) --- для областей типа~II; поэтому область должна быть простой.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % ---- тип I ----
+  \begin{scope}
+    \draw[->] (-0.3,0)--(4.3,0) node[right]{$x$};
+    \draw[->] (0,-0.3)--(0,3.3) node[above]{$y$};
+    \draw[thick,midarrow] plot[smooth] coordinates {(0.7,0.7)(1.6,0.4)(2.6,0.6)(3.6,1.0)};
+    \draw[thick,midarrow] (3.6,1.0)--(3.6,2.8);
+    \draw[thick,midarrow] plot[smooth] coordinates {(3.6,2.8)(2.6,2.6)(1.6,2.9)(0.7,2.5)};
+    \draw[thick,midarrow] (0.7,2.5)--(0.7,0.7);
+    \fill (0.7,0.7) circle (1.3pt) node[below left] {$A$};
+    \fill (3.6,1.0) circle (1.3pt) node[below right] {$B$};
+    \fill (3.6,2.8) circle (1.3pt) node[above right] {$C$};
+    \fill (0.7,2.5) circle (1.3pt) node[above left] {$D$};
+    \node at (2.2,1.6) {$G$};
+    \node[below] at (0.7,0) {$a$};
+    \node[below] at (3.6,0) {$b$};
+    \draw[dashed] (0.7,0)--(0.7,0.7);
+    \draw[dashed] (3.6,0)--(3.6,1.0);
+    \node at (2.0,-1.0) {тип I: $AB\to BC\to CD\to DA$};
+  \end{scope}
+  % ---- тип II ----
+  \begin{scope}[xshift=7cm]
+    \draw[->] (-0.3,0)--(4.3,0) node[right]{$x$};
+    \draw[->] (0,-0.3)--(0,3.3) node[above]{$y$};
+    \draw[thick,midarrow] (0.8,0.6)--(3.5,0.6);
+    \draw[thick,midarrow] plot[smooth] coordinates {(3.5,0.6)(3.8,1.4)(3.3,2.1)(3.6,2.8)};
+    \draw[thick,midarrow] (3.6,2.8)--(0.7,2.8);
+    \draw[thick,midarrow] plot[smooth] coordinates {(0.7,2.8)(0.9,2.1)(0.5,1.4)(0.8,0.6)};
+    \fill (0.8,0.6) circle (1.3pt) node[below left] {$A$};
+    \fill (3.5,0.6) circle (1.3pt) node[below right] {$B$};
+    \fill (3.6,2.8) circle (1.3pt) node[above right] {$C$};
+    \fill (0.7,2.8) circle (1.3pt) node[above left] {$D$};
+    \node at (2.2,1.7) {$G$};
+    \node[left] at (0,0.6) {$c$};
+    \node[left] at (0,2.8) {$d$};
+    \draw[dashed] (0,0.6)--(0.8,0.6);
+    \draw[dashed] (0,2.8)--(0.7,2.8);
+    \node at (2.2,-1.0) {тип II: $AB\to BC\to CD\to DA$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Положительная ориентация границы: область $G$ остаётся слева. Слева --- область типа~I (шаг~1), справа --- типа~II (шаг~3).}
+\label{fig:contour}
+\end{figure}
+
+\begin{enumerate}[label=\textbf{Шаг \arabic*.},leftmargin=3.6em]
+\item \textbf{Область $G$ типа~I [Л9, с.\,2--3].} Пусть $G=\{a\le x\le b,\ y_1(x)\le y\le y_2(x)\}$. Сведём двойной интеграл к повторному и проинтегрируем по $y$ (формула Ньютона--Лейбница, $\frac{\partial P}{\partial y}$ непрерывна):
+\[
+\begin{aligned}
+-\iint_G\frac{\partial P}{\partial y}\,dx\,dy&=-\int_a^b dx\int_{y_1(x)}^{y_2(x)}\frac{\partial P}{\partial y}\,dy
+=-\int_a^b\bigl[P(x,y_2(x))-P(x,y_1(x))\bigr]\,dx\\
+&=-\int_a^bP(x,y_2(x))\,dx+\int_a^bP(x,y_1(x))\,dx .
+\end{aligned}
+\]
+(В конспекте аргументы записаны в обратном порядке, $P(y_2(x),x)$; по смыслу --- $P(x,y_2(x))$ \clarified.)
+
+Теперь вычислим $\oint_\Gamma P\,dx$ по сторонам контура $ABCDA$ (рис.~\ref{fig:contour}, слева), пользуясь формулой сведения из билета~15:
+\begin{itemize}
+\item $AB$: $y=y_1(x)$, $x$ растёт от $a$ до $b$, поэтому $\displaystyle\int_{AB}P\,dx=\int_a^bP(x,y_1(x))\,dx$;
+\item $CD$: $y=y_2(x)$, но обход идёт от $x=b$ к $x=a$, поэтому $\displaystyle\int_{CD}P\,dx=-\int_a^bP(x,y_2(x))\,dx$ (смена ориентации, свойство~$1^\circ$ билета~15);
+\item $BC$ и $DA$ --- вертикальные отрезки, $x=\mathrm{const}$, $dx=0$, поэтому $\displaystyle\int_{BC}P\,dx=\int_{DA}P\,dx=0$ (частный случай~B билета~15; если отрезок вырождается в точку, интеграл тоже равен нулю).
+\end{itemize}
+Складывая, получаем равенство~(1) для области типа~I:
+\[
+-\iint_G\frac{\partial P}{\partial y}\,dx\,dy=\int_{AB}+\int_{BC}+\int_{CD}+\int_{DA}=\oint_\Gamma P\,dx .
+\]
+
+\item \textbf{Простая область, составленная из областей типа~I [Л9, с.\,3].} Пусть $G=G_1\cup\dots\cup G_m$ --- конечное число областей типа~I (рис.~\ref{fig:cuts}). Так как $\Gamma$ ориентирована положительно, все дополнительные границы (разрезы между кусками) проходятся дважды в противоположных направлениях. Поэтому равенство~(1) верно и для $G$:
+\[
+-\iint_G\frac{\partial P}{\partial y}\,dx\,dy=\oint_\Gamma P\,dx .
+\]
+\emph{Пояснение \restored{}.} Применим шаг~1 к каждому куску: $-\iint_{G_k}\frac{\partial P}{\partial y}\,dx\,dy=\oint_{\partial G_k}P\,dx$. Сложим по $k$. Слева получим $-\iint_G\frac{\partial P}{\partial y}\,dx\,dy$ (аддитивность двойного интеграла по области: куски не имеют общих внутренних точек). Справа каждый разрез входит в контуры двух соседних кусков с противоположными направлениями, и его вклады взаимно уничтожаются (свойство~$1^\circ$ билета~15); остаётся интеграл по внешней границе $\Gamma$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (2,1.5) ellipse (2 and 1.3);
+  \draw (1,0.374)--(1,2.626);
+  \draw (3,0.374)--(3,2.626);
+  \draw[->,thick] (0.88,0.7)--(0.88,1.5);
+  \draw[->,thick] (1.12,1.5)--(1.12,0.7);
+  \draw[->,thick] (2.88,0.7)--(2.88,1.5);
+  \draw[->,thick] (3.12,1.5)--(3.12,0.7);
+  \node at (0.45,1.5) {$G_1$};
+  \node at (2,1.5) {$G_2$};
+  \node at (3.55,1.5) {$G_3$};
+  \node[right] at (4.0,2.4) {$\Gamma$};
+\end{tikzpicture}
+\caption{Разрез простой области на куски типа~I: каждый разрез проходится дважды, в противоположных направлениях (стрелки у разрезов); вклады взаимно уничтожаются.}
+\label{fig:cuts}
+\end{figure}
+
+\item \textbf{Область $G$ типа~II [Л9, с.\,3].} Пусть $G=\{c\le y\le d,\ x_1(y)\le x\le x_2(y)\}$. Сведём интеграл к повторному, теперь с внутренним интегралом по $x$:
+\[
+\iint_G\frac{\partial Q}{\partial x}\,dx\,dy=\int_c^d dy\int_{x_1(y)}^{x_2(y)}\frac{\partial Q}{\partial x}\,dx
+=\int_c^d\bigl[Q(x_2(y),y)-Q(x_1(y),y)\bigr]\,dy .
+\]
+По сторонам контура $ABCDA$ (рис.~\ref{fig:contour}, справа):
+\begin{itemize}
+\item $BC$: $x=x_2(y)$, $y$ растёт от $c$ до $d$, поэтому $\displaystyle\int_{BC}Q\,dy=\int_c^dQ(x_2(y),y)\,dy$;
+\item $DA$: $x=x_1(y)$, обход идёт от $y=d$ к $y=c$, поэтому $\displaystyle\int_{DA}Q\,dy=-\int_c^dQ(x_1(y),y)\,dy$;
+\item $AB$ и $CD$ --- горизонтальные отрезки, $y=\mathrm{const}$, $dy=0$, поэтому $\displaystyle\int_{AB}Q\,dy=\int_{CD}Q\,dy=0$.
+\end{itemize}
+Итак, для области типа~II
+\[
+\iint_G\frac{\partial Q}{\partial x}\,dx\,dy=\int_{BC}Q\,dy+\int_{DA}Q\,dy+\int_{AB}Q\,dy+\int_{CD}Q\,dy=\oint_\Gamma Q\,dy .
+\]
+Для простой области, составленной из кусков типа~II, равенство~(2) доказывается аналогично шагу~2 (разрезы взаимно уничтожаются).
+
+\item \textbf{Сложение.} Складывая равенства~(1) и~(2), получаем
+\[
+\iint_G\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\,dx\,dy=\oint_\Gamma P\,dx+Q\,dy .\qedmath
+\]
+\end{enumerate}
+
+\textbf{Роль условий \restored.} Простота области нужна, чтобы одну и ту же область можно было разрезать на куски типа~I (для $P$) и на куски типа~II (для $Q$). Положительная ориентация задаёт знак: при отрицательной ориентации контурный интеграл меняет знак (свойство~$1^\circ$ билета~15). Кусочная гладкость $\Gamma$ нужна для существования криволинейного интеграла 2-го рода (теорема~1 билета~15). Непрерывность $\FF$, $\frac{\partial Q}{\partial x}$, $\frac{\partial P}{\partial y}$ на $\Gb$ даёт существование двойных интегралов и возможность применить формулу Ньютона--Лейбница по $y$ (шаг~1) и по $x$ (шаг~3).
+
+\textbf{Замечание 1 (теорема $1'$) [Л9, с.\,3].} Теорема~1 верна в более общей формулировке. Пусть $G$ --- ограниченная область \clarified{} (в конспекте: <<огр. обл-ть>>), а условия 2)--4) те же, что в теореме~1. Тогда, если существуют (возможно, как несобственные) интегралы
+\[
+\iint_G\frac{\partial Q}{\partial x}\,dx\,dy\quad\text{и}\quad\iint_G\frac{\partial P}{\partial y}\,dx\,dy,
+\]
+то справедлива формула Грина~\eqref{eq:green}. Доказательства в конспекте нет.
+
+% =====================================================================
+\section{Площадь плоской фигуры через криволинейный интеграл}
+% =====================================================================
+\textbf{Замечание 2 [Л9, с.\,3--4].} Пусть выполнены условия теоремы~1. Подберём $P$ и $Q$ так, чтобы подынтегральная функция в~\eqref{eq:green} равнялась единице; тогда двойной интеграл равен площади $S(G)=\iint_G dx\,dy$ (интеграл от единицы равен мере, билет~6).
+
+\begin{enumerate}[label=$\arabic*^\circ$.,leftmargin=2.2em]
+\item Пусть $\FF=\{-y,\,0\}$ (в конспекте записано $\{-x,0\}$, но значения производных $\frac{\partial P}{\partial y}=-1$, $\frac{\partial Q}{\partial x}=0$ и ответ соответствуют $P=-y$ \clarified). Тогда
+\[
+\iint_G\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)dx\,dy=\iint_G dx\,dy=S(G)=\boxed{\ \oint_\Gamma -y\,dx\ }\qquad(*)
+\]
+\item Пусть $\FF=\{0,\,x\}$. Тогда $\frac{\partial P}{\partial y}=0$, $\frac{\partial Q}{\partial x}=1$ и
+\[
+\iint_G\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)dx\,dy=\iint_G dx\,dy=S(G)=\boxed{\ \oint_\Gamma x\,dy\ }\qquad(**)
+\]
+\item Сложим $(*)$ и $(**)$: $2S=\oint_\Gamma x\,dy-y\,dx$, то есть
+\[
+\boxed{\ S(G)=\frac12\oint_\Gamma x\,dy-y\,dx\ }.
+\]
+\end{enumerate}
+Контур $\Gamma$ ориентирован положительно; при обходе по часовой стрелке все три формулы дают $-S(G)$ \restored.
+
+\textbf{Пример [Л9, с.\,4].} Найти площадь эллипса $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le1$.
+
+Параметризуем границу (при росте $t$ точка обходит эллипс против часовой стрелки, то есть $\Gamma$ ориентирована положительно):
+\[
+\Gamma:\ \begin{cases}x=a\cos t,\\ y=b\sin t,\end{cases}\qquad0\le t\le2\pi .
+\]
+По формуле $(**)$, с $dy=b\cos t\,dt$ и сведением к определённому интегралу (билет~15):
+\[
+S=\oint_\Gamma x\,dy=\int_0^{2\pi}a\cos t\cdot b\cos t\,dt=\frac{ab}{2}\int_0^{2\pi}(1+\cos2t)\,dt=\frac{ab}{2}\cdot2\pi=\boxed{\ \pi ab\ }.
+\]
+\emph{Проверка по $(*)$ \restored{}:} $S=-\oint_\Gamma y\,dx=\int_0^{2\pi}b\sin t\cdot a\sin t\,dt=\frac{ab}{2}\int_0^{2\pi}(1-\cos2t)\,dt=\pi ab$; результат тот же.
+
+\end{document}

@@ -1,0 +1,211 @@
+% ============================================================
+% Билет 12. Несобственные кратные интегралы. Интеграл Пуассона.
+% (ЛаПлаз, 3 семестр; лекция 6, 28.09)
+% Компилируется и в pdfLaTeX (Overleaf), и в XeLaTeX (tectonic).
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  % pdfLaTeX (Overleaf): кириллица T2A, Times-подобный шрифт Tempora, математика newtx
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{amsmath,amssymb,amsthm,mathtools}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  % XeLaTeX (tectonic): STIX Two (Times-подобный, с кириллицей), подключение по имени файла
+  \usepackage{amsmath,mathtools}
+  \usepackage{unicode-math}
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{russian}
+  \setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setmathfont{STIXTwoMath-Regular.otf}
+  \usepackage{amsthm}
+\fi
+
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Билет 12.\\ Несобственные кратные интегралы.\\ Интеграл Пуассона}
+\author{Коллоквиум, ЛаПлаз, 3 семестр}
+\date{По лекции 6 от 28.09.2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Источник.} Лекция 6, \S6: п.~6.1 (определения~1--3, замечания~1--2, утверждение, примеры для $\mathbb R^2$ и интеграл $I_1$, интеграл Пуассона). Опорные факты: сведение двойного интеграла к повторному для прямоугольника (билет~7), замена переменных и полярные координаты (билет~9), интегрируемость по Риману на ограниченных измеримых множествах (лекции 2--3).
+
+\section{Ключевая идея}
+
+Интеграл Римана определён для ограниченных функций на ограниченных множествах. Чтобы интегрировать по неограниченной области или функцию, неограниченную у границы области, область приближают изнутри возрастающей последовательностью ограниченных измеримых множеств $G_k$, на каждом из которых интеграл уже определён, и берут предел. Интеграл Пуассона показывает, как это работает: двойной интеграл от $e^{-(x^2+y^2)}$ считается двумя способами, и из их сравнения следует $\int_0^{+\infty}e^{-x^2}dx=\frac{\sqrt\pi}{2}$.
+
+\section{Обозначения}
+
+\begin{center}
+\begin{tabular}{@{}>{$}c<{$}p{0.62\textwidth}@{}}
+\toprule
+\text{Символ} & Смысл \\
+\midrule
+G\subseteq\R^n & открытое множество (ограниченное или неограниченное) \\
+\{G_k\}_{k=1}^\infty & последовательность, монотонно исчерпывающая $G$ \\
+\mu & мера Жордана \\
+I=\displaystyle\int_Gf(M)\,d\mu & несобственный интеграл по $G$ \\
+I_1,\ I_2,\ J_\pi & интеграл с параметром $\alpha$, двойной интеграл от $e^{-(x^2+y^2)}$, интеграл Пуассона \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Основные определения (п.~6.1)}
+
+\textbf{Определение 1.} Пусть $G\subseteq\R^n$ --- открытое множество (ограниченное или неограниченное). Последовательность $\{G_k\}_{k=1}^\infty$ называется \textbf{монотонно исчерпывающей} открытое множество $G$, если
+\begin{enumerate}
+\item для любого $k\in\mathbb N$ выполнено $G_k\subset G_{k+1}$;
+\item $\displaystyle\bigcup_{k=1}^\infty G_k=G$.
+\end{enumerate}
+Далее рассматриваются только такие последовательности, у которых каждое $G_k$ --- ограниченное измеримое множество (тогда интеграл Римана по $G_k$ определён).
+
+\textbf{Пример А (четверть плоскости).} $G=\{(x,y):\ 0\le x<+\infty,\ 0\le y<+\infty\}\subset\R^2$. Монотонно исчерпывают $G$ последовательности
+\[
+G_k=\{0\le x\le k,\ 0\le y\le k\},\qquad G_k=\{0\le x^2+y^2\le k^2,\ x\ge0,\ y\ge0\},\qquad k=1,2,\dots
+\]
+(квадраты и четверти кругов, рис.~\ref{fig:gk}).
+
+\textbf{Пример Б (плоскость без точки).} $G=\R^2\setminus\{0\}$. Монотонно исчерпывает $G$ последовательность колец
+\[
+G_k=\Bigl\{\frac1{k^2}\le x^2+y^2\le k^2\Bigr\} .
+\]
+
+\textbf{Определение 2.} Пусть
+\begin{enumerate}
+\item функция $f(M)$ (ограниченная или неограниченная) определена на открытом множестве $G\subseteq\R^n$;
+\item $f(M)$ интегрируема по Риману на любом множестве $\overline D\subset G$ \emph{(замкнутом ограниченном измеримом; уточнено по смыслу)}.
+\end{enumerate}
+Если
+\begin{enumerate}
+\item существует $\displaystyle\lim_{k\to\infty}\int_{G_k}f(M)\,d\mu$, где $\{G_k\}_{k=1}^\infty$ --- любая монотонно исчерпывающая $G$ последовательность;
+\item значение этого предела не зависит от выбора последовательности $\{G_k\}_{k=1}^\infty$,
+\end{enumerate}
+то функция $f(M)$ называется \textbf{интегрируемой по Риману (в несобственном смысле)} на $G$, а число
+\begin{equation}\label{eq:impr}
+I=\lim_{k\to\infty}\int_{G_k}f(M)\,d\mu=:\int_Gf(M)\,d\mu
+\end{equation}
+называется \textbf{несобственным интегралом} по множеству $G$, если $I\in\R$.
+
+\textbf{Замечание 1.} 1) Если предел~\eqref{eq:impr} равен бесконечности, то интеграл~\eqref{eq:impr} называется расходящимся (к бесконечности). 2) Если предел~\eqref{eq:impr} не существует, то интеграл~\eqref{eq:impr} --- расходящийся.
+
+\textbf{Замечание 2.} Можно показать, что если $f(M)\ge0$ и удовлетворяет условиям определения~2, то интеграл~\eqref{eq:impr} существует (конечный или бесконечный) и \emph{не зависит} от выбора монотонно исчерпывающей последовательности $\{G_k\}$. Поэтому для неотрицательной функции любой несобственный интеграл достаточно вычислить для одной выбранной последовательности $\{G_k\}_{k=1}^\infty$.
+
+\textbf{Определение 3.} Если $\displaystyle\int_G|f(M)|\,d\mu$ сходится, то $\displaystyle\int_Gf(M)\,d\mu$ называется \textbf{абсолютно сходящимся}.
+
+\textbf{Утверждение.} Если несобственный интеграл~\eqref{eq:impr} сходится, то он сходится абсолютно.
+
+\textbf{Роль условий} \emph{(восстановлено по смыслу)}. Условие~2 определения~2 гарантирует, что интегралы по $G_k$ существуют. Независимость предела от выбора $\{G_k\}$ --- часть определения: она делает значение интеграла свойством самой функции, а не способа приближения области. Для $f\ge0$ эта независимость выполняется автоматически (замечание~2), и поэтому в примерах ниже можно брать удобную последовательность.
+
+\section{Пример: интеграл $I_1$}
+
+Исследовать на сходимость и вычислить при $\alpha\in\R$
+\[
+I_1=\iint_{0<x^2+y^2\le1}\frac{dx\,dy}{(x^2+y^2)^{\alpha/2}},\qquad f(x,y)=\frac1{(x^2+y^2)^{\alpha/2}}>0 .
+\]
+
+\textbf{Шаг 1 (исчерпывающая последовательность).} Так как $f>0$, по замечанию~2 достаточно одной последовательности. Берём кольца
+\[
+G_k=\Bigl\{\frac1{k^2}\le x^2+y^2\le1\Bigr\},
+\]
+в них $f$ ограничена и непрерывна, поэтому интегрируема.
+
+\textbf{Шаг 2 (полярные координаты).} Замена $x=\rho\cos\varphi$, $y=\rho\sin\varphi$ переводит $G_k$ в прямоугольник $\frac1k\le\rho\le1$, $0\le\varphi\le2\pi$, якобиан равен $\rho$ (билет~9):
+\[
+I_1=\lim_{k\to\infty}\int_0^{2\pi}d\varphi\int_{1/k}^1\rho\cdot\frac{1}{\rho^{\alpha}}\,d\rho=\lim_{k\to\infty}2\pi\int_{1/k}^1\rho^{1-\alpha}\,d\rho .
+\]
+
+\textbf{Шаг 3 (три случая).}
+\[
+\begin{aligned}
+\alpha=2:&\quad 2\pi\int_{1/k}^1\frac{d\rho}{\rho}=2\pi\bigl(\ln1-\ln\tfrac1k\bigr)=2\pi\ln k\ \xrightarrow[k\to\infty]{}\ \infty,\\[4pt]
+\alpha>2:&\quad 2\pi\Bigl[\frac{\rho^{2-\alpha}}{2-\alpha}\Bigr]_{1/k}^{1}=\frac{2\pi}{2-\alpha}\Bigl(1-k^{\alpha-2}\Bigr)\ \xrightarrow[k\to\infty]{}\ \infty,\\[4pt]
+\alpha<2:&\quad \frac{2\pi}{2-\alpha}\Bigl(1-\frac1{k^{2-\alpha}}\Bigr)\ \xrightarrow[k\to\infty]{}\ \frac{2\pi}{2-\alpha}.
+\end{aligned}
+\]
+
+\textbf{Ответ.} Интеграл $I_1$ расходится при $\alpha\ge2$; при $\alpha<2$ он сходится и
+\[
+\boxed{\,I_1=\frac{2\pi}{2-\alpha}\,}
+\]
+
+\section{Интеграл Пуассона}
+
+Вычислим
+\[
+I_2=\iint_{\substack{0\le x<+\infty\\0\le y<+\infty}}e^{-(x^2+y^2)}\,dx\,dy
+\]
+двумя способами. Функция $e^{-(x^2+y^2)}$ положительна, поэтому (замечание~2) подойдёт любая исчерпывающая последовательность.
+
+\textbf{Способ А (полярные координаты).} Берём четверти кругов $G_k=\{0\le x^2+y^2\le k^2,\ x\ge0,\ y\ge0\}$ и делаем замену $x=\rho\cos\varphi$, $y=\rho\sin\varphi$ с якобианом $\rho$:
+\[
+I_2=\lim_{k\to\infty}\int_0^{\pi/2}d\varphi\int_0^k\rho\,e^{-\rho^2}\,d\rho
+=\lim_{k\to\infty}\frac\pi2\Bigl(-\frac12\Bigr)\int_0^ke^{-\rho^2}\,d(-\rho^2)
+=\lim_{k\to\infty}\frac\pi4\bigl(1-e^{-k^2}\bigr)=\frac\pi4 .
+\]
+
+\textbf{Способ Б (повторный интеграл).} Берём квадраты $\{0\le x\le k,\ 0\le y\le k\}$. По теореме о сведении двойного интеграла к повторному для прямоугольника (билет~7) интеграл по квадрату распадается в произведение:
+\[
+\iint_{[0,k]^2}e^{-(x^2+y^2)}\,dx\,dy=\int_0^ke^{-x^2}dx\cdot\int_0^ke^{-y^2}dy=J_k^2,\qquad J_k=\int_0^ke^{-t^2}\,dt .
+\]
+Переходя к пределу, получаем $I_2=\Bigl(\displaystyle\int_0^{+\infty}e^{-t^2}\,dt\Bigr)^2$, если предел $J_k$ существует. Его существование нужно доказать, и это делается сравнением с кругами.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth]
+\draw[->] (-0.3,0)--(3.5,0) node[right]{$x$};
+\draw[->] (0,-0.3)--(0,3.5) node[above]{$y$};
+\fill[gray!25] (0,0)--(2,0) arc (0:90:2)--cycle;
+\draw[thick] (0,0) rectangle (2,2);
+\draw[thick] (2,0) arc (0:90:2);
+\draw[dashed] (2.828,0) arc (0:90:2.828);
+\node at (0.85,0.75) {$G_k$};
+\node at (1.15,2.35) {$\widetilde G_k$};
+\node[below] at (2,0) {$k$};
+\node[left] at (0,2) {$k$};
+\node[below] at (2.9,0) {$\sqrt2\,k$};
+\end{tikzpicture}
+\caption{Квадрат $[0,k]^2$ лежит между четвертью круга $G_k$ радиуса $k$ и четвертью круга $\widetilde G_k$ радиуса $\sqrt2\,k$.}
+\label{fig:gk}
+\end{figure}
+
+\textbf{Сравнение (сэндвич).} Четверть круга $G_k$ радиуса $k$ лежит в квадрате $[0,k]^2$, а квадрат лежит в четверти круга $\widetilde G_k$ радиуса $\sqrt2\,k$, так как диагональ квадрата равна $\sqrt2\,k$. Подынтегральная функция положительна, поэтому интегралы упорядочены так же, как множества:
+\[
+\iint_{G_k}e^{-(x^2+y^2)}\,dx\,dy\ \le\ J_k^2\ \le\ \iint_{\widetilde G_k}e^{-(x^2+y^2)}\,dx\,dy,\qquad \widetilde G_k:\ 0\le x^2+y^2\le2k^2,\ x,y\ge0 .
+\]
+По способу А левая часть равна $\frac\pi4(1-e^{-k^2})$, а правая --- $\frac\pi4(1-e^{-2k^2})$. Обе стремятся к $\frac\pi4$, значит, по теореме о сжатой последовательности $J_k^2\to\frac\pi4$.
+
+\textbf{Вывод.} Так как $J_k>0$, существует предел $J_\pi=\displaystyle\lim_{k\to\infty}J_k=\int_0^{+\infty}e^{-x^2}\,dx$ (интеграл Пуассона), и
+\[
+J_\pi^2=\frac\pi4,\qquad \boxed{\,J_\pi=\int_0^{+\infty}e^{-x^2}\,dx=\frac{\sqrt\pi}{2}\,}
+\]
+
+\textbf{Связь с гамма-функцией.} Подстановка $x^2=t$, $x=\sqrt t$, $dx=\dfrac{dt}{2\sqrt t}$ даёт
+\[
+J_\pi=\frac12\int_0^{+\infty}e^{-t}\,t^{-1/2}\,dt=\frac12\,\Gamma\Bigl(\frac12\Bigr),
+\]
+так как $\Gamma(p)=\displaystyle\int_0^{+\infty}e^{-t}t^{p-1}\,dt$ и $p-1=-\frac12$, то есть $p=\frac12$. Сравнивая с $J_\pi=\frac{\sqrt\pi}2$, получаем
+\[
+\boxed{\,\Gamma\Bigl(\frac12\Bigr)=\sqrt\pi\,}
+\]
+
+\section{Оговорки}
+
+\textbf{Когда нужна независимость от последовательности.} Для знакопостоянной функции достаточно одной последовательности (замечание~2), и именно так вычислены $I_1$ и $I_2$. Для функции, меняющей знак, предел мог бы зависеть от способа исчерпывания, поэтому независимость входит в определение~2 \emph{(пояснение восстановлено по смыслу)}.
+
+\textbf{Граница сходимости в $I_1$.} Случай $\alpha=2$ расходится логарифмически ($2\pi\ln k\to\infty$); сходимость есть только при строгом неравенстве $\alpha<2$.
+
+\end{document}

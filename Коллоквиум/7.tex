@@ -1,0 +1,202 @@
+% ============================================================
+% Билет 7. Сведение двойного интеграла к повторному.
+% Случай прямоугольной области. (ЛаПлаз, 3 семестр; лекция 4, 16.09)
+% Компилируется и в pdfLaTeX (Overleaf), и в XeLaTeX (tectonic).
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  % pdfLaTeX (Overleaf): кириллица T2A, Times-подобный шрифт Tempora, математика newtx
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{amsmath,amssymb,amsthm,mathtools}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  % XeLaTeX (tectonic): STIX Two (Times-подобный, с кириллицей), подключение по имени файла
+  \usepackage{amsmath,mathtools}
+  \usepackage{unicode-math}
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{russian}
+  \setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setmathfont{STIXTwoMath-Regular.otf}
+  \usepackage{amsthm}
+\fi
+
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+% Обозначения лектора (Л2): черта СВЕРХУ --- нижняя сумма Дарбу, черта СНИЗУ --- верхняя
+\newcommand{\sLo}{\overline{S}}
+\newcommand{\sUp}{\underline{S}}
+
+\title{Билет 7.\\ Сведение двойного интеграла к повторному.\\ Случай прямоугольной области}
+\author{Коллоквиум, ЛаПлаз, 3 семестр}
+\date{По лекции 4 от 16.09.2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Источник.} Лекция 4, \S4, п.~4.1: теорема~1 с доказательством и замечания $1^\circ$--$3^\circ$. Из лекции~2 берутся определение интеграла и суммы Дарбу (п.~2.1--2.3), из билета~6 --- ограниченность интегрируемой функции.
+
+\section{Ключевая идея}
+
+Двойной интеграл по прямоугольнику $[a,b]\times[c,d]$ определён как предел сумм по двумерным клеткам. Вычислять его по определению неудобно. Теорема говорит, что тот же результат получится, если сначала проинтегрировать по $y$ при фиксированном $x$ (получится функция $J(x)$), а затем проинтегрировать $J(x)$ по $x$. Так двумерная задача сводится к двум одномерным.
+
+Доказательство строится на том, что значение $J(\xi_i)$ зажато между нижней и верхней суммами Дарбу двумерного разбиения, а обе суммы стремятся к двойному интегралу.
+
+\section{Обозначения}
+
+\begin{center}
+\begin{tabular}{@{}>{$}c<{$}p{0.62\textwidth}@{}}
+\toprule
+\text{Символ} & Смысл \\
+\midrule
+P=[a,b]\times[c,d] & прямоугольник, область интегрирования $D$ \\
+J(x)=\displaystyle\int_c^d f(x,y)\,dy & внутренний интеграл при фиксированном $x$ \\
+\tau_x=\{x_i\}_{i=0}^n,\ \tau_y=\{y_k\}_{k=0}^m & разбиения отрезков $[a,b]$ и $[c,d]$ \\
+P_{ik}=[x_{i-1},x_i]\times[y_{k-1},y_k] & клетки разбиения $\tau=\tau_x\cup\tau_y$ \\
+\Delta x_i=x_i-x_{i-1},\ \Delta y_k=y_k-y_{k-1} & длины сторон клетки; $\mu(P_{ik})=\Delta x_i\Delta y_k$ \\
+m_{ik}=\inf\limits_{P_{ik}}f,\ \ M_{ik}=\sup\limits_{P_{ik}}f & точные грани $f$ на клетке \\
+\sLo(f,\tau),\ \sUp(f,\tau) & нижняя и верхняя суммы Дарбу (обозначения лектора) \\
+\xi_i\in[x_{i-1},x_i] & произвольные точки на отрезках $\tau_x$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Напомним обозначения лектора из лекции~2: черта сверху означает \emph{нижнюю} сумму, черта снизу --- \emph{верхнюю}. Для разбиения $\tau=\{P_{ik}\}$ имеем:
+\[
+\sLo(f,\tau)=\sum_{i=1}^n\sum_{k=1}^m m_{ik}\,\mu(P_{ik}),\qquad \sUp(f,\tau)=\sum_{i=1}^n\sum_{k=1}^m M_{ik}\,\mu(P_{ik}).
+\]
+
+\section{Теорема}
+
+\textbf{Теорема 1.} Пусть выполнены условия:
+\begin{enumerate}
+\item функция $u=f(M)\equiv f(x,y)$ интегрируема на множестве $D=P=\{(x,y):\ x\in[a,b],\ y\in[c,d]\}$;
+\item для любого $x\in[a,b]$ существует $J(x)=\displaystyle\int_c^d f(x,y)\,dy$.
+\end{enumerate}
+Тогда
+\begin{enumerate}
+\item функция $J(x)$ интегрируема на $[a,b]$;
+\item выполняется равенство:
+\[
+\boxed{\,\iint_P f(x,y)\,dx\,dy=\int_a^b J(x)\,dx=\int_a^b\Bigl(\int_c^d f(x,y)\,dy\Bigr)dx\,}
+\]
+\end{enumerate}
+
+Условие~1 нужно, чтобы существовал сам двойной интеграл и его можно было зажать суммами Дарбу. Условие~2 нужно, чтобы вообще была определена функция $J(x)$ во всех точках $[a,b]$.
+
+\section{Доказательство}
+
+\textbf{Идея.} Подставим в сумму $\sum_i J(\xi_i)\Delta x_i$ вместо $J(\xi_i)$ оценки через $m_{ik}$ и $M_{ik}$. Получится, что эта сумма лежит между нижней и верхней суммами Дарбу, а они при измельчении стремятся к $\iint_P f$.
+
+\textbf{Шаг 1 (разбиение).} Разобьём отрезки точками:
+\[
+\tau_x:\ a=x_0<x_1<\dots<x_n=b,\qquad \tau_y:\ c=y_0<y_1<\dots<y_m=d .
+\]
+Объединение $\tau=\tau_x\cup\tau_y$ разбивает $P$ на клетки $P_{ik}=[x_{i-1},x_i]\times[y_{k-1},y_k]$, $i=\overline{1,n}$, $k=\overline{1,m}$ (рис.~\ref{fig:grid}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\def\xa{0}\def\xb{1.1}\def\xc{2.4}\def\xd{3.4}\def\xe{5}
+\def\ya{0}\def\yb{1}\def\yc{2.2}\def\yd{3.2}
+\fill[gray!30] (\xc,\yb) rectangle (\xd,\yc);
+\draw[thick] (\xa,\ya) rectangle (\xe,\yd);
+\foreach \x in {\xb,\xc,\xd}{\draw (\x,\ya)--(\x,\yd);}
+\foreach \y in {\yb,\yc}{\draw (\xa,\y)--(\xe,\y);}
+\draw[dashed] (2.9,\ya)--(2.9,\yd);
+\fill (2.9,1.6) circle (1.4pt);
+\node[right] at (2.9,2.7) {$x=\xi_i$};
+\node at (2.9,1.25) {\small $P_{ik}$};
+\node[below right] at (\xa,\ya) {$a{=}x_0$};
+\node[below] at (\xc,\ya) {$x_{i-1}$};
+\node[below] at (\xd,\ya) {$x_i$};
+\node[below] at (\xe,\ya) {$b{=}x_n$};
+\node[left] at (\xa,\ya) {$c{=}y_0$};
+\node[left] at (\xa,\yb) {$y_{k-1}$};
+\node[left] at (\xa,\yc) {$y_k$};
+\node[left] at (\xa,\yd) {$d{=}y_m$};
+\end{tikzpicture}
+\caption{Разбиение прямоугольника $P$ на клетки $P_{ik}$. Штриховая линия $x=\xi_i$ пересекает клетки $i$-го столбца; её пересечение с $P_{ik}$ --- отрезок, на котором $m_{ik}\le f(\xi_i,y)\le M_{ik}$.}
+\label{fig:grid}
+\end{figure}
+
+\textbf{Шаг 2 (оценка внутреннего интеграла по одной клетке).} Положим $m_{ik}=\inf_{P_{ik}}f$ и $M_{ik}=\sup_{P_{ik}}f$. Эти числа конечны, потому что интегрируемая функция ограничена (билет~6). Выберем произвольные точки $\xi_i\in[x_{i-1},x_i]$. Для любого $y\in[y_{k-1},y_k]$ точка $(\xi_i,y)$ лежит в $P_{ik}$, поэтому:
+\[
+m_{ik}\le f(\xi_i,y)\le M_{ik}.
+\]
+Функция $y\mapsto f(\xi_i,y)$ интегрируема на $[c,d]$ по условию~2, значит, и на каждом отрезке $[y_{k-1},y_k]$. Интегрируя неравенство по $y$ на этом отрезке, получаем:
+\[
+m_{ik}\,\Delta y_k\le\int_{y_{k-1}}^{y_k}f(\xi_i,y)\,dy\le M_{ik}\,\Delta y_k .
+\]
+
+\textbf{Шаг 3 (суммирование по $k$ и по $i$).} Просуммируем по $k=\overline{1,m}$. По аддитивности одномерного интеграла сумма интегралов по отрезкам $[y_{k-1},y_k]$ равна $\int_c^d f(\xi_i,y)\,dy=J(\xi_i)$:
+\[
+\sum_{k=1}^m m_{ik}\,\Delta y_k\le J(\xi_i)\le\sum_{k=1}^m M_{ik}\,\Delta y_k .
+\]
+Умножим на $\Delta x_i>0$ и просуммируем по $i=\overline{1,n}$. Так как $\Delta x_i\Delta y_k=\mu(P_{ik})$, получаем:
+\[
+\underbrace{\sum_{i=1}^n\sum_{k=1}^m m_{ik}\,\mu(P_{ik})}_{=\,\sLo(f,\tau)}\ \le\ \sum_{i=1}^nJ(\xi_i)\,\Delta x_i\ \le\ \underbrace{\sum_{i=1}^n\sum_{k=1}^m M_{ik}\,\mu(P_{ik})}_{=\,\sUp(f,\tau)} .\tag{1}
+\]
+Выражение в середине --- интегральная сумма функции $J$ на $[a,b]$ для разбиения $\tau_x$ и точек $\xi_i$.
+
+\textbf{Шаг 4 (обе суммы Дарбу близки к интегралу).} Пусть $I=\iint_P f\,dx\,dy$. Фиксируем $\eps>0$ и берём $\delta=\delta(\eps)$ из определения интеграла. Возьмём такие $\tau_x$ и $\tau_y$, что $\lambda(\tau_x)<\delta/\sqrt2$ и $\lambda(\tau_y)<\delta/\sqrt2$. Тогда диаметр каждой клетки равен $\sqrt{\Delta x_i^2+\Delta y_k^2}<\delta$, то есть $\lambda(\tau)<\delta$, и для любого выбора точек в клетках интегральная сумма $\sigma$ удовлетворяет оценке $|\sigma-I|<\eps$.
+
+Суммы Дарбу --- это точные грани интегральных сумм по всем выборам точек в клетках: $\sLo=\inf\sigma$ и $\sUp=\sup\sigma$ \emph{(восстановлено по смыслу: точки в разных клетках выбираются независимо, поэтому $\sup$ суммы равен сумме $\sup$)}. Переходя к $\inf$ и $\sup$ в неравенстве $I-\eps<\sigma<I+\eps$, получаем:
+\[
+I-\eps\le\sLo(f,\tau)\le\sUp(f,\tau)\le I+\eps .
+\]
+
+\textbf{Шаг 5 (вывод).} Подставляя это в оценку (1), получаем, что для любого разбиения $\tau_x$ с $\lambda(\tau_x)<\delta/\sqrt2$ и любого выбора точек $\xi_i$:
+\[
+\Bigl|\sum_{i=1}^nJ(\xi_i)\,\Delta x_i-I\Bigr|\le\eps .
+\]
+Это в точности определение предела интегральных сумм функции $J$ на $[a,b]$ при $\lambda(\tau_x)\to0$. Следовательно, $J$ интегрируема на $[a,b]$ (утверждение~1) и
+\[
+\int_a^bJ(x)\,dx=\lim_{\lambda(\tau_x)\to0}\sum_{i=1}^nJ(\xi_i)\,\Delta x_i=I=\iint_P f(x,y)\,dx\,dy ,
+\]
+то есть выполняется равенство из утверждения~2. \qquad \rule{0.55em}{0.55em}
+
+\section{Замечания}
+
+\textbf{Замечание $1^\circ$.} Если в условии~2 вместо $J(x)$ потребовать, чтобы для любого $y\in[c,d]$ существовал $J(y)=\int_a^b f(x,y)\,dx$, то теорема верна для функции $J(y)$ на $[c,d]$ (роли переменных меняются местами):
+\[
+\iint_P f(x,y)\,dx\,dy=\int_c^d J(y)\,dy=\int_c^d\Bigl(\int_a^b f(x,y)\,dx\Bigr)dy .
+\]
+
+\textbf{Замечание $2^\circ$.} Если выполнены оба варианта условия~2, то порядок интегрирования можно менять:
+\[
+\iint_P f(x,y)\,dx\,dy=\int_a^b\Bigl[\int_c^d f(x,y)\,dy\Bigr]dx=\int_c^d\Bigl(\int_a^b f(x,y)\,dx\Bigr)dy .
+\]
+
+\textbf{Замечание $3^\circ$.} Теорема справедлива и для $n$-кратного интеграла по $n$-мерному прямоугольному параллелепипеду:
+\[
+\int\!\dots\!\int f(x_1,\dots,x_{n-1},x_n)\,dx_1\dots dx_n .
+\]
+Для такого интеграла существует $n!$ повторных интегралов (по числу порядков интегрирования). Они равны между собой, если дополнительно потребовать непрерывность $f$ на $D$.
+
+\section{Оговорки}
+
+\textbf{Условие 2 не следует из условия 1.} Интегрируемость $f$ на $P$ не гарантирует, что внутренний интеграл существует при каждом $x$. Пример: $P=[0,1]^2$, $f(x,y)=1$, если $x=\tfrac12$ и $y\in\mathbb{Q}$, и $f(x,y)=0$ в остальных точках. Функция ограничена, и её точки разрыва лежат на отрезке $x=\tfrac12$, который имеет жорданову меру нуль, поэтому $f$ интегрируема (лекция~3, теорема~2) и $\iint_Pf=0$. Но функция $y\mapsto f(\tfrac12,y)$ --- функция Дирихле, она не интегрируема по Риману, и $J(\tfrac12)$ не существует. Если $f$ непрерывна на $P$, условие~2 выполнено автоматически.
+
+\textbf{Условие 1 нельзя отбросить.} Если $f$ не интегрируема на $P$, повторные интегралы могут существовать и различаться. Пример: $f(x,y)=\dfrac{x^2-y^2}{(x^2+y^2)^2}$ на $(0,1]^2$. При $x>0$ внутренний интеграл вычисляется так:
+\[
+\int_0^1 f(x,y)\,dy=\Bigl[\frac{y}{x^2+y^2}\Bigr]_{y=0}^{y=1}=\frac1{1+x^2}.
+\]
+Поэтому интеграл в порядке «сначала $y$, затем $x$» равен:
+\[
+\int_0^1\Bigl(\int_0^1 f(x,y)\,dy\Bigr)dx=\int_0^1\frac{dx}{1+x^2}=\frac\pi4 .
+\]
+Так как $f(x,y)=-f(y,x)$, при обратном порядке интегрирования получается $-\dfrac\pi4$. Причина в том, что $f$ неограничена возле $(0,0)$ и по билету~6 не интегрируема на $P$.
+
+\end{document}

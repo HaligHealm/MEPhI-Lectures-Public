@@ -1,0 +1,249 @@
+% ============================================================
+% Билет 9. Криволинейные координаты. Замена переменных в кратном
+% интеграле. Случай полярных координат.
+% (ЛаПлаз, 3 семестр; лекции 5 от 21.09 и 6 от 28.09)
+% Компилируется и в pdfLaTeX (Overleaf), и в XeLaTeX (tectonic).
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  % pdfLaTeX (Overleaf): кириллица T2A, Times-подобный шрифт Tempora, математика newtx
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage[russian]{babel}
+  \usepackage{amsmath,amssymb,amsthm,mathtools}
+  \usepackage{tempora}
+  \usepackage{newtxmath}
+\else
+  % XeLaTeX (tectonic): STIX Two (Times-подобный, с кириллицей), подключение по имени файла
+  \usepackage{amsmath,mathtools}
+  \usepackage{unicode-math}
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setmainlanguage{russian}
+  \setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  \setmathfont{STIXTwoMath-Regular.otf}
+  \usepackage{amsthm}
+\fi
+
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[unicode=true,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Билет 9.\\ Криволинейные координаты.\\ Замена переменных в кратном интеграле.\\ Случай полярных координат}
+\author{Коллоквиум, ЛаПлаз, 3 семестр}
+\date{По лекциям 5 от 21.09.2026 и 6 от 28.09.2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Источник.} Лекция 5, \S5: п.~5.1 (криволинейные координаты в пространстве), п.~5.2~А (полярные координаты), п.~5.3 (теорема о замене переменных, замечание~1~А), замечания~2--3; лекция 6, начало: замечание~4. Опорные факты: множество жордановой меры нуль (лекция~1), аддитивность интеграла по области (лекция~3).
+
+\section{Ключевая идея}
+
+Интеграл по неудобной области $\Omega$ можно превратить в интеграл по удобной области $D$, если ввести новые координаты, то есть взаимно однозначно отобразить $D$ на $\Omega$. При этом элемент меры умножается на модуль якобиана отображения: именно столько раз отображение локально растягивает площадь (объём). Для полярных координат якобиан равен $r$, и $dx\,dy$ превращается в $r\,dr\,d\varphi$.
+
+\section{Обозначения}
+
+\begin{center}
+\begin{tabular}{@{}>{$}c<{$}p{0.62\textwidth}@{}}
+\toprule
+\text{Символ} & Смысл \\
+\midrule
+\vec x=(x_1,\dots,x_n) & новые переменные (координаты), $\vec x\in D\subset\tilde E^n$ \\
+\vec y=(y_1,\dots,y_n) & старые (декартовы) переменные, $\vec y\in\Omega\subset E^n$ \\
+\vec y=\vec y(\vec x) & отображение «новые координаты $\to$ старые» \\
+J=\Bigl(\dfrac{\partial y_i}{\partial x_j}\Bigr) & матрица Якоби отображения, \quad $\det J=\dfrac{D(\vec y)}{D(\vec x)}$ --- якобиан \\
+L_1,L_2,L_3 & координатные линии (в $\R^3$) \\
+\vec\tau_1,\vec\tau_2,\vec\tau_3 & касательные векторы к координатным линиям \\
+H_i=|\vec\tau_i| & коэффициенты Ламе \\
+(r,\varphi) & полярные координаты: $x=r\cos\varphi$, $y=r\sin\varphi$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Криволинейные координаты}
+
+Рассматривается случай $n=3$; случай $n=2$ разбирается автоматически, при $n>3$ --- аналогично.
+
+\textbf{Постановка.} Пусть $\tilde E^3$ и $E^3$ --- евклидовы пространства с декартовыми системами координат $O\,uvw$ в $\tilde E^3$ и $Oxyz$ в $E^3$; пусть $D\subset\tilde E^3$ и $\Omega\subset E^3$ --- две области. Вводится взаимно однозначное отображение области $D$ на область $\Omega$:
+\begin{equation}\label{eq:map}
+x=x(u,v,w),\qquad y=y(u,v,w),\qquad z=z(u,v,w).
+\end{equation}
+Кроме того, требуется, чтобы отображение~\eqref{eq:map} было непрерывно дифференцируемо в каждой точке области $D$. Тогда определена матрица Якоби
+\[
+J=\begin{pmatrix}
+\dfrac{\partial x}{\partial u}&\dfrac{\partial y}{\partial u}&\dfrac{\partial z}{\partial u}\\[11pt]
+\dfrac{\partial x}{\partial v}&\dfrac{\partial y}{\partial v}&\dfrac{\partial z}{\partial v}\\[11pt]
+\dfrac{\partial x}{\partial w}&\dfrac{\partial y}{\partial w}&\dfrac{\partial z}{\partial w}
+\end{pmatrix}.
+\]
+
+\textbf{Координатные линии.} Пусть $N_0(u_0,v_0,w_0)\in D$, а $M_0(x_0,y_0,z_0)\in\Omega$ --- её образ при отображении~\eqref{eq:map}. Зафиксируем две из трёх координат и получим три кривые:
+\[
+\begin{aligned}
+L_1:&\ \ \vec R_1(u)=\{x(u,v_0,w_0),\ y(u,v_0,w_0),\ z(u,v_0,w_0)\},\\
+L_2:&\ \ \vec R_2(v)=\{x(u_0,v,w_0),\ y(u_0,v,w_0),\ z(u_0,v,w_0)\},\\
+L_3:&\ \ \vec R_3(w)=\{x(u_0,v_0,w),\ y(u_0,v_0,w),\ z(u_0,v_0,w)\}.
+\end{aligned}
+\]
+Точка $M_0$ --- точка пересечения этих трёх линий. Две линии с одним и тем же номером (например, два разных значения $(v_0,w_0)$ у $L_1$) не пересекаются, потому что отображение~\eqref{eq:map} взаимно однозначно.
+
+\textbf{Определение 1.} Положение каждой точки $M\in\Omega$ однозначно определяется тройкой параметров $(u,v,w)$; эти параметры называются \textbf{криволинейными координатами} точки $M$. Кривые $L_1,L_2,L_3$ называются \textbf{координатными линиями}.
+
+\textbf{Касательные векторы.} К координатным линиям в точке $M_0$ проводятся касательные векторы
+\[
+\begin{aligned}
+\vec\tau_1&=\frac{d\vec R_1}{du}\Big|_{N_0}=\Bigl\{\frac{\partial x}{\partial u},\frac{\partial y}{\partial u},\frac{\partial z}{\partial u}\Bigr\}_{N_0},\\[4pt]
+\vec\tau_2&=\frac{d\vec R_2}{dv}\Big|_{N_0}=\Bigl\{\frac{\partial x}{\partial v},\frac{\partial y}{\partial v},\frac{\partial z}{\partial v}\Bigr\}_{N_0},\\[4pt]
+\vec\tau_3&=\frac{d\vec R_3}{dw}\Big|_{N_0}=\Bigl\{\frac{\partial x}{\partial w},\frac{\partial y}{\partial w},\frac{\partial z}{\partial w}\Bigr\}_{N_0}.
+\end{aligned}
+\]
+Их длины называются \textbf{коэффициентами Ламе}:
+\[
+|\vec\tau_1|=H_1,\qquad|\vec\tau_2|=H_2,\qquad|\vec\tau_3|=H_3 .
+\]
+
+\textbf{Когда это система координат.} Если смешанное произведение $(\vec\tau_1,\vec\tau_2,\vec\tau_3)\neq0$ на $D$, то есть векторы $\vec\tau_1,\vec\tau_2,\vec\tau_3$ не компланарны, то они задают систему координат. Строки матрицы $J$ --- это в точности векторы $\vec\tau_1,\vec\tau_2,\vec\tau_3$, поэтому
+\[
+\det J=\frac{D(x,y,z)}{D(u,v,w)}=(\vec\tau_1,\vec\tau_2,\vec\tau_3)\neq0
+\]
+\emph{(связь с определителем восстановлена по смыслу)}. Если векторы $\vec\tau_1,\vec\tau_2,\vec\tau_3$ ортогональны, то объём параллелепипеда, построенного на них, равен произведению длин рёбер, и
+\[
+\det J=\begin{cases}
+\ \ \,|\vec\tau_1|\,|\vec\tau_2|\,|\vec\tau_3|=+H_1H_2H_3,&\text{если тройка правая},\\[2pt]
+-|\vec\tau_1|\,|\vec\tau_2|\,|\vec\tau_3|=-H_1H_2H_3,&\text{если тройка левая}.
+\end{cases}
+\]
+Такие системы называются \textbf{ортогональными} криволинейными системами координат. Для $n=2$ всё то же самое с двумя векторами $\vec\tau_1,\vec\tau_2$, и $\det J=\pm H_1H_2$.
+
+\section{Полярные координаты (п.~5.2~А)}
+
+Пусть $n=2$, $E^2\subset\R^2$, и отображение задано формулами
+\[
+\begin{cases}x=r\cos\varphi,& 0\le r<+\infty,\\ y=r\sin\varphi,& 0\le\varphi<2\pi,\end{cases}\qquad u=r,\quad v=\varphi .
+\]
+
+\textbf{Координатные линии в точке $N_0(r_0,\varphi_0)$.}
+\[
+\begin{aligned}
+L_1:&\ \ \vec R_1(r)=\{r\cos\varphi_0,\ r\sin\varphi_0\}\quad\text{--- луч }\varphi=\varphi_0,\\
+L_2:&\ \ \vec R_2(\varphi)=\{r_0\cos\varphi,\ r_0\sin\varphi\}\quad\text{--- окружность }r=r_0 .
+\end{aligned}
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth]
+% плоскость (x,y)
+\draw[->] (-0.3,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-0.3)--(0,3.4) node[above]{$y$};
+\draw[dashed] (0,0)--(45:3.2) node[above right]{\small $\varphi=\varphi_0$};
+\draw[thick] (2,0) arc (0:90:2);
+\node[right] at (2,0.35) {\small $r=r_0$};
+\fill (45:2) circle (1.5pt);
+\node[below=3pt] at (45:2) {$M_0$};
+\draw[->,very thick] (45:2) -- ++(45:1) node[below right]{$\vec\tau_1$};
+\draw[->,very thick] (45:2) -- ++(135:1.1) node[above]{$\vec\tau_2$};
+\draw (0.8,0) arc (0:45:0.8);
+\node at (22.5:1.1) {\small $\varphi_0$};
+\node[below left] at (0,0) {$O$};
+% плоскость (r,phi)
+\begin{scope}[xshift=7cm]
+\draw[->] (0,0)--(3.6,0) node[right]{$r$};
+\draw[->] (0,0)--(0,3.4) node[above]{$\varphi$};
+\draw[thick] (2,0.2)--(2,3.0);
+\draw[thick] (0.2,1.8)--(3.3,1.8);
+\fill (2,1.8) circle (1.5pt);
+\node[above right] at (2,1.8) {$N_0(r_0,\varphi_0)$};
+\node[below] at (2,0) {\small $r_0$};
+\node[left] at (0,1.8) {\small $\varphi_0$};
+\end{scope}
+\end{tikzpicture}
+\caption{Слева: координатные линии (луч и окружность) и касательные векторы $\vec\tau_1$, $\vec\tau_2$ в точке $M_0$ плоскости $Oxy$. Справа: тот же набор линий в плоскости параметров $(r,\varphi)$.}
+\label{fig:polar}
+\end{figure}
+
+\textbf{Касательные векторы и коэффициенты Ламе.}
+\[
+\vec\tau_1=\frac{d\vec R_1}{dr}\Big|_{N_0}=\{\cos\varphi_0,\ \sin\varphi_0\},\qquad H_1=|\vec\tau_1|=1,
+\]
+\[
+\vec\tau_2=\frac{d\vec R_2}{d\varphi}\Big|_{N_0}=\{-r_0\sin\varphi_0,\ r_0\cos\varphi_0\},\qquad H_2=|\vec\tau_2|=r_0 .
+\]
+
+\textbf{Ортогональность.} Скалярное произведение
+\[
+(\vec\tau_1,\vec\tau_2)=-r_0\cos\varphi_0\sin\varphi_0+r_0\sin\varphi_0\cos\varphi_0=0\ \iff\ \vec\tau_1\perp\vec\tau_2 ,
+\]
+значит, полярная система ортогональна.
+
+\textbf{Якобиан.}
+\[
+\det J=\begin{vmatrix}\cos\varphi_0&\sin\varphi_0\\[2pt]-r_0\sin\varphi_0&r_0\cos\varphi_0\end{vmatrix}
+=r_0\cos^2\varphi_0+r_0\sin^2\varphi_0=\boxed{\,r_0\,}\neq0\quad(r_0>0).
+\]
+Это согласуется с общей формулой $\det J=+H_1H_2=r_0$ для правой пары векторов.
+
+\section{Теорема о замене переменных (п.~5.3)}
+
+\textbf{Теорема.} Пусть выполнены условия:
+\begin{enumerate}
+\item $\vec y=\vec y(\vec x)$, где $y_1=y_1(x_1,\dots,x_n),\ \dots,\ y_n=y_n(x_1,\dots,x_n)$, --- взаимно однозначное отображение, переводящее область $D\subset\tilde E^n_{\vec x}$ в область $\Omega\subset E^n_{\vec y}$;
+\item отображение $\vec y(\vec x)$ непрерывно дифференцируемо на $D$, причём
+\[
+\det J=\frac{D(\vec y)}{D(\vec x)}=\begin{vmatrix}\dfrac{\partial y_1}{\partial x_1}&\dots&\dfrac{\partial y_n}{\partial x_1}\\ \dots&\dots&\dots\\ \dfrac{\partial y_1}{\partial x_n}&\dots&\dfrac{\partial y_n}{\partial x_n}\end{vmatrix}\neq0\quad\text{в каждой точке }N\in D;
+\]
+\item функция $u=f(\vec y)$ интегрируема на $\Omega$.
+\end{enumerate}
+Тогда выполняется равенство:
+\[
+\boxed{\,\int\!\!\dots\!\!\int_{\Omega}f(\vec y)\,dy_1\dots dy_n=\int\!\!\dots\!\!\int_{D}f\bigl(\vec y(\vec x)\bigr)\,|\det J|\,dx_1\dots dx_n\,}
+\]
+
+Доказательство на лекции не приводится.
+
+\textbf{Роль условий} \emph{(восстановлено по смыслу)}. Условие~1 (взаимная однозначность) гарантирует, что каждая точка $\Omega$ получается ровно из одной точки $D$, то есть область $\Omega$ при замене «пробегается» ровно один раз. Условие~2 (гладкость и $\det J\neq0$) нужно, чтобы отображение было локально обратимо и локально изменяло меру в $|\det J|$ раз; множитель $|\det J|$ --- это коэффициент растяжения площади (объёма). Условие~3 нужно, чтобы существовала левая часть.
+
+\section{Случай полярных координат (замечание 1~А)}
+
+Положим $\vec x=(r,\varphi)\in D$, $\vec y=(x,y)\in\Omega$, $x=r\cos\varphi$, $y=r\sin\varphi$. Так как $\det J=r\ge0$, то $|\det J|=r$, и теорема даёт
+\[
+\boxed{\,\iint_{\Omega}f(x,y)\,dx\,dy=\iint_{D}f(r\cos\varphi,\ r\sin\varphi)\,r\,dr\,d\varphi\,}
+\]
+
+\textbf{Где нарушается условие~1 и почему формула всё равно верна} \emph{(восстановлено по смыслу)}. Для круга $\Omega=\{x^2+y^2\le R^2\}$ берут $D=[0,R]\times[0,2\pi]$. Отображение $(r,\varphi)\mapsto(x,y)$ перестаёт быть взаимно однозначным на отрезке $r=0$ (вся эта сторона переходит в начало координат) и на сторонах $\varphi=0$ и $\varphi=2\pi$ (они переходят в один и тот же радиус); на отрезке $r=0$ ещё и $\det J=0$. Эти отрезки имеют меру нуль. Теорему можно применить к открытому прямоугольнику $(0,R)\times(0,2\pi)$, образ которого --- круг без радиуса и центра, а оставшиеся множества меры нуль не меняют интегралы (аддитивность). Об этом же говорит замечание~2 ниже.
+
+\textbf{Сверка на $f\equiv1$.} Площадь круга:
+\[
+\iint_{\Omega}dx\,dy=\int_0^{2\pi}d\varphi\int_0^Rr\,dr=2\pi\cdot\frac{R^2}{2}=\pi R^2 .
+\]
+
+\section{Замечания лектора}
+
+\textbf{Замечание 2.} Формула замены переменных остаётся справедливой, если в условии~1 взаимная однозначность отображения нарушается на множестве меры нуль (см.\ выше случай полярных координат).
+
+\textbf{Замечание 3.} Пусть задано сложное отображение $\vec z=\vec z(\vec y(\vec x))$, где $z_i=z_i(y_1,\dots,y_n)$ и $y_i=y_i(x_1,\dots,x_n)$, $i=1,\dots,n$. Тогда якобиан сложного отображения равен произведению якобианов \emph{(на скане утверждение оборвано; формулировка восстановлена по смыслу из правила дифференцирования сложной функции и определителя произведения матриц)}:
+\[
+\frac{D(\vec z)}{D(\vec x)}=\frac{D(\vec z)}{D(\vec y)}\cdot\frac{D(\vec y)}{D(\vec x)} .
+\]
+
+\textbf{Замечание 4.} Замену часто задают обратными функциями: $x_1=x_1(y_1,\dots,y_n),\ \dots,\ x_n=x_n(y_1,\dots,y_n)$. Тогда из формулы дифференцирования сложной функции для тождественного отображения $\vec y=\vec y(\vec x(\vec y))$ получаем
+\[
+\frac{D(\vec y)}{D(\vec x)}\cdot\frac{D(\vec x)}{D(\vec y)}=1,
+\]
+то есть якобиан обратного отображения равен $\Bigl(\dfrac{D(\vec y)}{D(\vec x)}\Bigr)^{-1}$, и в формуле замены можно подставлять его.
+
+\section{Оговорки}
+
+\textbf{Взаимную однозначность нельзя отбросить на множестве положительной меры.} Если взять $D=[0,R]\times[0,4\pi]$, то формулы $x=r\cos\varphi$, $y=r\sin\varphi$ накроют круг дважды, и $\iint_Dr\,dr\,d\varphi=2\pi R^2\neq\pi R^2=\iint_{\Omega}dx\,dy$.
+
+\textbf{Начало координат.} В точке $r=0$ якобиан равен нулю ($\det J=r$), и координата $\varphi$ не определена (все точки $(0,\varphi)$ переходят в начало). Это точка меры нуль, поэтому на интеграл не влияет.
+
+\end{document}
