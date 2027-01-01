@@ -1,0 +1,311 @@
+% !TeX program = xelatex
+% Лекция 12, с. 4–5. Лекция 13, с. 1. Лекция 11, с. 2–4.
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 18. Односторонние и двусторонние поверхности. Площадь двусторонней поверхности}}
+\newcommand{\editor}[1]{\textsuperscript{\textcolor{accent}{\dag#1}}}
+\newcommand{\ednote}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 18}{Односторонние и двусторонние поверхности}
+\setcounter{section}{0}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\smallskip
+\section{Односторонние и двусторонние поверхности}
+% Лекция 12, с. 4.
+\setcounter{definition}{0}
+\begin{definition}
+Пусть $S\subset\R^3$ --- гладкая поверхность с векторным представлением $\vec r=\vec r(u,v)$, $(u,v)\in\overline G$, где $\vec r$ взаимно однозначно и взаимно непрерывно на $\overline G$.
+Пусть $M$ --- внутренняя точка поверхности $S$. Проведём вектор $\vec n=\vec n(M)$ --- вектор нормали к поверхности $S$ в точке $M$.
+% Лекция 12, с. 5.
+Если на всей поверхности $S$ можно непрерывно выбрать нормаль $\vec n^+(M)$, то противоположной стороне соответствует $\vec n^-(M)=-\vec n^+(M)$. Такую поверхность называем \emph{двусторонней}. Для поверхности, ограничивающей тело, различаем внешнюю и внутреннюю стороны.
+
+Иначе говоря, пусть $M$ --- любая внутренняя точка $S$, а $\gamma$ --- любой замкнутый контур через $M$, целиком лежащий на $S$ и не пересекающий границу $\Gamma=\partial S$. При непрерывном переносе вдоль $\gamma$ нормаль возвращается в $M$ с прежним направлением. В противном случае поверхность называется \emph{односторонней}.\editor{1}
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.84]
+\draw (-3,-.6) .. controls (-1.9,2.25) and (1.85,2.25) .. (3,-.5)
+ to[bend right=21] (.25,-.9) to[bend right=22] (-3,-.6);
+\draw (0,.58) ellipse (1.21 and .43);
+\node at (2.12,.08){$S$};
+\node at (.3,-.12){$\gamma$};
+\draw[->,accent,thick] (-1.21,.58)--(-1,1.87);
+\draw[->,accent,thick] (-.15,1)--(.04,2.23);
+\fill (1.21,.58) circle(1.6pt) node[right]{$M$};
+\draw[->,accent,thick] (1.21,.58)--(1.32,2.21) node[right]{$\vec n(M)$};
+\end{tikzpicture}
+\end{center}
+\ednote{1}{Единая взаимно однозначная регулярная параметризация задаёт непрерывную нормаль $[\vec r'_u,\vec r'_v]$. Лист Мёбиуса этой гипотезе не удовлетворяет. В общем случае используют локальные параметризации и проверяют согласованность нормалей на всей поверхности. Слова «можно провести замкнутый контур» относятся к любому такому контуру. Для односторонности достаточно одного обхода, меняющего направление нормали на противоположное.}
+\stephead{Примеры}{Сфера, плоскость и лист Мёбиуса}
+\noindent\begin{minipage}{.51\linewidth}
+\centering
+$1.$ Сфера $S\colon x^2+y^2+z^2=R^2$ --- двусторонняя поверхность.
+\[
+ \vec n^{+}=\left\{\frac{x}{R},\frac{y}{R},\frac{z}{R}\right\}.
+\]
+\begin{tikzpicture}[scale=.78,>=Stealth]
+\draw[->] (0,0)--(3,0) node[below]{$y$};
+\draw[->] (0,0)--(0,3.05) node[left]{$z$};
+\draw[->] (0,0)--(-2.2,-2.2) node[below]{$x$};
+\draw (0,0) ellipse (1.7 and 2.05);
+\draw[dashed] (-1.7,0) arc(180:0:1.7 and .61);
+\draw (-1.7,0) arc(180:360:1.7 and .61);
+\node[below right] at (0,0){$O$};
+\fill (1.36,1.23) circle(1.6pt) node[right]{$M$};
+\draw[->,accent,thick] (1.36,1.23)--(2.35,2.13) node[right]{$\vec n^+(M)$};
+\draw[->,accent,thick] (1.36,1.23)--(.55,.5) node[left,fill=white,inner sep=1.5pt,xshift=-1.5pt]{$\vec n^-(M)$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}
+\centering
+$2.$ Плоскость $S\colon Ax+By+Cz+D=0$ --- двусторонняя поверхность.
+\[
+ \vec n(M)=\{A,B,C\}.
+\]
+\begin{tikzpicture}[>=Stealth,scale=.87]
+\draw (-2,-.8)--(-1,.8)--(2,.8)--(1,-.8)--cycle;
+\node at (-1.8,.29){$S$};
+\fill (0,0) circle(1.6pt);
+\draw[accent,->,thick] (0,0)--(0,1.9) node[right]{$\vec n^+(M)$};
+\draw[accent,dashed,thick] (0,0)--(0,-.8);
+\draw[accent,->,thick] (0,-.8)--(0,-1.9) node[right]{$\vec n^-(M)$};
+\end{tikzpicture}
+\end{minipage}
+
+\newpage\mathspacing{5pt}\setlength{\jot}{2pt}
+\noindent $3.$ Лист Мёбиуса --- односторонняя поверхность.
+\begin{center}
+\begin{tikzpicture}[scale=.78]
+\draw[pattern=north east lines,pattern color=accent] (0,0) node[below left]{$A$}--(0,.8) node[above left]{$B$}--(4.4,.8) node[above right]{$C$}--(4.4,0) node[below right]{$D$}--cycle;
+\begin{scope}[shift={(8.4,.48)}]
+\path[fill=ink!6] (-2,.45) .. controls (-.95,1.52) and (.96,1.52) .. (2,.45)
+ --(2,-1.02) .. controls (.7,-.85) and (-.62,-.54) .. cycle;
+\draw[pattern=north east lines,pattern color=ink!40] (-2,.45) .. controls (-.95,1.52) and (.96,1.52) .. (2,.45) -- (1.45,.02)
+ .. controls (.55,.46) and (-.55,.46) .. (-1.25,-.02)--cycle;
+\draw (1.45,.02)--(2,.45)--(2,-1.02);
+\path[pattern=north west lines,pattern color=accent!65] (-2,.45) .. controls (-.72,-.55) and (.65,-.84) .. (2,-1.02)
+ -- (2,.45) .. controls (.73,-.65) and (-.7,-1.04) .. (-2,-1.02)--cycle;
+\draw (-2,-1.02)--(-2,.45) .. controls (-1.35,-.06) and (-.69,-.38) .. (-.02,-.59);
+\draw[densely dashed] (-.02,-.59) .. controls (.66,-.81) and (1.33,-.93) .. (2,-1.02);
+\draw (-2,-1.02) .. controls (-.7,-1.04) and (.73,-.65) .. (2,.45);
+\node[left] at (-2,.45){$B$};
+\node[above left] at (-1.68,.74){$D$};
+\node[left] at (-2,-1.02){$A$};
+\node[below] at (-1.68,-1.02){$C$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+% Лекция 13, с. 1.
+\par\noindent\textcolor{accent}{\textbf{Замечание.}}\par
+$1^\circ$ Пусть $S$ --- двусторонняя поверхность. Обозначим выбранную сторону поверхности $S^+$, соответствующую нормаль $\vec n^+(M)$, а противоположную сторону поверхности $S^-$, поле нормалей $\vec n^-(M)=-\vec n^+(M)$.
+
+$2^\circ$ В дальнейшем будем рассматривать только двусторонние поверхности.
+\setcounter{definition}{1}
+\begin{stripe}\begin{definition}
+Двустороннюю поверхность $S$ назовём \emph{ориентированной}, если выбрана сторона поверхности $S^+$ и соответствующее поле нормалей $\vec n^+(M)$.
+\end{definition}\end{stripe}
+
+% Лекция 11, с. 2.
+\section{Площадь двусторонней поверхности}
+\stephead{Лемма}{Без доказательства}
+Пусть $S$ --- ориентированная гладкая поверхность без особых точек.
+Тогда существует $\delta>0$ такое, что любая часть $\widetilde S\subset S$
+с $\operatorname{diam}\widetilde S<\delta$ однозначно проектируется на касательную плоскость, проходящую через любую точку этой части поверхности.
+
+\stephead{Построение}{Разбиение поверхности и проекции её частей}
+\begin{enumerate}
+\item Пусть $S$ --- ориентированная простая гладкая поверхность без особых точек с векторным представлением
+\[
+ \vec r=\vec r(u,v)=\{x(u,v),y(u,v),z(u,v)\},\qquad (u,v)\in\overline G.
+\]
+\item Рассмотрим разбиение $\tau=\{G_i\}_{i=1}^n$ и соответствующее ему разбиение поверхности $S$ на $\{S_i\}_{i=1}^n$, так как отображение $\vec r=\vec r(u,v)$, $(u,v)\in G$, взаимно однозначно и взаимно непрерывно
+\[G\xrightarrow{\vec r}S.\tag{*}\]
+Выберем точки $M_i\in S_i$, $i=\overline{1,n}$, и проведём касательные плоскости $\pi_i$ и нормали к ним $\vec n_i(M_i)=\vec n_i$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\draw[->] (0,0)--(4,0) node[right]{$v$};
+\draw[->] (0,0)--(-1.5,-1.5) node[below]{$u$};
+\draw[->] (0,0)--(0,3.8) node[left]{$f(u,v)$};
+\node[below] at (0,0){$O$};
+\draw[thin,ink!50] (.95,-1)--(.95,2.6) (3.45,-1)--(3.45,2.6);
+\draw[pattern=crosshatch,pattern color=ink!35] (.95,-1) .. controls (1.55,-.2) and (2.9,-.2) .. (3.45,-1) .. controls (3,-1.7) and (1.5,-1.6) .. cycle;
+\filldraw[fill=accent!25] (1.95,-1)--(2.35,-.74)--(2.67,-.98)--(2.32,-1.2)--cycle;
+\node at (3.3,-1.65){$G$};
+\begin{scope}[shift={(2.2,2.6)}]
+\begin{scope}
+\clip (-1.25,0) .. controls (-.7,1.05) and (.9,1.05) .. (1.25,0) .. controls (.8,-.7) and (-.7,-.6) .. cycle;
+\foreach \x in {-.9,-.45,0,.45,.9}{
+\draw[ink!65,thin] (\x,-.55) .. controls ({\x-.18},.16) and (\x,.65) .. ({\x+.3},.95);}
+\foreach \y in {-.35,0,.35}{
+\draw[ink!65,thin] (-1.35,\y) .. controls (-.7,{\y+.26}) and (.7,{\y+.26}) .. (1.35,\y);}
+\end{scope}
+\draw (-1.25,0) .. controls (-.7,1.05) and (.9,1.05) .. (1.25,0) .. controls (.8,-.7) and (-.7,-.6) .. cycle;
+\filldraw[fill=accent!25] (.03,-.12)--(.02,.2)--(.52,.16)--(.52,-.17)--cycle;
+\draw[<-] (1,.31) to[bend left=12] (1.6,.95) node[right]{$S$};
+\end{scope}
+\draw (2.3,-1)--(1.6,-1.8) node[below]{$G_i$};
+\draw (2.66,2.7)--(3.95,2.91) node[right]{$S_i$};
+\fill (2.46,2.6) circle(1.5pt);
+\draw (2.46,2.6)--(1.55,3.55) node[above]{$M_i$};
+\begin{scope}[shift={(8,1)}]
+\draw (-2,-1) .. controls (-1.3,-.05) and (-.6,.25) .. (0,.25) .. controls (.65,.25) and (1.4,-.17) .. (2,-1)
+ .. controls (1,-.5) and (.6,-.6) .. (0,-1.6)
+ .. controls (-.35,-.65) and (-1,-.55) .. cycle;
+\draw[pattern=north west lines,pattern color=accent!45] (-2.4,-.4)--(-.9,1.3)--(2.4,.85)--(1.1,-.85)--cycle;
+\draw[<-] (-2.15,-.25)--(-2.8,.1) node[left]{$\pi_i$};
+\draw (-1.17,-.05)--(-1.88,1.65) node[left]{$S_i$};
+\draw[thick,brown,pattern=north east lines,pattern color=brown!60] (-1.6,-.16)--(-.65,1.04)--(1.6,.7)--(.75,-.43)--cycle;
+\draw[brown,->] (2,1.65) node[right]{$\widetilde G_i$} to[bend right] (1,.5);
+\draw[accent,->,thick] (0,.25)--(0,2.25) node[above]{$\vec n_i$};
+\fill (0,.25) circle(1.5pt) node[below right]{$M_i$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\newpage
+Пусть $\lambda(\tau)=\max_{1\le i\le n}\operatorname{diam}G_i\to0$.
+Тогда и $\max_i\operatorname{diam} S_i\to0$ в силу $(*)$.
+Выбираем $G_i$ так, чтобы $S_i$ однозначно проектировалась по лемме на касательную плоскость $\pi_i$, задавая фигуру $\widetilde G_i$ с мерой Жордана (площадью) $\mu(\widetilde G_i)$.
+% Лекция 11, с. 3.
+\setcounter{definition}{3}
+\begin{definition}
+Если существует конечный предел
+\[\lim_{\lambda(\tau)\to0}\sum_{i=1}^n\mu(\widetilde G_i),\]
+то поверхность $S$ называется \emph{квадрируемой} и имеет меру Жордана (площадь)
+\[
+ \keyformula{\mu(S)=\lim_{\lambda(\tau)\to0}\sum_{i=1}^n\mu(\widetilde G_i)}.
+\]
+Иными словами, для любого $\varepsilon>0$ существует $\delta=\delta(\varepsilon)>0$ такое, что
+\[
+ \forall\bigl(\tau\colon\lambda(\tau)<\delta,\ \{M_i\}_{i=1}^n\colon M_i\in S_i\bigr)
+ \quad\Longrightarrow\quad
+ \left|\mu(S)-\sum_{i=1}^n\mu(\widetilde G_i)\right|<\varepsilon.
+\]
+\end{definition}
+\begin{stripe}\begin{theorem}
+Пусть $S$ --- ориентированная простая гладкая поверхность без особых точек с векторным представлением $\vec r=\vec r(u,v)$, $(u,v)\in\overline G$. Тогда
+\begin{enumerate}
+\item $S$ квадрируема (измерима по Жордану).
+\item Мера Жордана поверхности $S$ равна
+\[
+ \keyformula{\mu(S)=\iint_G |[\vec r'_u,\vec r'_v]|\dd u\dd v}.
+\]
+\end{enumerate}
+\end{theorem}\end{stripe}
+\begin{proof}
+\stephead{1}{Представление поверхности}
+Пусть $S$ --- простая гладкая поверхность без особых точек,
+\[
+ \vec r=\vec r(u,v)=\{x(u,v),y(u,v),z(u,v)\},\qquad (u,v)\in\overline G.
+\]
+
+\stephead{2}{Разбиение}
+Рассмотрим разбиение $\tau=\{G_i\}_{i=1}^n$ и соответствующее ему разбиение поверхности $S$ на $\{S_i\}_{i=1}^n$, так как $\vec r=\vec r(u,v)$, $(u,v)\in G$, $G\xrightarrow{\vec r}S$ --- взаимно однозначное и взаимно непрерывное отображение.
+\stephead{3}{Локальная система координат}
+Выберем точки $M_i\in S_i$, $i=\overline{1,n}$, проведём касательные плоскости $\pi_i$ и нормали к ним $\vec n_i(M_i)=\vec n_i$.
+Введём на каждой $\pi_i$ местную прямоугольную декартову систему координат $M_i\widetilde x\widetilde y$ и ось $M_i\widetilde z\parallel\vec n_i$. Получим
+\[
+ \begin{cases}
+ \widetilde x=\widetilde x(u,v),\\
+ \widetilde y=\widetilde y(u,v),\\
+ \widetilde z=\widetilde z(u,v),
+ \end{cases}
+ \quad (u,v)\in G_i,\qquad
+ \mu(\widetilde G_i)=\iint_{G_i}\left|\frac{\partial(\widetilde x,\widetilde y)}{\partial(u,v)}\right|\dd u\dd v
+\]
+по теореме о замене переменных в двойном интеграле.
+
+\stephead{4}{Проекция на касательную плоскость}
+Спроектируем точки $S_i$ на $\pi_i$. Для проекции получим
+\[
+ \begin{cases}
+ \widetilde x=\widetilde x(u,v),\\
+ \widetilde y=\widetilde y(u,v),\\
+ \widetilde z=0,
+ \end{cases}
+ \quad (u,v)\in G_i,\qquad
+ \mu(\widetilde G_i)=\iint_{G_i}
+ \left|\begin{vmatrix}
+ \widetilde x'_u&\widetilde y'_u\\
+ \widetilde x'_v&\widetilde y'_v
+ \end{vmatrix}\right|\dd u\dd v.
+\]
+В точке $M_i=\vec r(u_i,v_i)$ обе касательные лежат в $\pi_i$, откуда
+\[
+ \left.[\vec r'_u,\vec r'_v]\right|_{M_i}
+ =\left.\begin{vmatrix}
+ \vec{\imath}&\vec{\jmath}&\vec k\\
+ \widetilde x'_u&\widetilde y'_u&0\\
+ \widetilde x'_v&\widetilde y'_v&0
+ \end{vmatrix}\right|_{M_i}
+ =\left.\left\{0,0,\begin{vmatrix}
+ \widetilde x'_u&\widetilde y'_u\\
+ \widetilde x'_v&\widetilde y'_v
+ \end{vmatrix}\right\}\right|_{M_i}.
+\]
+% Лекция 11, с. 4.
+\stephead{5}{Оценка якобиана}
+Положим $p=(u,v)$, $p_i=(u_i,v_i)$, $\vec N(p)=[\vec r'_u,\vec r'_v]$. Тогда\editor{2}
+\[
+ J_i(p)=\left|\frac{\partial(\widetilde x,\widetilde y)}{\partial(u,v)}\right|
+ =\left|\begin{vmatrix}
+ \widetilde x'_u&\widetilde y'_u\\
+ \widetilde x'_v&\widetilde y'_v
+ \end{vmatrix}\right|
+ =|\vec N(p_i)|+\varepsilon_i(u,v),\qquad i=\overline{1,n}.
+\]
+\ednote{2}{В рукописи модуль якобиана приравнен к $|\vec N(p)|$. Это равенство гарантировано в точке касания $p_i$. Во всех точках $G_i$ определитель даёт проекцию $\vec N(p)$ на единичный вектор $\vec e_i$ оси $M_i\widetilde z$. Поэтому $J_i(p)=|(\vec N(p),\vec e_i)|$ и
+\[
+ |\varepsilon_i(u,v)|=\bigl|J_i(p)-J_i(p_i)\bigr|
+ \le |(\vec N(p)-\vec N(p_i),\vec e_i)|\le |\vec N(p)-\vec N(p_i)|.
+\]}
+\stephead{6}{Предельный переход}
+Функции $\vec r'_u$ и $\vec r'_v$ непрерывны на компакте $\overline G$, а значит, по теореме Кантора равномерно непрерывны на $\overline G$. То же верно для их векторного произведения. Поэтому
+\[
+ \max_i\sup_{(u,v)\in G_i}|\varepsilon_i(u,v)|
+ \le \max_i\sup_{p,q\in G_i}|\vec N(p)-\vec N(q)|
+ \xrightarrow[\lambda(\tau)\to0]{}0.
+\]
+Обозначим среднее значение $\varepsilon_i$ на $G_i$ через $\overline\varepsilon_i$. Получаем\editor{3}
+\[
+ \sum_{i=1}^n\mu(\widetilde G_i)
+ =\sum_{i=1}^n\bigl(|\vec N(p_i)|+\overline\varepsilon_i\bigr)\mu(G_i)
+ \xrightarrow[\lambda(\tau)\to0]{}\iint_G |[\vec r'_u,\vec r'_v]|\dd u\dd v.
+\]
+Следовательно, $S$ квадрируема и $\mu(S)=\iint_G |[\vec r'_u,\vec r'_v]|\dd u\dd v$.
+\end{proof}
+\ednote{3}{В сумме из рукописи уточнено значение остатка. При $\mu(G_i)>0$ имеем $\overline\varepsilon_i=\frac{1}{\mu(G_i)}\iint_{G_i}\varepsilon_i(u,v)\dd u\dd v$. Части нулевой площади вклада не дают. Суммарная ошибка по модулю не превосходит $\mu(G)\max_i\sup_{G_i}|\varepsilon_i|$ и стремится к нулю. Оставшаяся сумма является суммой Римана для $|\vec N|$.}
+
+\begin{remark}
+\begin{align*}
+ |[\vec r'_u,\vec r'_v]|
+ &=|\vec r'_u|\cdot|\vec r'_v|\cdot|\sin\widehat{\vec r'_u\vec r'_v}|\\
+ &=|\vec r'_u|\cdot|\vec r'_v|\sqrt{1-\cos^2\widehat{\vec r'_u\vec r'_v}}\\
+ &=\sqrt{|\vec r'_u|^2|\vec r'_v|^2-|\vec r'_u|^2|\vec r'_v|^2\cos^2\widehat{\vec r'_u\vec r'_v}}\\
+ &=\sqrt{|\vec r'_u|^2|\vec r'_v|^2-(\vec r'_u,\vec r'_v)^2}\\
+ &=\sqrt{EG-F^2},
+\end{align*}
+где $E=|\vec r'_u|^2$, $G=|\vec r'_v|^2$, $F=(\vec r'_u,\vec r'_v)$ --- коэффициенты первой квадратичной формы.\editor{4}
+\[
+ \dd S=\sqrt{EG-F^2}\dd u\dd v=\sqrt{A^2+B^2+C^2}\dd u\dd v,
+ \qquad [\vec r'_u,\vec r'_v]=\{A,B,C\}.
+\]
+\end{remark}
+\ednote{4}{В общей формуле в рукописи стоят $\dd x\dd y$. Здесь использованы параметры $u,v$. Для графика ниже $u=x$, $v=y$.}
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\stephead{Частный случай}{Поверхность, заданная явным уравнением}
+\[
+ S=\{(x,y,z)\in\R^3\colon (x,y)\in\overline G,\ z=f(x,y)\}.
+\]
+\begin{align*}
+ \vec r&=\vec r(x,y)=\{x,y,f(x,y)\},\\
+ \vec n&=\{\overset{A}{-f'_x},\overset{B}{-f'_y},\overset{C}{1}\},
+ \qquad |\vec n|=\sqrt{1+(f'_x)^2+(f'_y)^2},\\
+ \dd S&=\sqrt{1+(f'_x)^2+(f'_y)^2}\dd x\dd y,\\
+ \dd S&=\sqrt{A^2+B^2+C^2}\dd x\dd y.
+\end{align*}
+\end{minipage}
+\end{document}
