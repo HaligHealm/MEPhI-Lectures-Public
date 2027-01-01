@@ -1,0 +1,198 @@
+% !TeX program = xelatex
+% Лекция 18, с. 2–4.
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 27. Оператор Гамильтона и оператор Лапласа}}
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\curlmat}{\begin{vmatrix}
+\vec i&\vec j&\vec k\\
+\pd{}{x}&\pd{}{y}&\pd{}{z}\\
+P&Q&R
+\end{vmatrix}}
+\newcommand{\va}{\vec A}
+\newcommand{\vr}{\vec r}
+\newcommand{\vm}{\vec m}
+\newcommand{\partno}[1]{\textcolor{accent}{\ensuremath{\mathbf{#1}^\circ}}}
+\newcommand{\markedop}[1]{\overset{\downarrow}{#1}}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 27}{Оператор Гамильтона $\nabla$ и оператор Лапласа $\Delta$}
+{\small\tableofcontents}
+\smallskip
+
+% Лекция 18, с. 2
+\setcounter{section}{2}
+\subsection*{Дифференциальный оператор Лапласа}
+\addcontentsline{toc}{subsection}{Дифференциальный оператор Лапласа}
+\setcounter{definition}{11}
+\noindent\textbf{\textcolor{accent}{Замечание.}} \partno{1}\quad Можно доказать, что любое векторное поле представимо в виде $\va=\va_1+\va_2$, где $\va_1$ — потенциальное поле, $\va_2$ — соленоидальное.
+
+\noindent\partno{2}\quad Доказанные теоремы привели к следующим равенствам
+\[
+ \diver\grad U=\Delta U.
+\]
+\begin{stripe}
+\begin{definition}
+Дифференциальный оператор
+\[
+ \Delta=\frac{\partial^2}{\partial x^2}
+       +\frac{\partial^2}{\partial y^2}
+       +\frac{\partial^2}{\partial z^2}
+\]
+называется \emph{дифференциальным оператором Лапласа}.
+\end{definition}
+\end{stripe}
+\[
+ \rot\grad U=\vec 0,\qquad \diver\rot\vec B=0.
+\]
+
+\medskip
+\section{Дифференциальный оператор Гамильтона}
+\subsection{Основные определения}
+\setcounter{definition}{0}
+\begin{definition}
+Дифференциальный оператор
+\[
+ \underbrace{\vec\nabla}_{\text{набла}}=
+ \pd{}{x}\vec i+\pd{}{y}\vec j+\pd{}{z}\vec k
+\]
+называется \emph{оператором Гамильтона}.
+\end{definition}
+Пусть
+\begin{enumerate}
+\item $U(M)$, $V(M)$ — скалярные поля,
+\item $\va(M)$, $\vec B(M)$ — векторные поля,
+\item поля дифференцируемы необходимое количество раз на $\Omega\subset\R^3$, $M\in\Omega$,
+\item $Oxyz$ — фиксированная система координат.
+\end{enumerate}
+\begin{align*}
+ \partno{1}\quad &\grad U=\pd U x\vec i+\pd U y\vec j+\pd U z\vec k=\nabla U,
+ \qquad \va=\{P,Q,R\}.\\[3pt]
+ \partno{2}\quad &\diver\va=\pd P x+\pd Q y+\pd R z=(\nabla,\va).\\[3pt]
+% Лекция 18, с. 3
+ \partno{3}\quad &\rot\va=\curlmat=[\nabla,\va].
+\end{align*}
+
+\newpage
+\stephead{}{Свойства операций}
+\noindent\partno{1}\quad $\nabla U$
+\begin{enumerate}
+\item $\forall\,\alpha,\beta\in\R\quad \nabla(\alpha U+\beta V)=\alpha\nabla U+\beta\nabla V$.
+\item $\nabla(UV)=V\nabla U+U\nabla V$.
+\item $\displaystyle \nabla\left(\frac UV\right)=\frac{V\nabla U-U\nabla V}{V^2}$,\quad $V\ne 0$.
+\item $\nabla f(U)=f'_U\cdot\nabla U$.
+\end{enumerate}
+\noindent\partno{2}\quad $(\nabla,\va)$
+\begin{enumerate}
+\item $\forall\,\alpha,\beta\in\R\quad (\nabla,\alpha\va+\beta\vec B)=\alpha(\nabla,\va)+\beta(\nabla,\vec B)$.
+\item $(\nabla,U\va)=(\nabla\markedop U,\va)+U(\nabla,\markedop{\va})$.
+\item $(\nabla,[\va,\vec B])=(\vec B,[\nabla,\markedop{\va}])-(\va,[\nabla,\markedop{\vec B}])$.
+\begin{align*}
+ (\nabla,[\va,\vec B])
+ &=(\nabla,[\markedop{\va},\vec B])+(\nabla,[\va,\markedop{\vec B}])\\
+ &=(\vec B,[\nabla,\markedop{\va}])-(\va,[\nabla,\markedop{\vec B}]).
+\end{align*}
+\end{enumerate}
+\noindent\partno{3}\quad $[\nabla,\va]$
+\begin{enumerate}
+\item $\forall\,\alpha,\beta\in\R\quad [\nabla,\alpha\va+\beta\vec B]=\alpha[\nabla,\va]+\beta[\nabla,\vec B]$.
+\item $[\nabla,U\va]=[\nabla\markedop U,\va]+U[\nabla,\markedop{\va}]$.
+\item $[\nabla,[\va,\vec B]]=(\vec B,\nabla)\markedop{\va}-\vec B(\nabla,\markedop{\va})+\va(\nabla,\markedop{\vec B})-(\va,\nabla)\markedop{\vec B}$.$^{\dagger 1}$
+\begin{align*}
+ [\nabla,[\va,\vec B]]
+ &=[\overset{a}{\nabla},[\overset{\downarrow\, b}{\va},\overset{c}{\vec B}]]
+   +[\overset{a}{\nabla},[\overset{b}{\va},\overset{\downarrow\, c}{\vec B}]]\\
+ &=\markedop{\va}(\nabla,\vec B)-\vec B(\nabla,\markedop{\va})
+   +\va(\nabla,\markedop{\vec B})-\markedop{\vec B}(\nabla,\va)\\
+ &=(\vec B,\nabla)\markedop{\va}-\vec B(\nabla,\markedop{\va})
+   +\va(\nabla,\markedop{\vec B})-(\va,\nabla)\markedop{\vec B}.
+\end{align*}
+\end{enumerate}
+\noindent\textbf{\textcolor{accent}{Замечание.}} В записи
+\[
+ (\va,\nabla)\markedop{\vec B}
+ =\left(P\pd{}{x}+Q\pd{}{y}+R\pd{}{z}\right)\cdot\{B_1,B_2,B_3\}
+\]
+$(\va,\nabla)$ — скалярный дифференциальный оператор.
+
+\noindent\textbf{\textcolor{accent}{Замечание.}} Применение векторного оператора набла сводится к применению входящих в него операций дифференцирования по правилам дифференцирования.
+\begin{explain}
+$^{\dagger 1}$ В краткой записи на с.~3 лекции~18 пропущено слагаемое $(\vec B,\nabla)\va$ и перед $\vec B(\nabla,\va)$ стоит плюс. Формула приведена по последней строке вывода на той же странице. Стрелка указывает, какой множитель дифференцируется.
+\end{explain}
+
+\newpage
+% Лекция 18, с. 4
+\subsection{Дифференциальные операции второго порядка}
+\noindent\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[accent!7] (0,0) rectangle (16.75,-1.43);
+\fill[accent!7] (0,-1.43) rectangle (1.45,-6.23);
+\foreach \x/\y in {6.35/-3.03,6.35/-4.63}{
+ \fill[pattern=north east lines,pattern color=accent!25] (\x,\y) rectangle ++(4.95,-1.6);}
+\fill[pattern=north east lines,pattern color=accent!25] (1.45,-1.43) rectangle (6.35,-3.03);
+\fill[pattern=north east lines,pattern color=accent!25] (11.3,-1.43) rectangle (16.75,-3.03);
+\draw[accent!70] (0,0) rectangle (16.75,-6.23)
+ (1.45,0)--(1.45,-6.23) (6.35,0)--(6.35,-6.23)
+ (11.3,-.74)--(11.3,-6.23) (1.45,-.74)--(16.75,-.74);
+\foreach \y in {-1.43,-3.03,-4.63} \draw[accent!70] (0,\y)--(16.75,\y);
+\node[ink] at (3.9,-.37){Скалярное поле $U$};
+\node[ink] at (11.55,-.37){Векторное поле $\va$};
+\foreach \x/\y/\op in {3.9/-2.23/grad,8.825/-3.83/div,14.025/-5.43/rot}{
+ \node[accent] at (\x,-1.09){$\operatorname{\op}$};
+ \node[accent] at (.725,\y){$\operatorname{\op}$};}
+\node at (8.825,-2.23){$\grad\diver\va=\nabla(\nabla,\va)$};
+\node[align=center] at (3.9,-3.83){$\diver\grad U=$\\$=(\nabla,\nabla U)=\Delta U$};
+\node[align=center] at (14.025,-3.83){$\diver\rot\va=(\nabla,[\nabla,\va])=0$\\[3pt]\footnotesize Условие соленоидальности};
+\node[align=center] at (3.9,-5.43){$\rot\grad U=[\nabla,\nabla U]=\vec 0$\\[3pt]\footnotesize Условие потенциальности $\va=\nabla U$};
+\node at (14.025,-5.43){$\rot\rot\va=[\nabla,[\nabla,\va]]$};
+\end{tikzpicture}
+
+\stephead{}{Пример}
+\[
+ \vr=\{x,y,z\},\qquad r=|\vr|=\sqrt{x^2+y^2+z^2}.
+\]
+\begin{enumerate}[label={\partno{\arabic*}},itemsep=4pt]
+\item $\displaystyle \nabla r=\frac{\vr}{r}$.
+\item $(\nabla,\vr)=3$.
+\item $\nabla(\vm,\vr)=\vm$, где $\vm=\{m_x,m_y,m_z\}$,
+\[
+ (\vm,\vr)=m_xx+m_yy+m_zz.
+\]
+\item
+$\displaystyle
+ \begin{aligned}[t]
+ (\nabla,f(r)\cdot\vr)
+ &=(\nabla f(r),\vr)+f(r)\underbrace{(\nabla,\vr)}_{3}\\
+ &=\frac{f'}{r}(\vr,\vr)+f(r)\cdot 3\\
+ &=\frac{f'}{r}\cdot r^2+f(r)\cdot 3
+ =f'r+f(r)\cdot 3.
+ \end{aligned}$
+\[
+ \nabla f(r)=f'_r\nabla r=f'_r\frac{\vr}{r}.
+\]
+\item $(\nabla,[\vm,\vr])=0$.
+\item $[\nabla,[\overset{\va}{\vm},\overset{\vec B}{\vr}]]=3\vm-\vm=2\vm$.
+\item $(\nabla,\va)$, $[\nabla,\va]$, \quad $\va=[[\vr,\vec a],\vec b]$, \quad $\vec a$ и $\vec b$ — постоянные векторы.
+\[
+ \va=-[\overset{a}{\vec b},[\overset{b}{\vr},\overset{c}{\vec a}]]
+ =-\bigl(\vr(\vec b,\vec a)-\vec a(\vec b,\vr)\bigr).
+\]
+\textbf{а)}\enspace
+$\displaystyle
+\begin{aligned}[t]
+ &\bigl(\nabla,-\vr(\vec b,\vec a)+\vec a(\vec b,\vr)\bigr)\\
+ &\overset{1)}{=}
+ -\bigl(\nabla,\vr\underbrace{(\vec b,\vec a)}_{U_1}\bigr)
+ +\bigl(\nabla,\vec a\underbrace{(\vec b,\vr)}_{U_2}\bigr)\\
+ &\overset{2)}{=}
+ -\Bigl(\bigl(\underbrace{\nabla(\vec b,\vec a)}_{\nabla U_1=\vec 0},\vr\bigr)
+ +(\vec b,\vec a)\underbrace{(\nabla,\vr)}_{3}\Bigr)\\
+ &\qquad+\bigl(\underbrace{\nabla(\vec b,\vr)}_{\vec b},\vec a\bigr)
+ +(\vec b,\vr)\underbrace{(\nabla,\vec a)}_{0}\\
+ &=-3(\vec a,\vec b)+(\vec a,\vec b)=-2(\vec a,\vec b).
+\end{aligned}$
+
+\medskip
+\textbf{б)}\enspace $[\nabla,\va]$ — самостоятельно.
+\end{enumerate}
+
+\end{document}

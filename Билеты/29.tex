@@ -1,0 +1,167 @@
+% !TeX program = xelatex
+% Лекция 17, с. 5. Лекция 18, с. 1–2.
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 29. Соленоидальное векторное поле. Критерий соленоидальности}}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\rot}{rot}
+\newcommand{\va}{\vec A}
+\newcommand{\vb}{\vec B}
+\newcommand{\mixed}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\noteid}[1]{\textsuperscript{\textcolor{accent}{$\dagger$#1}}}
+\newcommand{\detB}{\begin{vmatrix}
+ \vec i & \vec j & \vec k\\[2pt]
+ \pd{}x & \pd{}y & \pd{}z\\[4pt]
+ B_1 & B_2 & B_3
+\end{vmatrix}}
+\newtheorem*{claim}{Утверждение}
+\newtheorem*{notelecture}{Замечание}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 29}{Соленоидальное векторное поле. Критерий соленоидальности}
+{\small\tableofcontents}
+\smallskip
+
+% Лекция 17, с. 5
+\setcounter{section}{1}
+\section{Векторные поля}
+\setcounter{subsection}{4}
+\subsection{Потенциальные и соленоидальные векторные поля}
+\setcounter{definition}{8}
+\begin{stripe}
+\begin{definition}
+Векторное поле $\va(M)$ на $\Omega$, $\Omega\subset\R^3$, называется \emph{потенциальным}, если существует скалярное поле $U(M)$ такое, что $\va(M)=\grad U(M)$.
+\end{definition}
+\end{stripe}
+Ранее было доказано необходимое и достаточное условие потенциальности
+\[
+ \va(M)\text{ потенциально на }\Omega
+ \quad\Longleftrightarrow\quad\rot\va=\vec 0\text{ на }\Omega.
+\]
+\begin{stripe}
+Векторное поле $\va(M)$ на $\Omega$ называется \emph{соленоидальным}, если
+\[
+ \keyformula{\diver\va(M)\equiv 0\quad\text{на }\Omega.}
+\]
+\end{stripe}
+
+\begin{claim}[Критерий соленоидальности]
+Пусть $\va(M)$ непрерывно дифференцируемо на $\Omega$, $\Omega\subset\R^3$. Тогда\noteid{1}
+\[
+ \keyformula{\va(M)\text{ соленоидально на }\Omega
+ \quad\Longleftrightarrow\quad
+ \exists\,\vb(M)\text{ на }\Omega\colon\ \va(M)=\rot\vb(M).}
+\]
+\end{claim}
+
+\begin{proof}
+\textbf{Достаточность.} Пусть существует векторное поле $\vb=\{B_1,B_2,B_3\}$ на $\Omega$ такое, что $\va(M)=\rot\vb(M)$, где $\va(M)=\{P,Q,R\}$. Тогда
+\[
+ \va(M)=\detB
+ =\begin{aligned}[c]
+ &\vec i\left(\pd{B_3}y-\pd{B_2}z\right)
+ +\vec j\left(\pd{B_1}z-\pd{B_3}x\right)\\
+ &{}+\vec k\left(\pd{B_2}x-\pd{B_1}y\right),
+ \end{aligned}
+\]
+\begin{align*}
+ \diver\va(M)
+ &=\pd{}x\left(\pd{B_3}y-\pd{B_2}z\right)
+ +\pd{}y\left(\pd{B_1}z-\pd{B_3}x\right)
+ +\pd{}z\left(\pd{B_2}x-\pd{B_1}y\right)\\
+ &=\underbrace{\mixed{B_3}xy-\mixed{B_3}yx}_{=\,0}
+ +\ldots=0
+ \qquad\text{по теореме о смешанных производных.}
+\end{align*}
+
+% Лекция 18, с. 1
+\textbf{Необходимость.} По определению $\va(M)$ — соленоидальное векторное поле, т.\,е.
+\[
+ \diver\va=\pd Px+\pd Qy+\pd Rz=0,\qquad \va=\{P,Q,R\}.
+ \tag{V}
+\]
+Требуется доказать существование поля $\vb(M)=\{B_1,B_2,B_3\}$ такого, что
+\[
+ \va=\rot\vb=\detB.
+\]
+\mathspacing{5pt}
+\noindent\textbf{1)}\quad
+$\displaystyle [\nabla,\vb]=\left\{
+ \pd{B_3}y-\pd{B_2}z,\quad
+ \pd{B_1}z-\pd{B_3}x,\quad
+ \pd{B_2}x-\pd{B_1}y\right\}.$
+\[
+ \left\{\begin{aligned}
+ P&=\pd{B_3}y-\pd{B_2}z,\\
+ Q&=\pd{B_1}z-\pd{B_3}x,\\
+ R&=\pd{B_2}x-\pd{B_1}y.
+ \end{aligned}\right.
+ \qquad\xrightarrow{\ \text{пусть }B_3=0\ }\qquad
+ \left\{\begin{aligned}
+ P&=-\pd{B_2}z, &&(*)\\
+ Q&=\pd{B_1}z, &&(**)\\
+ R&=\pd{B_2}x-\pd{B_1}y.
+ \end{aligned}\right.
+\]
+Отсюда
+\[
+ B_2=-\int_{z_0}^{z}P(x,y,z)\dd z+\varphi(x,y),\qquad
+ B_1=\int_{z_0}^{z}Q(x,y,z)\dd z+\psi(x,y).
+\]
+Пусть $\varphi(x,y)=0$.
+
+\noindent\textbf{2)} По теореме о дифференцировании собственного интеграла по параметру
+\begin{align*}
+ R&=\pd{B_2}x-\pd{B_1}y
+ \overset{(*),(**)}{=}
+ -\pd{}x\left[\int_{z_0}^z P(x,y,z)\dd z\right]
+ -\pd{}y\left[\int_{z_0}^z Q(x,y,z)\dd z+\psi(x,y)\right]\\
+ &=-\int_{z_0}^z\left(\pd Px+\pd Qy\right)\dd z-\psi'_y
+ \overset{\mathrm{(V)}}{=}\int_{z_0}^z\pd Rz\dd z-\psi'_y\\
+ &=R(x,y,z)\underbrace{-R(x,y,z_0)-\psi'_y(x,y)}_{=\,0}=R.
+\end{align*}
+\[
+ \psi'_y=-R(x,y,z_0),\qquad
+ \psi=-\int_{y_0}^{y}R(x,y,z_0)\dd y.
+ \tag{***}
+\]
+Таким образом, из равенств $(*)$, $(**)$ и $(***)$ доказано существование $\vb=\{B_1,B_2,B_3\}$.
+\end{proof}
+
+\setcounter{definition}{10}
+\begin{stripe}
+\begin{definition}
+Векторное поле $\va(M)$ называется \emph{вектор-потенциальным}, если существует $\vb(M)$ такое, что $\va=\rot\vb$.
+% Лекция 18, с. 2
+Векторное поле $\vb(M)$ называется \emph{векторным потенциалом} векторного поля $\va(M)$.
+\end{definition}
+\end{stripe}
+Поле $\va(M)$ потенциально, если существует $U(M)$ такое, что
+\[
+ \va=\grad U\quad\Longleftrightarrow\quad\rot\va=\vec 0,\qquad [\nabla,\nabla U]=\vec 0.
+\]
+Поле $\va(M)$ вектор-потенциально, если существует $\vb(M)$ такое, что
+\[
+ \va=\rot\vb\quad\Longleftrightarrow\quad\diver\va=0,\qquad
+ (\nabla,\va)=0,\qquad (\nabla,[\nabla,\vb])=0.
+\]
+$U$ — потенциал поля $\va$, $\vb$ — векторный потенциал поля $\va$.
+
+\begin{notelecture}
+\begin{enumerate}[label=\textcolor{accent}{\arabic*$^\circ$},nosep]
+\item Можно доказать, что любое векторное поле представимо в виде $\va=\va_1+\va_2$, где $\va_1$ — потенциальное, $\va_2$ — соленоидальное.
+\item Из доказанных теорем следует $\diver\grad U=\Delta U$.
+\end{enumerate}
+\end{notelecture}
+\begin{stripe}
+\begin{definition}
+Дифференциальный оператор $\displaystyle\Delta=\frac{\partial^2}{\partial x^2}+
+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}$ называется \emph{дифференциальным оператором Лапласа}.
+\end{definition}
+\end{stripe}
+\[
+ \rot\grad U=\vec 0,\qquad \diver\rot\vb=0.
+\]
+\begin{explain}
+\noteid{1} В доказательстве используются равенство смешанных производных компонент $\vb$ и интегрирование вдоль координатных отрезков. Условия на гладкость $\vb$ и на область $\Omega$, обеспечивающие эти шаги, в формулировке на с.~5 лекции~17 не уточнены.
+\end{explain}
+\end{document}

@@ -1,0 +1,219 @@
+% !TeX program = xelatex
+% Лекция 19, с. 4–5 (§ 2, п. 2.1). Лекция 20, с. 2 (замечание к теореме 2), с. 2–5 (пп. 2.4–2.6, без доказательства теоремы 4).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 34. Несобственные интегралы, зависящие от параметра. Свойства по параметру}}
+\newcommand{\noteid}[1]{\textsuperscript{\textcolor{accent}{$\dagger$#1}}}
+\newcommand{\ednote}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.2\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{$\dagger$#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}\par}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 34}{Несобственные интегралы, зависящие от параметра. Свойства по параметру}
+\mathspacing{5pt}
+
+% Лекция 19, с. 4 (конец страницы)
+\begingroup
+\setlength{\parskip}{1pt}
+\setlist[enumerate]{topsep=1pt,itemsep=1pt}
+\setcounter{section}{1}
+\section{Несобственный интеграл, зависящий от параметра}
+\subsection{Определения. Равномерная сходимость интеграла}
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Пусть
+\begin{enumerate}
+\item функция $f(x,y)$ определена на множестве
+$\Pi=\{(x,y)\in\R^2\mid a\le x<+\infty,\ c\le y\le d\}$,
+% Лекция 19, с. 5
+где $a\in\R$, $-\infty\le c<d\le+\infty$;
+\item для каждого $y\in[c,d]$ сходится интеграл
+\[
+ J(y)=\int_a^{+\infty} f(x,y)\dd x<+\infty. \tag{1}
+\]
+\end{enumerate}
+Тогда $J(y)$ называют \emph{несобственным интегралом первого рода} по параметру $y\in[c,d]$.
+\end{definition}
+\end{stripe}
+
+\noindent\textbf{\color{accent}Замечание.} Аналогично определяются интегралы
+\[
+ J_1(y)=\int_{-\infty}^{a} f(x,y)\dd x,\qquad
+ J_2(y)=\int_{-\infty}^{+\infty} f(x,y)\dd x.
+\]
+Замена $x\mapsto -x$ сводит $J_1$ к интегралу вида~(1), а $J_2=J_1+J$.
+
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Пусть
+\begin{enumerate}
+\item функция $f(x,y)$ определена на множестве
+$\Pi=\{(x,y)\in\R^2\mid a\le x<b,\ c\le y\le d\}$,
+где $a,b\in\R$, $-\infty\le c<d\le+\infty$;
+\item для каждого $y\in[c,d]$ сходится интеграл с особой точкой $b$
+\[
+ \widetilde J(y)=\int_a^{\tikz[baseline=(b.base)]\node[draw,circle,inner sep=.65pt](b){$\scriptstyle b$};} f(x,y)\dd x<+\infty. \tag{2}
+\]
+\end{enumerate}
+Тогда $\widetilde J(y)$ называют \emph{несобственным интегралом второго рода} по параметру $y\in[c,d]$.
+\end{definition}
+\end{stripe}
+
+\noindent\textbf{\color{accent}Замечание.} Будем рассматривать и доказывать теоремы для несобственных интегралов первого рода. Для интегралов второго рода рассуждения аналогичны.
+
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Несобственный интеграл $J(y)=\int_a^{+\infty}f(x,y)\dd x$ называется \emph{равномерно сходящимся} на $Y\subseteq[c,d]$, если
+\[
+ \forall\varepsilon>0\quad\exists A=A(\varepsilon)>a\quad
+ \forall R'>A\quad\forall y\in Y\quad
+ \left|\int_{R'}^{+\infty}f(x,y)\dd x\right|<\varepsilon,
+\]
+что означает $\displaystyle\lim_{R'\to+\infty}\sup_{y\in Y}
+ \left|\int_{R'}^{+\infty}f(x,y)\dd x\right|=0$.
+\end{definition}
+\end{stripe}
+
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Несобственный интеграл $J(y)=\int_a^{\tikz[baseline=(b.base)]\node[draw,circle,inner sep=.65pt](b){$\scriptstyle b$};}f(x,y)\dd x$ называется \emph{равномерно сходящимся} на $Y\subseteq[c,d]$, если\noteid{1}
+\[
+ \forall\varepsilon>0\quad\exists\delta=\delta(\varepsilon)>0\quad
+ \forall\gamma\in(0,\delta)\quad\forall y\in Y\quad
+ \left|\int_{b-\gamma}^{b}f(x,y)\dd x\right|<\varepsilon,
+\]
+то есть $\displaystyle\lim_{\gamma\to0+}\sup_{y\in Y}
+ \left|\int_{b-\gamma}^{b}f(x,y)\dd x\right|=0$.
+\end{definition}
+\end{stripe}
+\ednote{1}{В определении~4 рядом с $0<\gamma<\delta$ осталось условие $R'>A$ из определения~3. Оно опущено, поскольку нижний предел здесь равен $b-\gamma$.}
+
+\endgroup
+\newpage
+\setlength{\parskip}{1pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt}
+\mathspacing{4pt}
+% Лекция 20, с. 2, п. 2.3 (замечание после доказательства теоремы 2)
+\noindent\textbf{\color{accent}Абсолютная сходимость.}
+В доказательстве признака Вейерштрасса фактически доказана и абсолютная сходимость.\noteid{2} По критерию Коши $J(y)$ сходится равномерно на $[c,d]$.
+\ednote{2}{В п.~2.1 отдельного определения нет. При фиксированном $y$ абсолютная сходимость $J(y)$ означает сходимость $\int_a^{+\infty}|f(x,y)|\dd x$. В п.~2.3 $|f(x,y)|\le g(x)$ для всех $x\ge a$, $y\in[c,d]$, причём интеграл $\int_a^{+\infty}g(x)\dd x$ сходится. При $R'<R''$ имеем $\int_{R'}^{R''}|f(x,y)|\dd x\le\int_{R'}^{R''}g(x)\dd x$, поэтому критерий Коши для интеграла от модуля выполняется равномерно по $y$.}
+
+% Лекция 20, с. 2, п. 2.4
+\setcounter{subsection}{3}
+\setcounter{theorem}{2}
+\subsection{Непрерывность несобственного интеграла}
+\begin{theorem}[о непрерывности]
+Пусть
+\begin{enumerate}
+\item $f(x,y)$ непрерывна на $\Pi=\{(x,y)\in\R^2\mid a\le x<+\infty,\ c\le y\le d\}$, где $c,d\in\R$;
+\item интеграл $\displaystyle J(y)=\int_a^{+\infty}f(x,y)\dd x$ сходится равномерно на $[c,d]$.\noteid{3}
+\end{enumerate}
+Тогда $J(y)$ непрерывна на $[c,d]$.
+\end{theorem}
+% Лекция 20, с. 3
+\begin{proof}
+\begin{enumerate}
+\item Зафиксируем точку $y_0\in[c_1,d_1]$, где $[c_1,d_1]\subseteq[c,d]$~--- конечный отрезок.
+\item Условия теоремы выполнены на $[c_1,d_1]$.
+\item Рассмотрим последовательность собственных интегралов $\{J_n(y)\}_{n=1}^{+\infty}$,
+\[
+ J_n(y)=\int_a^{a+n}f(x,y)\dd x,\qquad n=1,2,\ldots
+\]
+\begin{enumerate}[label=\arabic*)]
+\item $f(x,y)$ непрерывна на $\Pi$.
+\item По теореме из \S\,1 функция $J_n(y)$ непрерывна на $[c_1,d_1]$.
+\item $\displaystyle\lim_{n\to+\infty}J_n(y_0)=J(y_0)$ для каждой точки $y_0\in[c_1,d_1]$. Предельная функция равна $J$.
+\end{enumerate}
+\item По условию теоремы $J_n\rightrightarrows J$ на $[c_1,d_1]$. По теореме о непрерывности предельной функции $J(y)$ непрерывна на $[c_1,d_1]$, а значит, и на $[c,d]$.
+\end{enumerate}
+\end{proof}
+\ednote{3}{В условии~2 рукописи стоит $\dd y$. Переменная интегрирования здесь $x$, как в определении~1 и в доказательстве.}
+
+\subsection{Дифференцируемость несобственного интеграла, зависящего от параметра}
+\begin{theorem}[о дифференцируемости]
+Пусть
+\begin{enumerate}
+\item $f(x,y)$ и $f'_y(x,y)$ определены и непрерывны на $\Pi=\{(x,y)\in\R^2\mid a\le x<+\infty,\ c\le y\le d\}$;
+\item интеграл $\displaystyle\widetilde J(y)=\int_a^{+\infty} f'_y(x,y)\dd x$ сходится равномерно на $[c,d]$.
+\end{enumerate}
+Тогда $J(y)$ дифференцируема\noteid{4} и
+\[
+ \frac{\dd}{\dd y}J(y)=\frac{\dd}{\dd y}\left(\int_a^{+\infty}f(x,y)\dd x\right)
+ =\int_a^{+\infty} f'_y(x,y)\dd x.
+\]
+\end{theorem}
+\ednote{4}{Здесь $J(y)$ понимается в смысле определения~1, которое предполагает сходимость исходного интеграла для каждого $y\in[c,d]$. В доказательстве в рукописи используется равенство $\lim_{n\to\infty}J_n(y_0)=J(y_0)$.}
+
+% Лекция 20, с. 4 (после доказательства теоремы 4)
+\noindent\textbf{\color{accent}Замечание.} Аналогично для $\displaystyle J_1(y)=\int_{\varphi(y)}^{+\infty}f(x,y)\dd x$ получаем
+\[
+ \frac{\dd}{\dd y}J_1(y)=\int_{\varphi(y)}^{+\infty}f'_y(x,y)\dd x
+ -f(\varphi(y),y)\cdot\varphi'(y).
+\]
+
+\newpage
+\subsection{Интегрируемость несобственных интегралов}
+\begin{theorem}[об интегрируемости]
+Пусть
+\begin{enumerate}
+\item $f(x,y)$ непрерывна на $\Pi=\{(x,y)\in\R^2\mid a\le x<+\infty,\ c\le y\le d\}$;
+\item интеграл $\displaystyle J(y)=\int_a^{+\infty}f(x,y)\dd x$ сходится равномерно на $[c,d]$.
+\end{enumerate}
+Тогда существует интеграл от $J(y)$ по $[c,d]$ и
+\[
+ \int_c^d J(y)\dd y
+ =\int_c^d\left(\int_a^{+\infty} f(x,y)\dd x\right)\dd y
+ =\int_a^{+\infty}\dd x\left(\int_c^d f(x,y)\dd y\right).
+\]
+\end{theorem}
+\begin{proof}
+\begin{enumerate}
+\item По условию $f(x,y)$ непрерывна на $\Pi$, а интеграл сходится равномерно. Следовательно, $J(y)$ непрерывна на компакте $[c,d]$ и потому интегрируема на $[c,d]$.
+\item Докажем, что порядок интегрирования можно менять. По определению равномерной сходимости $J(y)$ на $[c,d]$ имеем\noteid{5}
+\[
+ \forall\varepsilon>0\quad\exists A=A(\varepsilon)>a\quad
+ \forall R>A\quad\forall y\in[c,d]\qquad
+ \left|\int_R^{+\infty} f(x,y)\dd x\right|<\frac{\varepsilon}{2(d-c)}.
+\]
+\item Рассмотрим
+\[
+\begin{aligned}
+ \int_c^d J(y)\dd y
+ &=\int_c^d\dd y\int_a^{+\infty} f(x,y)\dd x\\
+ &=\int_c^d\dd y\left[\int_a^R f(x,y)\dd x+\int_R^{+\infty}f(x,y)\dd x\right]\\
+ &=\int_c^d\dd y\int_a^R f(x,y)\dd x+\int_c^d\dd y\int_R^{+\infty}f(x,y)\dd x\\
+ &=\int_a^R\dd x\int_c^d f(x,y)\dd y+\int_c^d\dd y\int_R^{+\infty}f(x,y)\dd x.
+\end{aligned}
+\]
+В первом слагаемом интегралы собственные, пределы интегрирования постоянны.
+\item Зафиксируем $\varepsilon>0$ и найдём $A=A(\varepsilon)>a$ из пункта~2. Тогда для каждого $R>A$
+\[
+\begin{aligned}
+ &\left|\int_c^d J(y)\dd y-\int_a^R\dd x\int_c^d f(x,y)\dd y\right|\\
+ &\quad=\left|\int_c^d\left(\int_a^{+\infty} f(x,y)\dd x\right)\dd y
+       -\int_c^d\left(\int_a^R f(x,y)\dd x\right)\dd y\right|\\
+ &\quad=\left|\int_c^d\left[\int_a^{+\infty} f(x,y)\dd x-\int_a^R f(x,y)\dd x\right]\dd y\right|\\
+ &\quad\le\int_c^d\left|\int_R^{+\infty}f(x,y)\dd x\right|\dd y
+ <\frac{\varepsilon}{2(d-c)}(d-c)=\frac{\varepsilon}{2}<\varepsilon.
+\end{aligned}
+\]
+% Лекция 20, с. 5
+Значит, существует предел
+\[
+ \lim_{R\to+\infty}\int_a^R\left(\int_c^d f(x,y)\dd y\right)\dd x
+ =\int_c^d J(y)\dd y
+ =\int_c^d\dd y\left(\int_a^{+\infty}f(x,y)\dd x\right).
+\]
+\end{enumerate}
+\end{proof}
+\ednote{5}{В пункте~2 рукописи записано $R'>a$. В соответствии с определением~3 и пунктом~4 требуется $R'>A$. Граница усечения во всём доказательстве обозначена одной буквой $R$.}
+
+\par\medskip\noindent\textbf{\color{accent}Замечание.} Теорема доказана для отрезка. Для луча, интервала или полуинтервала требуются дополнительные рассуждения.
+
+В качестве приложений рассмотренных теорем далее изучаются интегралы Дирихле, Фруллани и Эйлера (гамма- и бета-функции).
+% Лекция 21, с. 1 повторяет конец этой фразы, далее начинается § 3.
+\end{document}

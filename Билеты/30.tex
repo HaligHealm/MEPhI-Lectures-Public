@@ -1,0 +1,144 @@
+% !TeX program = xelatex
+% Лекция 18, с. 5. Лекция 19, с. 1–2 (до п. 1.2).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 30. Интегралы, зависящие от параметра. Непрерывность по параметру}}
+\newcommand{\noteid}[1]{\textsuperscript{\textcolor{accent}{$\dagger$#1}}}
+\newtheorem*{observation}{Замечание}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 30}{Интегралы, зависящие от параметра. Непрерывность по параметру}
+{\small\tableofcontents}
+\smallskip
+
+% Лекция 18, с. 5
+\begin{center}
+\book\bfseries\color{ink}\large Глава 5. Интегралы, зависящие от параметра
+\end{center}
+\section{Собственные интегралы, зависящие от параметра}
+\subsection{Определение и непрерывность собственного интеграла, зависящего от параметра}
+
+\begin{stripe}
+\begin{definition}
+Пусть выполнены следующие условия.
+\begin{enumerate}
+\item Функция $f(x,y)$ определена на прямоугольнике
+\[
+ \Pi=\{(x,y)\in\R^2\mid a\le x\le b,\ c\le y\le d\},\qquad a,b,c,d\in\R.
+\]
+\item $f(x,y)$ интегрируема на $[a,b]$ для каждого фиксированного $y\in[c,d]$.
+\item Функции $\varphi(y)$ и $\psi(y)$ непрерывны на $[c,d]$, причём $a\le\varphi(y)\le\psi(y)\le b$.
+\end{enumerate}
+Тогда для каждого $y\in[c,d]$ существует интеграл
+\[
+ J(y)=\int_{\varphi(y)}^{\psi(y)} f(x,y)\dd x,
+\]
+который называется \emph{собственным интегралом, зависящим от параметра} $y\in[c,d]$.
+\end{definition}
+\end{stripe}
+
+\begin{observation}
+В частном случае функции $\varphi$ и $\psi$ могут быть постоянными, а подынтегральная функция может зависеть только от $x$.
+\end{observation}
+
+% Лекция 18, с. 5 и лекция 19, с. 1. Теорема и начало доказательства повторяются.
+\begin{theorem}[Непрерывность собственного интеграла, зависящего от параметра]
+Пусть
+\begin{enumerate}
+\item $f(x,y)$ непрерывна на $\Pi$,
+\item $\varphi(y)$ и $\psi(y)$ непрерывны на $[c,d]$.
+\end{enumerate}
+Тогда функция
+\[
+ \keyformula{J(y)=\int_{\varphi(y)}^{\psi(y)} f(x,y)\dd x
+ \quad\text{непрерывна на }[c,d].}
+\]
+\end{theorem}
+
+\begin{proof}
+Для любых $y_1,y_2\in[c,d]$ имеем
+\[
+\begin{aligned}
+ J(y_2)-J(y_1)
+ &=\int_{\varphi(y_2)}^{\psi(y_2)}f(x,y_2)\dd x
+   -\int_{\varphi(y_1)}^{\psi(y_1)}f(x,y_1)\dd x\\
+ &=\underbrace{\int_{\varphi(y_1)}^{\psi(y_1)}
+    \bigl(f(x,y_2)-f(x,y_1)\bigr)\dd x}_{J_1}\\
+ &\quad+\underbrace{\int_{\varphi(y_2)}^{\varphi(y_1)}f(x,y_2)\dd x}_{J_2}
+    +\underbrace{\int_{\psi(y_1)}^{\psi(y_2)}f(x,y_2)\dd x}_{J_3}.
+\end{aligned}
+\]
+% Лекция 19, с. 1. Продолжение доказательства
+\pagebreak[3]
+\begin{enumerate}[start=2]
+\item По условию теоремы $f(x,y)$ непрерывна на $\Pi$, следовательно,
+\begin{enumerate}[label=\textcolor{accent}{\arabic*)}]
+\item $f(x,y)$ ограничена на $\Pi$,
+\[
+ \exists M>0\quad\forall(x,y)\in\Pi\qquad |f(x,y)|\le M,
+\]
+\item $f(x,y)$ равномерно непрерывна на $\Pi$ по теореме Кантора.\noteid{1}
+Для любого $\varepsilon_1>0$ существует $\delta_1=\delta(\varepsilon_1)>0$ такое, что
+для любых $(x_1,\widetilde y_1),(x_2,\widetilde y_2)\in\Pi$
+\[
+\begin{aligned}
+ \rho&=\rho\bigl((x_1,\widetilde y_1),(x_2,\widetilde y_2)\bigr)<\delta_1\\
+ &\Longrightarrow\quad
+ |f(x_1,\widetilde y_1)-f(x_2,\widetilde y_2)|\le\varepsilon_1.
+\end{aligned}
+\]
+В частности, при $|y_1-y_2|<\delta_1$
+\[
+ \max_{x\in[a,b]}|f(x,y_2)-f(x,y_1)|\le\varepsilon_1.
+\]
+\end{enumerate}
+% Лекция 19, с. 2
+\item Оценим разность интегралов
+\[
+\begin{aligned}
+ |J(y_2)-J(y_1)|
+ &\le |J_1|+|J_2|+|J_3|\\
+ &\le\varepsilon_1\underbrace{|\psi(y_1)-\varphi(y_1)|}_{(*)}
+ +M|\varphi(y_2)-\varphi(y_1)|+M|\psi(y_2)-\psi(y_1)|.
+\end{aligned}
+\]
+\item Функции $\varphi(y)$ и $\psi(y)$ непрерывны на $[c,d]$. По теореме Кантора для любого $\varepsilon>0$ существует $\delta_2=\delta(\varepsilon)>0$ такое, что
+\[
+ \left.
+ \begin{gathered}
+ y_1,y_2\in[c,d]\\
+ |y_1-y_2|\le\rho<\delta_2
+ \end{gathered}
+ \right\}
+ \quad\Longrightarrow\quad
+ \begin{cases}
+ |\varphi(y_2)-\varphi(y_1)|<\dfrac{\varepsilon}{4M},\\[5pt]
+ |\psi(y_2)-\psi(y_1)|<\dfrac{\varepsilon}{4M}.
+ \end{cases}
+\]
+\item Фиксируем $\varepsilon>0$, положим $\displaystyle\varepsilon_1=\frac{\varepsilon}{2(b-a)}$,
+выберем $\delta=\min\{\delta_1,\delta_2\}$, $\delta=\delta(\varepsilon)>0$.
+По определению~1 величина $(*)$ не превосходит $b-a$. Для любых $y_1,y_2\in[c,d]$ при $|y_1-y_2|\le\rho<\delta$ получаем
+\[
+ |J(y_2)-J(y_1)|
+ \le\frac{\varepsilon}{2(b-a)}\,(b-a)
+ +M\cdot\frac{\varepsilon}{4M}+M\cdot\frac{\varepsilon}{4M}=\varepsilon.
+\]
+Значит, $J(y)$ равномерно непрерывна на $[c,d]$, а следовательно, и непрерывна на $[c,d]$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{observation}
+$1^\circ$ В условиях теоремы~1 возможен предельный переход
+\[
+ \lim_{y\to y_0}J(y)
+ =\lim_{y\to y_0}\int_{\varphi(y)}^{\psi(y)} f(x,y)\dd x
+ =\int_{\lim\limits_{y\to y_0}\varphi(y)}^{\lim\limits_{y\to y_0}\psi(y)}
+ \lim_{y\to y_0}f(x,y)\dd x
+\]
+при условии, что множество $\Pi$ замкнуто, $a,b,c,d$ постоянны.
+\end{observation}
+
+\begin{explain}
+\noteid{1} На с.~1 лекции~19 в условии на $\rho$ стоит $\delta_2$. Здесь взято $\delta_1$, выбранное для $\varepsilon_1$. Для перехода к максимуму полагаем $x_1=x_2=x$, $\widetilde y_i=y_i$. Тогда $\rho=|y_1-y_2|$ и оценка верна при всех $x\in[a,b]$.
+\end{explain}
+\end{document}

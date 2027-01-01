@@ -1,0 +1,161 @@
+% !TeX program = xelatex
+% Лекция 19, с. 4–5 (§ 2, п. 2.1). Лекция 20, с. 1 (п. 2.2),
+% с. 2 (оценка и замечание об абсолютной сходимости в п. 2.3).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 32. Несобственные интегралы, зависящие от параметра. Критерий Коши}}
+\newcommand{\noteid}[1]{\textsuperscript{\textcolor{accent}{$\dagger$#1}}}
+\newcommand{\ednote}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.2\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{$\dagger$#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}\par}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 32}{Несобственные интегралы, зависящие от параметра. Критерий Коши}
+\mathspacing{5pt}
+
+% Лекция 19, с. 4 (конец страницы)
+\begingroup
+\setlength{\parskip}{1pt}
+\setlist[enumerate]{topsep=1pt,itemsep=1pt}
+\setcounter{section}{1}
+\section{Несобственный интеграл, зависящий от параметра}
+\subsection{Определения. Равномерная сходимость интеграла}
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Пусть
+\begin{enumerate}
+\item функция $f(x,y)$ определена на множестве
+$\Pi=\{(x,y)\in\R^2\mid a\le x<+\infty,\ c\le y\le d\}$,
+% Лекция 19, с. 5
+где $a\in\R$, $-\infty\le c<d\le+\infty$;
+\item для каждого $y\in[c,d]$ сходится интеграл
+\[
+ J(y)=\int_a^{+\infty} f(x,y)\dd x<+\infty. \tag{1}
+\]
+\end{enumerate}
+Тогда $J(y)$ называют \emph{несобственным интегралом первого рода} по параметру $y\in[c,d]$.
+\end{definition}
+\end{stripe}
+
+\noindent\textbf{\color{accent}Замечание.} Аналогично определяются интегралы
+\[
+ J_1(y)=\int_{-\infty}^{a} f(x,y)\dd x,\qquad
+ J_2(y)=\int_{-\infty}^{+\infty} f(x,y)\dd x.
+\]
+Замена $x\mapsto -x$ сводит $J_1$ к интегралу вида~(1), а $J_2=J_1+J$.
+
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Пусть
+\begin{enumerate}
+\item функция $f(x,y)$ определена на множестве
+$\Pi=\{(x,y)\in\R^2\mid a\le x<b,\ c\le y\le d\}$,
+где $a,b\in\R$, $-\infty\le c<d\le+\infty$;
+\item для каждого $y\in[c,d]$ сходится интеграл с особой точкой $b$
+\[
+ \widetilde J(y)=\int_a^{\tikz[baseline=(b.base)]\node[draw,circle,inner sep=.65pt](b){$\scriptstyle b$};} f(x,y)\dd x<+\infty. \tag{2}
+\]
+\end{enumerate}
+Тогда $\widetilde J(y)$ называют \emph{несобственным интегралом второго рода} по параметру $y\in[c,d]$.
+\end{definition}
+\end{stripe}
+
+\noindent\textbf{\color{accent}Замечание.} Будем рассматривать и доказывать теоремы для несобственных интегралов первого рода. Для интегралов второго рода рассуждения аналогичны.
+
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Несобственный интеграл $J(y)=\int_a^{+\infty}f(x,y)\dd x$ называется \emph{равномерно сходящимся} на $Y\subseteq[c,d]$, если
+\[
+ \forall\varepsilon>0\quad\exists A=A(\varepsilon)>a\quad
+ \forall R'>A\quad\forall y\in Y\quad
+ \left|\int_{R'}^{+\infty}f(x,y)\dd x\right|<\varepsilon,
+\]
+что означает $\displaystyle\lim_{R'\to+\infty}\sup_{y\in Y}
+ \left|\int_{R'}^{+\infty}f(x,y)\dd x\right|=0$.
+\end{definition}
+\end{stripe}
+
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Несобственный интеграл $J(y)=\int_a^{\tikz[baseline=(b.base)]\node[draw,circle,inner sep=.65pt](b){$\scriptstyle b$};}f(x,y)\dd x$ называется \emph{равномерно сходящимся} на $Y\subseteq[c,d]$, если\noteid{1}
+\[
+ \forall\varepsilon>0\quad\exists\delta=\delta(\varepsilon)>0\quad
+ \forall\gamma\in(0,\delta)\quad\forall y\in Y\quad
+ \left|\int_{b-\gamma}^{b}f(x,y)\dd x\right|<\varepsilon,
+\]
+то есть $\displaystyle\lim_{\gamma\to0+}\sup_{y\in Y}
+ \left|\int_{b-\gamma}^{b}f(x,y)\dd x\right|=0$.
+\end{definition}
+\end{stripe}
+\ednote{1}{В определении~4 рядом с $0<\gamma<\delta$ осталось условие $R'>A$ из определения~3. Оно опущено, поскольку нижний предел здесь равен $b-\gamma$.}
+
+\endgroup
+\newpage
+% Лекция 20, с. 1
+\subsection{Критерий Коши равномерной сходимости несобственного интеграла первого рода, зависящего от параметра}
+\begin{theorem}
+Интеграл $J(y)=\int_a^{+\infty}f(x,y)\dd x$ сходится равномерно на $Y\subseteq[c,d]$ тогда и только тогда, когда
+\[
+ \keyformula{\forall\varepsilon>0\quad\exists A=A(\varepsilon)>a\quad
+ \forall R',R''>A\quad\forall y\in Y\quad
+ \left|\int_{R'}^{R''}f(x,y)\dd x\right|<\varepsilon.}
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{Необходимость} $(\Rightarrow)$.
+\begin{enumerate}
+\item Пусть $J(y)=\int_a^{+\infty}f(x,y)\dd x$ сходится равномерно на $Y\subseteq[c,d]$.
+Тогда для каждого $\varepsilon>0$ найдётся $A=A(\varepsilon)>a$ такое, что при любых $R'>A$, $R''>A$ и $y\in Y$ одновременно выполнены неравенства
+\[
+ \left|\int_{R'}^{+\infty}f(x,y)\dd x\right|<\frac{\varepsilon}{2},
+ \qquad
+ \left|\int_{R''}^{+\infty}f(x,y)\dd x\right|<\frac{\varepsilon}{2}.
+\]
+\item Зафиксируем $\varepsilon>0$ и выберем такое $A=A(\varepsilon)>a$. Для всех $R',R''>A$ и $y\in Y$ получим
+\[
+ \begin{aligned}
+ \left|\int_{R'}^{R''} f\dd x\right|
+ &=\left|\int_{R'}^{+\infty} f\dd x+\int_{+\infty}^{R''} f\dd x\right|\\
+ &\le\left|\int_{R'}^{+\infty} f\dd x\right|
+   +\left|\int_{R''}^{+\infty} f\dd x\right|
+ <\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+ \end{aligned}
+\]
+Таким образом, условие теоремы выполнено.
+\end{enumerate}
+
+\noindent\textbf{Достаточность} $(\Leftarrow)$. Пусть
+\[
+ \forall\varepsilon>0\quad\exists A(\varepsilon)>a\quad
+ \forall R',R''>A\quad\forall y\in Y\quad
+ \left|\int_{R'}^{R''} f(x,y)\dd x\right|<\varepsilon.
+\]
+При фиксированных $R'$ и $y$ имеем
+\[
+ \lim_{R''\to+\infty}\int_{R'}^{R''}f(x,y)\dd x
+ =\int_{R'}^{+\infty}f(x,y)\dd x.
+\]
+Применим условие с $\varepsilon/2$ и перейдём к пределу.\noteid{2}
+Тогда для любого $\varepsilon>0$ найдётся $A=A(\varepsilon/2)>a$ такое, что
+\[
+ \forall R'>A\quad\forall y\in Y\qquad
+ \left|\int_{R'}^{+\infty}f(x,y)\dd x\right|
+ \le\frac{\varepsilon}{2}<\varepsilon.
+\]
+Это означает, что $J(y)$ сходится равномерно на $Y$.
+\end{proof}
+\ednote{2}{Сходимость при каждом фиксированном $y$ входит в определение~1. В рукописи после предельного перехода сразу стоит $<\varepsilon$. Поскольку в пределе строгое неравенство может стать нестрогим, исходную оценку взяли с $\varepsilon/2$.}
+
+% Лекция 20, с. 2 (замечание после доказательства теоремы 2)
+\par\medskip\noindent\textbf{\color{accent}Абсолютная сходимость.}\noteid{3}
+При фиксированном $y$ интеграл $J(y)$ сходится \emph{абсолютно}, если сходится интеграл
+\[
+ \int_a^{+\infty}|f(x,y)|\dd x.
+\]
+\ednote{3}{В п.~2.1 отдельного определения нет. Смысл термина восстановлен по замечанию в п.~2.3. В доказательстве признака Вейерштрасса оценка для $\left|\int_{R'}^{R''}|f(x,y)|\dd x\right|$ даёт условие Коши и для интеграла от модуля.}
+\end{document}

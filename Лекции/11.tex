@@ -1,0 +1,242 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\begin{document}
+\lectureinfo{Математический анализ}{Лекция 11}{Площадь поверхности}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\smallskip
+% PAGE 1
+
+\section{Касательная плоскость и нормаль}
+\noindent 19.10.2026. Пусть $\widetilde M(x,y,z)$, $M_0(x_0,y_0,z_0)\in\pi$, $M_0\in S$. Уравнение касательной плоскости $\pi$ и уравнение нормали имеют вид
+\begin{align*}
+ A(x-x_0)+B(y-y_0)+C(z-z_0)&=0,\\
+ \frac{x-x_0}{A}=\frac{y-y_0}{B}&=\frac{z-z_0}{C}.
+\end{align*}
+\subsection{Частный случай}
+Рассмотрим поверхность
+\[
+ S=\{(x,y,z)\in\R^3\colon (x,y)\in\overline G,\ z=f(x,y)\},
+\]
+где $f$ непрерывна на $\overline G$. Положим $u=x$, $v=y$. Тогда
+\begin{align*}
+ \vec r&=\vec r(u,v)=\vec r(x,y)=\{x,y,f(x,y)\},\\
+ \left.\vec r'_x\right|_{M_0}&=\left.\{\overset{\vec i}{1},\overset{\vec j}{0},\overset{\vec k}{f'_x}\}\right|_{M_0},\qquad
+ \left.\vec r'_y\right|_{M_0}=\left.\{0,1,f'_y\}\right|_{M_0},\\
+ \left.\vec n\right|_{M_0}&=\left.[\vec r'_x,\vec r'_y]\right|_{M_0}
+ =\left.\{-f'_x,-f'_y,1\}\right|_{M_0},\\
+ \left.|\vec n|\right|_{M_0}&=\left.|[\vec r'_x,\vec r'_y]|\right|_{M_0}
+ =\left.\sqrt{1+(f'_x)^2+(f'_y)^2}\right|_{M_0}.
+\end{align*}
+% PAGE 2
+Уравнение касательной плоскости $\pi$ в этом случае
+\begin{align*}
+ -f'_x(x-x_0)-f'_y(y-y_0)+1(z-z_0)&=0,\\
+ z-z_0&=f'_x(M_0)(x-x_0)+f'_y(M_0)(y-y_0).
+\end{align*}
+Уравнение нормали и элемент площади
+\[
+ \frac{x-x_0}{-f'_x(M_0)}=\frac{y-y_0}{-f'_y(M_0)}=\frac{z-z_0}{1},
+ \qquad
+ \dd S=|[\vec r'_x,\vec r'_y]|\dd x\dd y
+ =\sqrt{1+(f'_x)^2+(f'_y)^2}\dd x\dd y.
+\]
+\stephead{Лемма}{Без доказательства}
+Пусть $S$ --- ориентированная гладкая поверхность без особых точек.
+Тогда существует $\delta>0$ такое, что любая часть $\widetilde S\subset S$
+с $\operatorname{diam}\widetilde S<\delta$ однозначно проектируется на касательную плоскость, проходящую через любую точку этой части поверхности.
+
+\setcounter{subsection}{2}
+\subsection{Площадь поверхности и её вычисление}
+\begin{enumerate}
+\item Пусть $S$ --- ориентированная простая гладкая поверхность без особых точек с векторным представлением
+\[
+ \vec r=\vec r(u,v)=\{x(u,v),y(u,v),z(u,v)\},\qquad (u,v)\in\overline G.
+\]
+\item Рассмотрим разбиение $\tau=\{G_i\}_{i=1}^n$ и соответствующее ему разбиение поверхности $S$ на $\{S_i\}_{i=1}^n$, так как отображение $\vec r=\vec r(u,v)$, $(u,v)\in G$, взаимно однозначно и взаимно непрерывно
+\[G\xrightarrow{\vec r}S.\tag{*}\]
+Выберем точки $M_i\in S_i$, $i=\overline{1,n}$, и проведём касательные плоскости $\pi_i$ и нормали к ним $\vec n_i(M_i)=\vec n_i$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\draw[->] (0,0)--(4,0) node[right]{$v$};
+\draw[->] (0,0)--(-1.5,-1.5) node[below]{$u$};
+\draw[->] (0,0)--(0,3.8) node[left]{$f(u,v)$};
+\node[below] at (0,0){$O$};
+\draw[thin,ink!50] (.95,-1)--(.95,2.6) (3.45,-1)--(3.45,2.6);
+\draw[pattern=crosshatch,pattern color=ink!35] (.95,-1) .. controls (1.55,-.2) and (2.9,-.2) .. (3.45,-1) .. controls (3,-1.7) and (1.5,-1.6) .. cycle;
+\filldraw[fill=accent!25] (1.95,-1)--(2.35,-.74)--(2.67,-.98)--(2.32,-1.2)--cycle;
+\node at (3.3,-1.65){$G$};
+\begin{scope}[shift={(2.2,2.6)}]
+\begin{scope}
+\clip (-1.25,0) .. controls (-.7,1.05) and (.9,1.05) .. (1.25,0) .. controls (.8,-.7) and (-.7,-.6) .. cycle;
+\foreach \x in {-.9,-.45,0,.45,.9}{
+\draw[ink!65,thin] (\x,-.55) .. controls ({\x-.18},.16) and (\x,.65) .. ({\x+.3},.95);}
+\foreach \y in {-.35,0,.35}{
+\draw[ink!65,thin] (-1.35,\y) .. controls (-.7,{\y+.26}) and (.7,{\y+.26}) .. (1.35,\y);}
+\end{scope}
+\draw (-1.25,0) .. controls (-.7,1.05) and (.9,1.05) .. (1.25,0) .. controls (.8,-.7) and (-.7,-.6) .. cycle;
+\filldraw[fill=accent!25] (.03,-.12)--(.02,.2)--(.52,.16)--(.52,-.17)--cycle;
+\draw[<-] (1,.31) to[bend left=12] (1.6,.95) node[right]{$S$};
+\end{scope}
+\draw (2.3,-1)--(1.6,-1.8) node[below]{$G_i$};
+\draw (2.66,2.7)--(3.95,2.91) node[right]{$S_i$};
+\fill (2.46,2.6) circle(1.5pt);
+\draw (2.46,2.6)--(1.55,3.55) node[above]{$M_i$};
+\begin{scope}[shift={(8,1)}]
+\draw (-2,-1) .. controls (-1.3,-.05) and (-.6,.25) .. (0,.25) .. controls (.65,.25) and (1.4,-.17) .. (2,-1)
+ .. controls (1,-.5) and (.6,-.6) .. (0,-1.6)
+ .. controls (-.35,-.65) and (-1,-.55) .. cycle;
+\draw[pattern=north west lines,pattern color=accent!45] (-2.4,-.4)--(-.9,1.3)--(2.4,.85)--(1.1,-.85)--cycle;
+\draw[<-] (-2.15,-.25)--(-2.8,.1) node[left]{$\pi_i$};
+\draw (-1.17,-.05)--(-1.88,1.65) node[left]{$S_i$};
+\draw[thick,brown,pattern=north east lines,pattern color=brown!60] (-1.6,-.16)--(-.65,1.04)--(1.6,.7)--(.75,-.43)--cycle;
+\draw[brown,->] (2,1.65) node[right]{$\widetilde G_i$} to[bend right] (1,.5);
+\draw[accent,->,thick] (0,.25)--(0,2.25) node[above]{$\vec n_i$};
+\fill (0,.25) circle(1.5pt) node[below right]{$M_i$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Пусть $\lambda(\tau)=\max_{1\le i\le n}\operatorname{diam}G_i\to0$.
+Тогда и $\max_i\operatorname{diam} S_i\to0$ в силу $(*)$.
+Выбираем $G_i$ так, чтобы $S_i$ однозначно проектировалась по лемме на касательную плоскость $\pi_i$, задавая фигуру $\widetilde G_i$ с мерой Жордана (площадью) $\mu(\widetilde G_i)$.
+% PAGE 3
+\setcounter{definition}{3}
+\begin{definition}
+Если существует конечный предел
+\[\lim_{\lambda(\tau)\to0}\sum_{i=1}^n\mu(\widetilde G_i),\]
+то поверхность $S$ называется \emph{квадрируемой} и имеет меру Жордана (площадь)
+\[
+ \keyformula{\mu(S)=\lim_{\lambda(\tau)\to0}\sum_{i=1}^n\mu(\widetilde G_i)}.
+\]
+Иными словами, для любого $\varepsilon>0$ существует $\delta=\delta(\varepsilon)>0$ такое, что
+\[
+ \forall\bigl(\tau\colon\lambda(\tau)<\delta,\ \{M_i\}_{i=1}^n\colon M_i\in S_i\bigr)
+ \quad\Longrightarrow\quad
+ \left|\mu(S)-\sum_{i=1}^n\mu(\widetilde G_i)\right|<\varepsilon.
+\]
+\end{definition}
+\begin{theorem}
+Пусть $S$ --- ориентированная простая гладкая поверхность без особых точек с векторным представлением $\vec r=\vec r(u,v)$, $(u,v)\in\overline G$. Тогда
+\begin{enumerate}
+\item $S$ квадрируема (измерима по Жордану).
+\item Мера Жордана поверхности $S$ равна
+\[
+ \keyformula{\mu(S)=\iint_G |[\vec r'_u,\vec r'_v]|\dd u\dd v}.
+\]
+\end{enumerate}
+\end{theorem}
+\par\noindent\textit{Доказательство.}
+\stephead{1}{Представление поверхности}
+Пусть $S$ --- простая гладкая поверхность без особых точек,
+\[
+ \vec r=\vec r(u,v)=\{x(u,v),y(u,v),z(u,v)\},\qquad (u,v)\in\overline G.
+\]
+\newpage
+\stephead{2}{Разбиение}
+Рассмотрим разбиение $\tau=\{G_i\}_{i=1}^n$ и соответствующее ему разбиение поверхности $S$ на $\{S_i\}_{i=1}^n$, так как $\vec r=\vec r(u,v)$, $(u,v)\in G$, $G\xrightarrow{\vec r}S$ --- взаимно однозначное и взаимно непрерывное отображение.
+\stephead{3}{Локальная система координат}
+Выберем точки $M_i\in S_i$, $i=\overline{1,n}$, проведём касательные плоскости $\pi_i$ и нормали к ним $\vec n_i(M_i)=\vec n_i$.
+Введём на каждой $\pi_i$ местную прямоугольную декартову систему координат $M_i\widetilde x\widetilde y$ и ось $M_i\widetilde z\parallel\vec n_i$. Получим
+\[
+ \begin{cases}
+ \widetilde x=\widetilde x(u,v),\\
+ \widetilde y=\widetilde y(u,v),\\
+ \widetilde z=\widetilde z(u,v),
+ \end{cases}
+ \quad (u,v)\in G_i,\qquad
+ \mu(\widetilde G_i)=\iint_{G_i}\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\dd u\dd v
+\]
+по теореме о замене переменных в двойном интеграле.
+\stephead{4}{Проекция на касательную плоскость}
+Пусть точки $S_i$ спроектированы на $\pi_i$. Тогда
+\[
+ \begin{cases}
+ \widetilde x=\widetilde x(u,v),\\
+ \widetilde y=\widetilde y(u,v),\\
+ \widetilde z=0,
+ \end{cases}
+ \quad (u,v)\in G_i,\qquad
+ \mu(\widetilde G_i)=\iint_{G_i}\left|\begin{vmatrix}
+ x'_u&y'_u\\x'_v&y'_v
+ \end{vmatrix}\right|\dd u\dd v.
+\]
+\[
+ \left.|[\vec r'_u,\vec r'_v]|\right|_{M_i}
+ =\begin{vmatrix}\vec i&\vec j&\vec k\\x'_u&y'_u&0\\x'_v&y'_v&0\end{vmatrix}
+ =\left.\left\{0,0,\begin{vmatrix}x'_u&y'_u\\x'_v&y'_v\end{vmatrix}\right\}\right|_{M_i}.
+\]
+
+% PAGE 4
+\stephead{5}{Якобиан}
+Получаем
+\begin{align*}
+ \left|\frac{\partial(x,y)}{\partial(u,v)}\right|
+ &=\left|\begin{vmatrix}
+ \widetilde x'_u&\widetilde y'_u\\
+ \widetilde x'_v&\widetilde y'_v
+ \end{vmatrix}\right|
+ =|[\vec r'_u,\vec r'_v]|\\
+ &=\left.|[\vec r'_u,\vec r'_v]|\right|_{M_i}+\varepsilon_i(u,v),
+ \qquad M_i\leftarrow (u_i,v_i)\in G_i,
+\end{align*}
+где $i=\overline{1,n}$, в силу непрерывности $\vec r'_u$, $\vec r'_v$ на $\overline G$.
+
+\stephead{6}{Предельный переход}
+Функции $\vec r'_u$ и $\vec r'_v$ непрерывны на $\overline G$, значит, по теореме Кантора они равномерно непрерывны на $\overline G$. Тогда
+\begin{align*}
+ &\lim_{\lambda(\tau)\to0}\sup_{(u,v),(u_i,v_i)\in G_i}
+ \left(|[\vec r'_u,\vec r'_v]|-\left.|[\vec r'_u,\vec r'_v]|\right|_{(u_i,v_i)}\right)\\
+ &\qquad=\lim_{\lambda(\tau)\to0}\sup\varepsilon_i(u,v)=0.
+\end{align*}
+Значит,
+\[
+ \mu(S)=\sum_{i=1}^{n}\left(\left.|[\vec r'_u,\vec r'_v]|\right|_{(u_i,v_i)}
+ +\underbrace{\varepsilon_i(u,v)}_{\to0}\right)\mu(G_i)
+ \quad\text{при }\lambda(\tau)\to0.
+\]
+\[
+ \keyformula{\mu(S)=\iint_G |[\vec r'_u,\vec r'_v]|\dd u\dd v}.\qquad\blacksquare
+\]
+\begin{remark}
+\begin{align*}
+ |[\vec r'_u,\vec r'_v]|
+ &=|\vec r'_u|\cdot|\vec r'_v|\cdot|\sin\widehat{\vec r'_u\vec r'_v}|\\
+ &=|\vec r'_u|\cdot|\vec r'_v|\sqrt{1-\cos^2\widehat{\vec r'_u\vec r'_v}}\\
+ &=\sqrt{|\vec r'_u|^2|\vec r'_v|^2-|\vec r'_u|^2|\vec r'_v|^2\cos^2\widehat{\vec r'_u\vec r'_v}}\\
+ &=\sqrt{|\vec r'_u|^2|\vec r'_v|^2-(\vec r'_u,\vec r'_v)^2}\\
+ &=\sqrt{EG-F^2},
+\end{align*}
+где $E=|\vec r'_u|^2$, $G=|\vec r'_v|^2$, $F=(\vec r'_u,\vec r'_v)$ --- коэффициенты первой квадратичной формы.
+\[
+ \dd S=\sqrt{EG-F^2}\dd u\dd v=\sqrt{A^2+B^2+C^2}\dd x\dd y.
+\]
+\end{remark}
+Рассмотрим частный случай
+\[
+ S=\{(x,y,z)\in\R^3\colon (x,y)\in\overline G,\ z=f(x,y)\}.
+\]
+\begin{align*}
+ \vec r&=\vec r(x,y)=\{x,y,f(x,y)\},\\
+ \vec n&=\{\overset{A}{-f'_x},\overset{B}{-f'_y},\overset{C}{1}\},
+ \qquad |\vec n|=\sqrt{1+(f'_x)^2+(f'_y)^2},\\
+ \dd S&=\sqrt{1+(f'_x)^2+(f'_y)^2}\dd x\dd y,\\
+ \dd S&=\sqrt{A^2+B^2+C^2}\dd x\dd y.
+\end{align*}
+\section{Поверхностный интеграл первого рода}
+\subsection{Основные определения}
+Пусть $S$ --- простая гладкая поверхность без особых точек с векторным
+% PAGE 5
+представлением $\vec r=\vec r(u,v)$, $(u,v)\in\overline G\subset\R^2$.
+Пусть $f(M)$ --- ограниченная функция, определённая на $S$.
+
+Проведём разбиение $\tau=\{G_i\}_{i=1}^n$ и соответствующее ему разбиение поверхности $S$ на $\{S_i\}_{i=1}^n$. Так как $\vec r=\vec r(u,v)$, $(u,v)\in G$, --- взаимно однозначное и взаимно непрерывное отображение, то
+\[
+ \lambda(\tau)=\max_{1\le i\le n}\operatorname{diam}G_i\to0
+ \quad\Longleftrightarrow\quad\max_i\operatorname{diam}S_i\to0.
+\]
+Выберем точки $M_i\in S_i$, $i=\overline{1,n}$, обозначим через $\mu(S_i)$ площадь $S_i$ и составим интегральную сумму
+\[
+ \keyformula{\sigma(f,\tau,\{M_i\}_{i=1}^n)=\sum_{i=1}^n f(M_i)\,\mu(S_i)}.
+\]
+\end{document}

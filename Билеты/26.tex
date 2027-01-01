@@ -1,0 +1,368 @@
+% !TeX program = xelatex
+% Лекция 15, с. 1. Лекция 16, с. 5. Лекция 17, с. 2–5. Лекция 18, с. 2–4.
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 26. Ротор векторного поля и его выражение в декартовых координатах. Дифференциальные векторные операции второго порядка}}
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\curlmat}{\begin{vmatrix}
+\vec i&\vec j&\vec k\\
+\pd{}{x}&\pd{}{y}&\pd{}{z}\\
+P&Q&R
+\end{vmatrix}}
+\newcommand{\va}{\vec A}
+\newcommand{\vr}{\vec r}
+\newcommand{\vm}{\vec m}
+\newcommand{\circulation}{\oint_L\va\dd\vec l}
+\newcommand{\partno}[1]{\textcolor{accent}{\ensuremath{\mathbf{#1}^\circ}}}
+\newcommand{\markedop}[1]{\overset{\downarrow}{#1}}
+\newcommand{\mixed}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 26}{Ротор векторного поля. Дифференциальные операции второго порядка}
+{\small\tableofcontents}
+\smallskip
+
+% Лекция 15, с. 1
+\subsection*{Ротор векторного поля в декартовых координатах}
+\addcontentsline{toc}{subsection}{Ротор векторного поля в декартовых координатах}
+Пусть векторное поле $\vec F=\{P,Q,R\}$ непрерывно дифференцируемо на поверхности $S$ и $M_0\in S$ — внутренняя точка. Векторное поле
+\begin{align*}
+ \rot\vec F\big|_{M_0}
+ &=\left.\curlmat\right|_{M_0}\\
+ &=\left.\left[\vec i\left(\pd R y-\pd Q z\right)
+ +\vec j\left(\pd P z-\pd R x\right)
+ +\vec k\left(\pd Q x-\pd P y\right)\right]\right|_{M_0}
+\end{align*}
+назовём \emph{ротором} (или \emph{вихрем}) векторного поля $\vec F$ в точке $M_0$.
+
+% Лекция 16, с. 5
+\stephead{}{Ротор градиента}
+Пусть $\va(M)=\grad U(M)$. Тогда по теореме о смешанных производных
+\begin{align*}
+ \rot\va(M)&=\rot\nabla U(M)=
+ \begin{vmatrix}
+ \vec i&\vec j&\vec k\\
+ \pd{}{x}&\pd{}{y}&\pd{}{z}\\
+ \pd U x&\pd U y&\pd U z
+ \end{vmatrix}\\
+ &=\left\{\mixed U y z-\mixed U z y,\,
+ \mixed U z x-\mixed U x z,\,
+ \mixed U x y-\mixed U y x\right\}=\vec 0.
+\end{align*}
+
+% Лекция 17, с. 3
+\setcounter{section}{2}
+\setcounter{subsection}{3}
+\setcounter{definition}{6}
+\subsection{Циркуляция и ротор векторного поля}
+\begin{stripe}
+\begin{definition}
+Пусть
+\par\noindent\begin{minipage}{.74\linewidth}
+\begin{enumerate}
+\item $L$ — гладкая кривая,
+\item $\vec e$ — единичный касательный вектор, соответствующий ориентации кривой $L=\overset{\frown}{AB}$,
+\item $\va(M)$ — непрерывное векторное поле вдоль $L$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.24\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.88]
+\draw (0,0) node[left]{$A$} .. controls (.45,-.58) and (1,-.38) .. (1.42,0)
+ .. controls (1.95,.48) and (.91,1.18) .. (1.48,1.75)
+ .. controls (1.8,2.07) and (2.12,2.03) .. (2.52,1.9) node[right]{$B$};
+\foreach \x/\y in {0/0,2.52/1.9,1.42/0,1.48/1.75} \fill (\x,\y) circle (1.4pt);
+\draw[accent,thick,->] (1.42,0)--++(.85,.77) node[right]{$\vec e$};
+\draw[accent,thick,->] (1.48,1.75)--++(.81,.81) node[left]{$\vec e$};
+\end{tikzpicture}
+\end{minipage}
+\par\noindent Тогда величина
+\[
+ \int_L\va(M)\dd\vec l=\int_L(\va(M),\vec e)\dd l
+\]
+называется \emph{циркуляцией} векторного поля $\va$ вдоль ориентированной кривой $L$.
+\end{definition}
+\end{stripe}
+
+\newpage
+% Лекция 17, с. 2, определение 5
+\noindent\textbf{\textcolor{accent}{Напоминание (определение 5).}}
+Пусть $M$ — внутренняя точка области $\Omega\subset\R^3$,
+а $\{V\}$ — семейство открытых множеств, содержащих $M$.
+Говорят, что $\{V\}$ \emph{стягивается} к $M$, и пишут $\{V\}\to M$,
+если для любой последовательности $\{V_n\}_{n=1}^{\infty}\subset\{V\}$
+\[
+ \forall\,\varepsilon>0\quad\exists\,N=N(\varepsilon)\colon
+ \ \forall\,n\ge N\quad\operatorname{diam} V_n<\varepsilon
+ \quad\bigl(\text{или } V_n\subset K_\varepsilon(M)
+ =\{P\in\R^3\colon\rho(P,M)<\varepsilon\}\bigr).
+\]
+
+% Лекция 17, с. 4
+\begin{definition}
+Пусть $\Omega$ — некоторая область, $\Omega\subset\R^3$, $M\in\Omega$ — внутренняя точка, $\pi$ — плоскость, $M\in\pi$, $\normal\perp\pi$. Рассмотрим
+\par\noindent\begin{minipage}{.66\linewidth}
+\begin{enumerate}
+\item выбранную сторону $\pi^+$ плоскости $\pi$, на которой задан замкнутый контур $L$, ограничивающий поверхность $S^+$ (часть $\pi^+$). Точка $M$ содержится внутри $L$, $M\in S^+$,
+\item векторное поле $\va(M)$, непрерывное на $\Omega$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.88]
+\draw plot[smooth cycle,tension=.77] coordinates {(-2.8,-.4) (-1.6,1.43) (.9,1.66) (2.55,.93) (2.63,-.44) (1.72,-1.47) (-1.35,-1.68)};
+\draw[fill=accent!5] (-2.15,-.74) node[below right]{$\pi$}--(1.34,-.74)--(2.04,.92)--(-1.45,.92)--cycle;
+\node at (2.12,-.29){$\Omega$};
+\node at (-1.06,.53){$\pi^+$};
+\draw[accent,thick,fill=accent!12] (0,-.17) ellipse (1 and .45);
+\draw[accent,thick,->] (0,-.17) ++(270:1 and .45) arc(270:319:1 and .45);
+\node at (1.19,-.4){$L$};
+\node at (-.56,-.15){$S^+$};
+\fill (0,-.17) circle (1.6pt) node[right]{$M$};
+\draw[accent,thick,->] (0,-.17)--(0,1.24) node[right]{$\normal$};
+\end{tikzpicture}
+\end{minipage}
+
+Если существует и конечен предел
+\[
+ \keyformula{\lim_{\{S\}\to M}\frac{\circulation}{\mu S}
+ \overset{\mathrm{def}}{=}\left.\rot\va\right|_{\normal}},
+\]
+то назовём его \emph{проекцией ротора} векторного поля $\va(M)$ на вектор $\normal$, где $\normal$ — непрерывное поле единичных нормалей, соответствующее выбранной стороне $S^+$ плоскости $\pi$.
+\end{definition}
+
+\setcounter{theorem}{2}
+\begin{stripe}
+\begin{theorem}[Утверждение]
+Пусть
+\begin{enumerate}
+\item $Oxyz$ — фиксированная декартова прямоугольная система координат на $\Omega\subset\R^3$,
+\item $M\in\Omega$ — внутренняя точка,
+\item векторное поле $\va(M)$ непрерывно дифференцируемо на $\Omega$, $\va(M)=\{P,Q,R\}$.
+\end{enumerate}
+Тогда существует ротор
+\[
+ \rot\va=\left.\curlmat\right|_M.
+\]
+\end{theorem}
+\end{stripe}
+
+\begin{proof}
+\begin{enumerate}
+\item Пусть $Oxyz$ — фиксированная декартова прямоугольная система координат на $\Omega$, $\Omega\subset\R^3$, где $\va=\{P,Q,R\}$ — непрерывно дифференцируемое векторное поле на $\Omega$. Тогда по теореме Стокса
+\begin{align*}
+ \circulation
+ &=\oint_L P\dd x+Q\dd y+R\dd z\\
+ &=\iint_{S^+}\rot\va\dd\vec S
+ =\iint_S(\rot\va,\normal)\dd S\\
+ &=\iint_S\left(\curlmat,\normal\right)\dd S.
+\end{align*}
+По теореме о среднем в двойном интеграле
+\[
+ \circulation
+ =\left(\left.\curlmat\right|_N,\normal\right)\cdot\mu S,
+ \qquad N\in S,\quad N\in\Omega.
+\]
+% Лекция 17, с. 5
+\item Пусть $\{S\}\to M$, $N\to M$. В силу непрерывности
+\begin{align*}
+ \lim_{\{S\}\to M}\frac{\circulation}{\mu S}
+ &=\lim_{\substack{\{S\}\to M\\N\to M}}
+ \left.\left(\curlmat,\normal\right)\right|_N\\
+ &=\left.\left(\curlmat,\normal\right)\right|_M
+ =\left.\rot\va(M)\right|_{\normal}
+\end{align*}
+— проекция векторного поля $\rot\va$ на вектор $\normal$.
+
+Значит,
+\[
+ \rot\va(M)=\left.\curlmat\right|_M.\qedhere
+\]
+\end{enumerate}
+\end{proof}
+
+% Лекция 17, с. 5, п. 2.5
+\stephead{}{Дивергенция ротора}
+Пусть поле $\va(M)$ непрерывно дифференцируемо на $\Omega\subset\R^3$ и существует векторное поле $\vec B=\{B_1,B_2,B_3\}$ на $\Omega$,
+для которого $\va(M)=\rot\vec B(M)$, $\va=\{P,Q,R\}$. Тогда
+\begin{align*}
+ \va(M)&=\begin{vmatrix}
+ \vec i&\vec j&\vec k\\
+ \pd{}{x}&\pd{}{y}&\pd{}{z}\\
+ B_1&B_2&B_3
+ \end{vmatrix}\\
+ &=\vec i\left(\pd{B_3}y-\pd{B_2}z\right)
+ +\vec j\left(\pd{B_1}z-\pd{B_3}x\right)
+ +\vec k\left(\pd{B_2}x-\pd{B_1}y\right),\\
+ \diver\va(M)
+ &=\pd{}{x}\left(\pd{B_3}y-\pd{B_2}z\right)
+ +\pd{}{y}\left(\pd{B_1}z-\pd{B_3}x\right)
+ +\pd{}{z}\left(\pd{B_2}x-\pd{B_1}y\right)\\
+ &=\underbrace{\mixed{B_3}x y-\mixed{B_3}y x}_{=0}+\ldots=0
+ \quad\text{по теореме о смешанных производных.}
+\end{align*}
+
+% Лекция 18, с. 2
+\setcounter{definition}{11}
+\noindent\textbf{\textcolor{accent}{Замечание.}} Доказанные теоремы привели к следующим равенствам
+\[
+ \diver\grad U=\Delta U.
+\]
+\begin{stripe}
+\begin{definition}
+Дифференциальный оператор
+\[
+ \Delta=\frac{\partial^2}{\partial x^2}
+       +\frac{\partial^2}{\partial y^2}
+       +\frac{\partial^2}{\partial z^2}
+\]
+называется \emph{дифференциальным оператором Лапласа}.
+\end{definition}
+\end{stripe}
+\[
+ \rot\grad U=\vec 0,\qquad \diver\rot\vec B=0.
+\]
+
+\newpage
+\section{Дифференциальный оператор Гамильтона}
+\subsection{Основные определения}
+\setcounter{definition}{0}
+\begin{definition}
+Дифференциальный оператор
+\[
+ \underbrace{\vec\nabla}_{\text{набла}}=
+ \pd{}{x}\vec i+\pd{}{y}\vec j+\pd{}{z}\vec k
+\]
+называется \emph{оператором Гамильтона}.
+\end{definition}
+Пусть $U(M)$, $V(M)$ — скалярные поля, $\va(M)$, $\vec B(M)$ — векторные поля, дифференцируемые необходимое количество раз на $\Omega\subset\R^3$, $M\in\Omega$. Пусть $Oxyz$ — фиксированная система координат.
+\begin{align*}
+ \partno{1}\quad &\grad U=\pd U x\vec i+\pd U y\vec j+\pd U z\vec k=\nabla U,
+ \qquad \va=\{P,Q,R\}.\\[3pt]
+ \partno{2}\quad &\diver\va=\pd P x+\pd Q y+\pd R z=(\nabla,\va).\\[3pt]
+% Лекция 18, с. 3
+ \partno{3}\quad &\rot\va=\curlmat=[\nabla,\va].
+\end{align*}
+
+\stephead{}{Свойства операций}
+\noindent\partno{1}\quad $\nabla U$
+\begin{enumerate}
+\item $\forall\,\alpha,\beta\in\R\quad \nabla(\alpha U+\beta V)=\alpha\nabla U+\beta\nabla V$.
+\item $\nabla(UV)=V\nabla U+U\nabla V$.
+\item $\displaystyle \nabla\left(\frac UV\right)=\frac{V\nabla U-U\nabla V}{V^2}$,\quad $V\ne 0$.
+\item $\nabla f(U)=f'_U\cdot\nabla U$.
+\end{enumerate}
+\noindent\partno{2}\quad $(\nabla,\va)$
+\begin{enumerate}
+\item $\forall\,\alpha,\beta\in\R\quad (\nabla,\alpha\va+\beta\vec B)=\alpha(\nabla,\va)+\beta(\nabla,\vec B)$.
+\item $(\nabla,U\va)=(\nabla\markedop U,\va)+U(\nabla,\markedop{\va})$.
+\item $(\nabla,[\va,\vec B])=(\vec B,[\nabla,\markedop{\va}])-(\va,[\nabla,\markedop{\vec B}])$.
+\begin{align*}
+ (\nabla,[\va,\vec B])
+ &=(\nabla,[\markedop{\va},\vec B])+(\nabla,[\va,\markedop{\vec B}])\\
+ &=(\vec B,[\nabla,\markedop{\va}])-(\va,[\nabla,\markedop{\vec B}]).
+\end{align*}
+\end{enumerate}
+\newpage
+\noindent\partno{3}\quad $[\nabla,\va]$
+\begin{enumerate}
+\item $\forall\,\alpha,\beta\in\R\quad [\nabla,\alpha\va+\beta\vec B]=\alpha[\nabla,\va]+\beta[\nabla,\vec B]$.
+\item $[\nabla,U\va]=[\nabla\markedop U,\va]+U[\nabla,\markedop{\va}]$.
+\item $[\nabla,[\va,\vec B]]=(\vec B,\nabla)\markedop{\va}-\vec B(\nabla,\markedop{\va})+\va(\nabla,\markedop{\vec B})-(\va,\nabla)\markedop{\vec B}$.$^{\dagger 1}$
+\begin{align*}
+ [\nabla,[\va,\vec B]]
+ &=[\overset{a}{\nabla},[\overset{\downarrow\, b}{\va},\overset{c}{\vec B}]]
+   +[\overset{a}{\nabla},[\overset{b}{\va},\overset{\downarrow\, c}{\vec B}]]\\
+ &=\markedop{\va}(\nabla,\vec B)-\vec B(\nabla,\markedop{\va})
+   +\va(\nabla,\markedop{\vec B})-\markedop{\vec B}(\nabla,\va)\\
+ &=(\vec B,\nabla)\markedop{\va}-\vec B(\nabla,\markedop{\va})
+   +\va(\nabla,\markedop{\vec B})-(\va,\nabla)\markedop{\vec B}.
+\end{align*}
+\end{enumerate}
+\noindent\textbf{\textcolor{accent}{Замечание.}} В записи
+\[
+ (\va,\nabla)\markedop{\vec B}
+ =\left(P\pd{}{x}+Q\pd{}{y}+R\pd{}{z}\right)\cdot\{B_1,B_2,B_3\}
+\]
+$(\va,\nabla)$ — скалярный дифференциальный оператор.
+
+\noindent\textbf{\textcolor{accent}{Замечание.}} Применение векторного оператора набла сводится к применению входящих в него операций дифференцирования по правилам дифференцирования.
+\begin{explain}
+$^{\dagger 1}$ В краткой записи на с.~3 лекции~18 пропущено слагаемое $(\vec B,\nabla)\va$ и перед $\vec B(\nabla,\va)$ стоит плюс. Формула приведена по последней строке вывода на той же странице. Стрелка указывает, какой множитель дифференцируется.
+\end{explain}
+
+% Лекция 18, с. 4
+\subsection{Дифференциальные операции второго порядка}
+\noindent\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[accent!7] (0,0) rectangle (16.75,-1.43);
+\fill[accent!7] (0,-1.43) rectangle (1.45,-6.23);
+\foreach \x/\y in {6.35/-3.03,6.35/-4.63}{
+ \fill[pattern=north east lines,pattern color=accent!25] (\x,\y) rectangle ++(4.95,-1.6);}
+\fill[pattern=north east lines,pattern color=accent!25] (1.45,-1.43) rectangle (6.35,-3.03);
+\fill[pattern=north east lines,pattern color=accent!25] (11.3,-1.43) rectangle (16.75,-3.03);
+\draw[accent!70] (0,0) rectangle (16.75,-6.23)
+ (1.45,0)--(1.45,-6.23) (6.35,0)--(6.35,-6.23)
+ (11.3,-.74)--(11.3,-6.23) (1.45,-.74)--(16.75,-.74);
+\foreach \y in {-1.43,-3.03,-4.63} \draw[accent!70] (0,\y)--(16.75,\y);
+\node[ink] at (3.9,-.37){Скалярное поле $U$};
+\node[ink] at (11.55,-.37){Векторное поле $\va$};
+\foreach \x/\y/\op in {3.9/-2.23/grad,8.825/-3.83/div,14.025/-5.43/rot}{
+ \node[accent] at (\x,-1.09){$\operatorname{\op}$};
+ \node[accent] at (.725,\y){$\operatorname{\op}$};}
+\node at (8.825,-2.23){$\grad\diver\va=\nabla(\nabla,\va)$};
+\node[align=center] at (3.9,-3.83){$\diver\grad U=$\\$=(\nabla,\nabla U)=\Delta U$};
+\node[align=center] at (14.025,-3.83){$\diver\rot\va=(\nabla,[\nabla,\va])=0$\\[3pt]\footnotesize Условие соленоидальности};
+\node[align=center] at (3.9,-5.43){$\rot\grad U=[\nabla,\nabla U]=\vec 0$\\[3pt]\footnotesize Условие потенциальности $\va=\nabla U$};
+\node at (14.025,-5.43){$\rot\rot\va=[\nabla,[\nabla,\va]]$};
+\end{tikzpicture}
+
+\newpage
+\stephead{}{Пример}
+\[
+ \vr=\{x,y,z\},\qquad r=|\vr|=\sqrt{x^2+y^2+z^2}.
+\]
+\begin{enumerate}[label={\partno{\arabic*}},itemsep=4pt]
+\item $\displaystyle \nabla r=\frac{\vr}{r}$.
+\item $(\nabla,\vr)=3$.
+\item $\nabla(\vm,\vr)=\vm$, где $\vm=\{m_x,m_y,m_z\}$,
+\[
+ (\vm,\vr)=m_xx+m_yy+m_zz.
+\]
+\item
+$\displaystyle
+ \begin{aligned}[t]
+ (\nabla,f(r)\cdot\vr)
+ &=(\nabla f(r),\vr)+f(r)\underbrace{(\nabla,\vr)}_{3}\\
+ &=\frac{f'}{r}(\vr,\vr)+f(r)\cdot 3\\
+ &=\frac{f'}{r}\cdot r^2+f(r)\cdot 3
+ =f'r+f(r)\cdot 3.
+ \end{aligned}$
+\[
+ \nabla f(r)=f'_r\nabla r=f'_r\frac{\vr}{r}.
+\]
+\item $(\nabla,[\vm,\vr])=0$.
+\item $[\nabla,[\overset{\va}{\vm},\overset{\vec B}{\vr}]]=3\vm-\vm=2\vm$.
+\item $(\nabla,\va)$, $[\nabla,\va]$, \quad $\va=[[\vr,\vec a],\vec b]$, \quad $\vec a$ и $\vec b$ — постоянные векторы.
+\[
+ \va=-[\overset{a}{\vec b},[\overset{b}{\vr},\overset{c}{\vec a}]]
+ =-\bigl(\vr(\vec b,\vec a)-\vec a(\vec b,\vr)\bigr).
+\]
+\textbf{а)}\enspace
+$\displaystyle
+\begin{aligned}[t]
+ &\bigl(\nabla,-\vr(\vec b,\vec a)+\vec a(\vec b,\vr)\bigr)\\
+ &\overset{1)}{=}
+ -\bigl(\nabla,\vr\underbrace{(\vec b,\vec a)}_{U_1}\bigr)
+ +\bigl(\nabla,\vec a\underbrace{(\vec b,\vr)}_{U_2}\bigr)\\
+ &\overset{2)}{=}
+ -\Bigl(\bigl(\underbrace{\nabla(\vec b,\vec a)}_{\nabla U_1=\vec 0},\vr\bigr)
+ +(\vec b,\vec a)\underbrace{(\nabla,\vr)}_{3}\Bigr)\\
+ &\qquad+\bigl(\underbrace{\nabla(\vec b,\vr)}_{\vec b},\vec a\bigr)
+ +(\vec b,\vr)\underbrace{(\nabla,\vec a)}_{0}\\
+ &=-3(\vec a,\vec b)+(\vec a,\vec b)=-2(\vec a,\vec b).
+\end{aligned}$
+
+\medskip
+\textbf{б)}\enspace $[\nabla,\va]$ — самостоятельно.
+\end{enumerate}
+\end{document}

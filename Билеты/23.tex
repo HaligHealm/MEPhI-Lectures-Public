@@ -1,0 +1,197 @@
+% !TeX program = xelatex
+% Лекция 14, с. 4. Лекция 15, с. 1–3.
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 23. Формула Стокса}}
+\newcommand{\editor}[1]{\textsuperscript{\textcolor{accent}{\dag#1}}}
+\newcommand{\ednote}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 23}{Формула Стокса}
+\setcounter{section}{4}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\smallskip
+\section{Формула Стокса}
+\subsection{Основные определения}
+
+\begin{stripe}
+\begin{definition}
+\begin{enumerate}
+\item Пусть $S\subset\R^3$ — гладкая двусторонняя поверхность без особых точек, ограниченная кусочно-гладким контуром $\Gamma$.
+\item Выберем сторону $S^+$ поверхности $S$, которой соответствует непрерывное поле единичных нормалей
+\[
+ \vec n^+=\{\cos\alpha,\cos\beta,\cos\gamma\}.
+\]
+\item Пусть обход контура $\Gamma$ задан так, чтобы выбранная сторона $S^+$ поверхности $S$ находилась слева при движении по $\Gamma$ против часовой стрелки.
+\end{enumerate}
+Такую ориентацию поверхности $S$ и обхода контура $\Gamma$ назовём \emph{согласованной}.
+\end{definition}
+\end{stripe}
+\noindent\begin{minipage}{.63\linewidth}
+\emph{Окрестностью поверхности} $S\subset\R^3$ назовём любое открытое множество в $\R^3$, целиком содержащее $S\cup\Gamma$.
+
+Для удобства введём следующее обозначение. Пусть
+\begin{enumerate}
+\item векторное поле $\vec F=\{P,Q,R\}$ непрерывно дифференцируемо на $S$,
+\item $M_0\in S$ — внутренняя точка.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.91]
+\fill[accent!7] (-2,0) arc(180:0:2 and 1.8) arc(0:-180:2 and .54);
+\draw (-2,0) arc(180:0:2 and 1.8);
+\draw[dashed] (-2,0) arc(180:0:2 and .54);
+\draw[accent,thick,->] (-2,0) arc(180:285:2 and .54);
+\draw[accent,thick] (285:2 and .54) arc(285:360:2 and .54);
+\draw[accent,thick,->] (0,1.8)--(0,2.7) node[right]{$\normal$};
+\node at (-.58,1.07){$S^+$};
+\node at (1.69,-.61){$\Gamma$};
+\end{tikzpicture}
+\captionof{figure}{Согласованная ориентация}
+\end{minipage}
+
+Векторное поле
+\begin{align*}
+ \operatorname{rot}\vec F\big|_{M_0}
+ &=\left.\begin{vmatrix}
+ \vec i &\vec j &\vec k\\
+ \pd{}{x}&\pd{}{y}&\pd{}{z}\\
+ P&Q&R
+ \end{vmatrix}\right|_{M_0}\\
+ &=\left.\left[\vec i\left(\pd R y-\pd Q z\right)
+ +\vec j\left(\pd P z-\pd R x\right)
+ +\vec k\left(\pd Q x-\pd P y\right)\right]\right|_{M_0}
+\end{align*}
+назовём \emph{ротором} (или \emph{вихрем}) векторного поля $\vec F$ в точке $M_0$.
+
+\newpage\subsection{Формула Стокса}
+\begin{theorem}
+Пусть
+\begin{enumerate}
+\item $S$ — гладкая двусторонняя поверхность без особых точек, ограниченная кусочно-гладким контуром $\Gamma$.
+\item В некоторой декартовой прямоугольной системе координат $S$ однозначно проецируется на каждую из координатных плоскостей.
+\item Выбранная сторона поверхности $S^+$ с нормалью $\normal=\{\cos\alpha,\cos\beta,\cos\gamma\}$ согласована с направлением обхода контура $\Gamma$.
+\item Вектор-функция $\vec F=\{P,Q,R\}$ непрерывна в окрестности поверхности $S$ вместе со своими первыми производными.
+\end{enumerate}
+Тогда справедлива \emph{формула Стокса}
+\[
+ \keyformula{\oint_\Gamma P\dd x+Q\dd y+R\dd z
+ =\iint_S(\operatorname{rot}\vec F,\normal)\dd S.}
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{1.} Требуется доказать, что
+\begin{align*}
+ &\oint_\Gamma P\dd x+Q\dd y+R\dd z\\
+ &=\iint_S\left[\left(\pd R y-\pd Q z\right)\cos\alpha
+ +\left(\pd P z-\pd R x\right)\cos\beta
+ +\left(\pd Q x-\pd P y\right)\cos\gamma\right]\dd S.
+\end{align*}
+Данное равенство можно представить так
+\begin{align}
+ I_1&=\oint_\Gamma P\dd x=\iint_S\left[\pd P z\cos\beta-\pd P y\cos\gamma\right]\dd S,\tag{1}\\
+ I_2&=\oint_\Gamma Q\dd y=\iint_S\left[\pd Q x\cos\gamma-\pd Q z\cos\alpha\right]\dd S,\notag\\
+ I_3&=\oint_\Gamma R\dd z=\iint_S\left[\pd R y\cos\alpha-\pd R x\cos\beta\right]\dd S.\notag
+\end{align}
+
+\noindent\textbf{2. Докажем равенство (1).}
+
+\noindent\begin{minipage}{.64\linewidth}
+\textbf{1)} Поверхность $S$ — гладкая поверхность, которая однозначно проецируется на каждую координатную плоскость, то есть представима в виде
+\[
+ S=\{(x,y,z)\in\R^3\colon(x,y)\in D,\ z=z(x,y)\},
+\]
+где $D\subset\R^2$ — область, $L=\partial D$. Тогда контур $L$ — проекция $\Gamma$ с сохранением обхода.
+
+\textbf{2)} Рассмотрим единичную нормаль к выбранной стороне $S^+$ поверхности $S$
+\[
+ \normal=\frac{\{-z'_x,-z'_y,1\}}{\sqrt{1+(z'_x)^2+(z'_y)^2}}.
+\]
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.82]
+\draw[->] (-2,0)--(2.5,-1) node[right]{$x$};
+\draw[->] (-2,0)--(2.5,1) node[right]{$y$};
+\draw[->] (-2,0)--(-2,4.4) node[left]{$z$};
+\filldraw[fill=accent!9] (.3,0) ellipse(1.48 and .53);
+\draw[accent,->,thick] (-1.18,0) arc(180:290:1.48 and .53);
+\node at (.3,0){$D$};\node at (1.72,-.49){$L$};
+\foreach \x in {-1.18,1.78}{\draw[dashed,ink!50] (\x,0)--(\x,2.55);}
+\draw[fill=accent!6] (-1.18,2.55) arc(180:0:1.48 and 1.23) arc(0:-180:1.48 and .53);
+\draw[dashed] (-1.18,2.55) arc(180:0:1.48 and .53);
+\draw[accent,->,thick] (-1.18,2.55) arc(180:290:1.48 and .53);
+\draw[accent,->,thick] (.3,3.78)--(.3,4.54) node[right]{$\normal$};
+\node at (1.7,3.47){$S$};\node at (.87,1.78){$\Gamma$};
+\end{tikzpicture}
+\captionof{figure}{Проекция на плоскость $Oxy$}
+\end{minipage}
+
+\begin{align*}
+ &\iint_S\left(\pd P z\cos\beta-\pd P y\cos\gamma\right)\dd S\\
+ &=\iint_S\left(\pd P z(-z'_y)-\pd P y\cdot1\right)
+ \frac{dS}{\sqrt{1+(z'_x)^2+(z'_y)^2}}.
+\end{align*}
+\noindent Так как
+\[
+ \frac{\partial P(x,y,z(x,y))}{\partial y}=\pd P y+\pd P z\pd z y,
+\]
+получаем
+\begin{align*}
+ &-\iint_S\frac{\partial P(x,y,z(x,y))}{\partial y}
+ \frac{dS}{\sqrt{1+(z'_x)^2+(z'_y)^2}}\\
+ &=-\iint_D\frac{\partial P(x,y,z(x,y))}{\partial y}\dd x\dd y
+ \overset{\text{формула Грина}}{=}\oint_\Gamma P\dd x.
+\end{align*}
+
+\noindent\textbf{3.} Аналогично докажем равенства для $I_2$ и $I_3$. Их сумма $I_1+I_2+I_3$ даёт формулу Стокса.
+\end{proof}
+Для $I_3$ нужно поменять проекцию на другую плоскость, например $zOy$.
+
+\begin{remark}
+Формула Стокса справедлива без условия 2 теоремы 1.
+\end{remark}
+\begin{remark}
+Величина $\displaystyle\oint_\Gamma P\dd x+Q\dd y+R\dd z$ — циркуляция векторного поля $\vec F$ по контуру $\Gamma$.
+\end{remark}
+
+\noindent\textcolor{accent}{\textbf{Пример.}}\enspace Вычислить
+\[
+ \oint_\Gamma (y+z)\dd x+(z+x)\dd y+(x+y)\dd z.
+\]
+\noindent\begin{minipage}{.59\linewidth}
+\[
+ \Gamma\colon\begin{cases}
+ x=a\sin^2t,\\
+ y=2a\sin t\cos t,\\
+ z=a\cos^2t,
+ \end{cases}\qquad 0\le t\le\pi.
+\]
+\end{minipage}\hfill
+\begin{minipage}{.39\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[fill=accent!7] (-1.7,0) arc(180:0:1.7 and 1.45) arc(0:-180:1.7 and .61);
+\draw[dashed] (-1.7,0) arc(180:0:1.7 and .61);
+\draw[accent,->,thick] (-1.7,0) arc(180:292:1.7 and .61);
+\draw[accent,->,thick] (0,1.45)--(0,2.28) node[left]{$\normal$};
+\node at (.67,1){$S^+$};\node at (1.45,-.58){$\Gamma$};
+\end{tikzpicture}
+\captionof{figure}{Сторона $S^+$ и обход $\Gamma$}
+\end{minipage}
+
+По формуле Стокса
+\begin{align*}
+ &\oint_\Gamma (y+z)\dd x+(z+x)\dd y+(x+y)\dd z\\
+ &=\iint_S\left(\begin{vmatrix}
+ \vec i&\vec j&\vec k\\
+ \pd{}{x}&\pd{}{y}&\pd{}{z}\\
+ y+z&z+x&x+y
+ \end{vmatrix},\normal\right)\dd S\\
+ &=\iint_S\big[(1-1)\cos\alpha-(1-1)\cos\beta+(1-1)\cos\gamma\big]\dd S=\boxed{0}.
+\end{align*}
+\end{document}

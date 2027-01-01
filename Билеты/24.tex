@@ -1,0 +1,223 @@
+% !TeX program = xelatex
+% Лекция 15, с. 3–4. Лекция 16, с. 1–4 (до определения поверхностно односвязной области).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 24. Скалярные и векторные поля. Градиент скалярного поля и его свойства}}
+\DeclareMathOperator{\grad}{grad}
+\newcommand{\atpt}[2]{\left.#1\right|_{#2}}
+\newcommand{\der}[2]{\atpt{\pd U{#1}}{#2}}
+\newcommand{\coords}[1]{\left\{\pd{#1}x,\pd{#1}y,\pd{#1}z\right\}}
+\newcommand{\projder}[1]{\der{x}{#1}\cos\alpha+\der{y}{#1}\cos\beta+\der{z}{#1}\cos\gamma}
+\newcommand{\marknum}[1]{\textcolor{accent}{\fbox{\small\sffamily\bfseries #1}}}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 24}{Скалярные и векторные поля. Градиент скалярного поля и его свойства}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\smallskip
+\begin{center}
+\book\bfseries\color{ink}Глава 4. Скалярные и векторные поля в евклидовом пространстве
+\end{center}
+\section{Скалярные поля}
+\subsection{Основные определения}
+\begin{stripe}
+\begin{definition}
+Пусть $\Omega$ — область в $\R^3$.
+
+\emph{Скалярным полем} $U(M)$ будем называть любую скалярную функцию $U(M)$, определённую для всех $M\in\Omega$.
+\end{definition}
+\end{stripe}
+\noindent\textbf{Пример.} $T(M)$ — поле температур.
+
+Скалярное поле $U(M)$ называется \emph{непрерывным} (дифференцируемым, непрерывно диф\-фе\-рен\-ци\-ру\-е\-мым) в точке $M_0\in\Omega$ (на области $D\subset\Omega$), если функция $U(M)$ удовлетворяет этому условию.
+
+Пусть на $\Omega\subset\R^3$ задано скалярное поле $U(M)$. Тогда
+\[
+ S=\{M\in\Omega: U(M)=C,\ C=\mathrm{const}\}
+\]
+называется \emph{поверхностью уровня}.
+
+\noindent\textbf{Пример.} Для поля температур — изотерма.
+
+\begin{remark}
+Если скалярное поле задано на плоскости, то оно называется \emph{плоским скалярным полем}.
+\end{remark}
+\subsection{Производная по направлению и градиент скалярного поля}
+\begin{definition}
+\marknum{1} Пусть
+\begin{enumerate}
+\item $U(M)$ — скалярное поле, заданное на $\Omega$ $(\Omega\subset\R^3)$,
+\item $M_0\in\Omega$ — внутренняя точка,
+\item $M_0\in L$, где $L$ — прямая,
+\item $\vec e$ — единичный направляющий вектор для $L$.
+\end{enumerate}
+\marknum{2} Пусть
+\begin{enumerate}
+\item точка $M\in L$,
+\item $\Delta l=\pm\rho(M_0,M)$, причём знак выбираем в зависимости от положения точки $M$ относительно $M_0$ на оси, определяемой вектором $\vec e$.
+\end{enumerate}
+\marknum{3} Если существует и конечен предел
+\[
+ \keyformula{\lim_{\Delta l\to0}\frac{U(M)-U(M_0)}{\Delta l}
+ :=\pd U{\vec e}(M_0),}
+\]
+то будем говорить, что определена \emph{производная скалярного поля} $U(M)$ в точке $M_0$ \emph{по направлению} $\vec e$.
+\end{definition}
+
+\newpage
+\begin{stripe}
+\begin{definition}
+Пусть
+\begin{enumerate}
+\item $U(M)$ — скалярное поле на области $\Omega\subset\R^3$,
+\item $U(M)$ дифференцируемо на $\Omega$,
+\item $M_0\in\Omega$ — внутренняя точка $\Omega$, $M\in\Omega$.
+\end{enumerate}
+Введём обозначения
+\[
+ \Delta U(M_0)=U(M)-U(M_0),\qquad \Delta\vec r=\overrightarrow{M_0M}.
+\]
+В силу дифференцируемости скалярного поля $U(M)$ в точке $M_0$
+\[
+ \Delta U(M_0)=(\vec g(M_0),\Delta\vec r)+\bar o(\rho),\qquad \rho=|\Delta\vec r|.
+\]
+Вектор $\vec g(M_0)$ назовём \emph{градиентом} скалярного поля $U(M)$ в точке $M_0$ и обозначим $\grad U(M_0)$.
+\end{definition}
+\end{stripe}
+
+\begin{theorem}
+Пусть
+\begin{enumerate}
+\item $Oxyz$ — некоторая декартова прямоугольная система координат на $\Omega\subset\R^3$,
+\item $\vec i,\vec j,\vec k$ — орты,
+\item $\vec e=\{\cos\alpha,\cos\beta,\cos\gamma\}$,
+\item $U(M)$ — скалярное поле на $\Omega$,
+\item $U(M)$ дифференцируемо на $\Omega$.
+\end{enumerate}
+Тогда для всех $M\in\Omega$ выполнены условия
+\begin{align*}
+ \marknum{1}\quad &\exists\ \pd U{\vec e}(M)=\pd Ux(M)\cos\alpha+\pd Uy(M)\cos\beta+\pd Uz(M)\cos\gamma,\\[4pt]
+ \marknum{2}\quad &\exists\ \grad U(M)=\pd Ux(M)\vec i+\pd Uy(M)\vec j+\pd Uz(M)\vec k,\\[4pt]
+ \marknum{3}\quad &\left|\pd U{\vec e}(M)\right|\leq|\grad U(M)|.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+\marknum{1} 1) Пусть задана декартова прямоугольная система координат $Oxyz$,
+\begin{gather*}
+ M_0(x_0,y_0,z_0),\quad M(x,y,z)\in\Omega,\\
+ \overrightarrow{M_0M}=\{x-x_0,y-y_0,z-z_0\}=\{\Delta x,\Delta y,\Delta z\},\qquad
+ \Delta\vec r=\overrightarrow{M_0M}.
+\end{gather*}
+2) В силу дифференцируемости скалярного поля $U(M)$, $M\in\Omega$,
+\[
+ U(M)-U(M_0)=\pd Ux(M_0)\Delta x+\pd Uy(M_0)\Delta y+\pd Uz(M_0)\Delta z+\bar o(\rho),
+\]
+где $\rho=|\Delta\vec r|$. Напомним, что $\Delta l=\pm\rho(M_0,M)$, $\rho=|\Delta l|$.
+\[
+ \Delta U(M_0)=\left(\der{x}{M_0}\vec i+\der{y}{M_0}\vec j+\der{z}{M_0}\vec k\right)\cdot\Delta\vec r+\bar o(\rho).
+\]
+\marknum{2} Таким образом, получили, что $\displaystyle\exists\ \grad U(M_0)=\atpt{\coords U}{M_0}$.
+
+\newpage
+\begin{align*}
+ \text{3)}\quad \Delta U(M_0)&=\der{x}{M_0}\Delta l\cos\alpha+\der{y}{M_0}\Delta l\cos\beta
+ +\der{z}{M_0}\Delta l\cos\gamma+\bar o(\rho),\quad\big|:\Delta l\\
+ \frac{\Delta U(M_0)}{\Delta l}&=\projder{M_0}+\underbrace{\frac{\bar o(\rho)}{\Delta l}}_{\to0},
+\end{align*}
+то есть
+\[
+ \exists\ \lim_{\Delta l\to0}\frac{\Delta U(M_0)}{\Delta l}
+ :=\pd U{\vec e}(M_0)=\projder{M_0}.
+\]
+\marknum{3} По определению
+\[
+ \left|\pd U{\vec e}(M)\right|\leq\left|\projder{M}\right|
+ \overset{\text{К--Б}}{\leq}|\grad U(M)|\cdot|1|.
+\]
+Неравенство Коши--Буняковского
+\[
+ \left|\sum a_k b_k\right|\leq\sqrt{\sum|a_k|^2}\cdot\sqrt{\sum|b_k|^2}.\qedhere
+\]
+\end{proof}
+\stephead{}{Утверждение (свойства градиента)}
+Пусть $U_1(M)$ и $U_2(M)$ — дифференцируемые скалярные поля на области $\Omega\subset\R^3$. Тогда
+\begin{enumerate}
+\item если $\grad U_1(M)=\grad U_2(M)$, то $U_1(M)-U_2(M)=C$, $C=\mathrm{const}$,
+\item для всех $C_1,C_2\in\R$
+\[
+ \grad(C_1U_1(M)+C_2U_2(M))=C_1\grad U_1(M)+C_2\grad U_2(M),
+\]
+\item $\grad(U_1\cdot U_2)=U_2(M)\grad U_1(M)+U_1(M)\grad U_2(M)$,
+\item $\displaystyle\grad\left(\frac{U_1(M)}{U_2(M)}\right)
+ =\frac{U_2\grad U_1(M)-U_1\grad U_2(M)}{U_2^2(M)}$, если $U_2^2(M)\ne0$.
+\end{enumerate}
+Докажем 1) и 3), а 2) и 4) докажите самостоятельно.
+\begin{proof}
+1) Пусть $\grad U_1(M)=\grad U_2(M)$. Введём $W=U_1(M)-U_2(M)$ — диф\-фе\-рен\-ци\-ру\-е\-мое скалярное поле.
+\begin{align*}
+ \grad W&=\grad(U_1(M)-U_2(M))\\
+ &=\left\{\atpt{\pd{}x(U_1-U_2)}M,\atpt{\pd{}y(U_1-U_2)}M,\atpt{\pd{}z(U_1-U_2)}M\right\}\\
+ &=\atpt{\coords{U_1}}M-\atpt{\coords{U_2}}M\\
+ &=\grad U_1(M)-\grad U_2(M)=0.
+\end{align*}
+Таким образом,
+\[
+ \pd{U_1}x-\pd{U_2}x=\pd Wx=0,\qquad
+ \text{аналогично}\quad\pd Wy=0\quad\text{и}\quad\pd Wz=0,
+\]
+\[
+ W(x,y,z)=C,\quad C=\mathrm{const},\qquad U_1(M)-U_2(M)=C,\quad C=\mathrm{const}.\qedhere
+\]
+\end{proof}
+
+\newpage
+\begin{align*}
+ \text{3)}\quad \atpt{\grad(U_1\cdot U_2)}M
+ &=\atpt{\coords{(U_1\cdot U_2)}}M\\
+ &=\left.\left\{\underline{U_2\pd{U_1}x}+U_1\pd{U_2}x,\quad
+ \underline{U_2\pd{U_1}y}+U_1\pd{U_2}y,\quad
+ \underline{U_2\pd{U_1}z}+U_1\pd{U_2}z\right\}\right|_M\\
+ &=U_2\atpt{\coords{U_1}}M+U_1\atpt{\coords{U_2}}M\\
+ &=U_2(M)\grad U_1(M)+U_1(M)\grad U_2(M).\hspace{2em}\square
+\end{align*}
+\begin{remark}
+\begin{enumerate}[label=\textcolor{accent}{\arabic*$^\circ$}]
+\item Введём оператор $\displaystyle\nabla=\left\{\pd{}x,\pd{}y,\pd{}z\right\}$ — оператор «набла».
+\[
+ \grad U(M)=\nabla U(M).
+\]
+\item $\grad U(M)=\vec F(M)$ — векторное поле. $U(M)$ называется \emph{потенциалом} векторного поля $\vec F(M)$.
+\end{enumerate}
+\end{remark}
+\noindent\textbf{Пример.} Пусть
+\[
+ U(M)=\frac{k}{r},\qquad k=\mathrm{const},\qquad
+ \vec r=\{x,y,z\},\qquad r=|\vec r|=\sqrt{x^2+y^2+z^2}.
+\]
+\begin{align*}
+ \grad U(M)&=\nabla\frac{k}{r}=k\nabla\frac1r
+ =k(-1\cdot r^{-2})\nabla r=-\frac{k}{r^2}\cdot\frac{\vec r}r=-\frac{k\vec r}{r^3},\\
+ \pd rx&=\pd{}x\sqrt{x^2+y^2+z^2}=\frac{x}{\sqrt{x^2+y^2+z^2}}.
+\end{align*}
+
+\bigskip
+\setcounter{definition}{0}
+\section{Векторные поля}
+\subsection{Основные определения}
+\begin{stripe}
+\begin{definition}
+Пусть $\Omega$ — область в $\R^3$.
+
+\emph{Векторным полем} $\vec A(M)$, определённым на $\Omega$, назовём любую векторную функцию \[
+ \vec A=\{P(M),Q,R\}\quad\text{на }\Omega.
+\]
+\end{definition}
+\end{stripe}
+\begin{definition}
+Векторное поле $\vec A(M)$ называется \emph{непрерывным} (дифференцируемым, непрерывно диф\-фе\-рен\-ци\-ру\-е\-мым) в точке $M_0\in\Omega$ (на области $D\subset\Omega$), если вектор-функция $\vec A(M)$ удовлетворяет этому условию (обладает этим свойством) на $\Omega$.
+
+Векторное поле $\vec A(M)$ называется \emph{потенциальным} на $\Omega$, если существует скалярное поле $U(M)$ такое,~что
+\[
+ \keyformula{\vec A(M)=\grad U(M).}
+\]
+\end{definition}
+\end{document}

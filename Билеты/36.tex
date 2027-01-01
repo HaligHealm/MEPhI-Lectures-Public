@@ -1,0 +1,301 @@
+% !TeX program = xelatex
+% Лекция 22, с. 4–5 (от главы 6). Лекция 23, с. 1–4 (до конца теоремы п. 3.3).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 36. Ряд Фурье. Выражение частичной суммы ряда Фурье через интеграл Дирихле. Теорема о поточечной сходимости (без доказательства)}}
+\newcommand{\noteid}[1]{\textsuperscript{\textcolor{accent}{$\dagger$#1}}}
+\newcommand{\ednote}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.2\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{$\dagger$#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}\par}
+\newcommand{\heading}[1]{\par\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Cpl}{\mathbb C}
+\newcommand{\QL}{QL_2}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 36}{Ряд Фурье. Интеграл Дирихле. Теорема о поточечной сходимости}
+\mathspacing{5pt}
+\setlength{\parskip}{1.5pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt}
+% Лекция 22, с. 4
+\stephead{Глава 6}{Ряды и интеграл Фурье}
+\section{Нормированные пространства}
+\subsection{Основные определения}
+\begin{definition}
+Пусть $X$ — линейное пространство над полем $\R$ ($\Cpl$).
+Каждому $f\in X$ однозначно поставлено в соответствие число $\norm f\in\R$ ($\Cpl$), удовлетворяющее следующим условиям.
+\begin{enumerate}
+\item Для всех $f\in X$ имеем $\norm f\ge0$, причём $\norm f=0\iff f=\Theta\in X$.
+\item Для всех $\alpha\in\R$ ($\Cpl$), $f\in X$ имеем $\norm{\alpha f}=|\alpha|\cdot\norm f$.
+\item Для всех $f,g\in X$ имеем $\norm{f+g}\le\norm f+\norm g$ (неравенство треугольника).
+\end{enumerate}
+Число $\norm f$ будем называть \emph{нормой} элемента $f$ из $X$, пространство $X$ — \emph{нормированным}, а пару $(X,\norm\cdot)$ — \emph{нормированным пространством}.
+\end{definition}
+
+\heading{Пример}
+\begin{enumerate}
+\item $C([a,b])$ — нормированное пространство непрерывных на $[a,b]$ функций.
+Для $f\in C[a,b]$ имеем $\displaystyle\norm f=\max_{[a,b]}|f(x)|$.
+\item $C[a,b]$ — нормированное пространство (банахово пространство).
+\[
+ C^{(n)}[a,b]=\{f\mid\forall k,\ 0\le k\le n,\ f^{(k)}\in C([a,b])\},\qquad
+ \norm f_{C^{(n)}([a,b])}=\max_{0\le k\le n}\norm{f^{(k)}}_{C([a,b])}.
+\]
+\end{enumerate}
+% Лекция 22, с. 5
+\begin{definition}
+Последовательность $\{f_n\}_{n=1}^{\infty}$ называется
+\begin{enumerate}
+\item \emph{фундаментальной} на $X$, если
+$\forall\varepsilon>0\ \exists N=N(\varepsilon)\colon\ \forall m,n>N\Rightarrow\norm{f_n-f_m}<\varepsilon$,
+\item \emph{сходящейся} на $X$, если
+$\forall\varepsilon>0\ \exists N=N(\varepsilon)\colon\ \forall n>N\Rightarrow\norm{f_n-f}<\varepsilon$.
+\end{enumerate}
+Обозначение $\displaystyle f\overset X=\lim_{n\to\infty}f_n$ или $f_n\xrightarrow{X}f$.
+\end{definition}
+\heading{Утверждение 1}
+\begin{enumerate}
+\item Если $\{f_n\}_{n=1}^\infty$ сходится на $X$, то она ограничена, т.\,е. $\exists M>0\colon\ \forall n\in\N\Rightarrow\norm{f_n}\le M$.
+\item Если $\displaystyle\lim_{n\to\infty}f_n$ существует, то он единственный.
+\end{enumerate}
+Доказать самостоятельно.
+
+\begin{definition}
+Пусть $(X,\norm\cdot)$ — нормированное пространство. Оно называется \emph{полным}, если всякая фундаментальная последовательность имеет предел. Полное нормированное пространство называется \emph{банаховым пространством}.
+\end{definition}
+\heading{Задача}
+\begin{enumerate}
+\item Есть ли нормированное пространство, которое не является полным? Привести пример.
+\item Выяснить, кто такой Банах и чем знаменит.
+\end{enumerate}
+\newpage
+\subsection{Евклидово пространство}
+\begin{definition}
+Пусть $X$ — линейное пространство над полем $\R$ ($\Cpl$). Каждой паре элементов $f,g\in X$ поставлено в соответствие число $(f,g)\in X$\noteid{1} со следующими свойствами.
+\begin{enumerate}
+\item $\forall f\in X\Rightarrow(f,f)\ge0$, причём $(f,f)=0\iff f=\Theta$.
+\item $\forall f,g\in X\Rightarrow(f,g)=(g,f)$, для комплексных чисел $(f,g)=\overline{(g,f)}$.
+\item $\forall\alpha,\beta\in\R,\ \forall f_1,f_2,g\in X\Rightarrow
+(\alpha f_1+\beta f_2,g)=\alpha(f_1,g)+\beta(f_2,g)$.
+\end{enumerate}
+Тогда число $(f,g)$ называется \emph{скалярным произведением} элементов $f$ и $g$ из $X$.
+\end{definition}
+\heading{Утверждение 2}
+Всякое евклидово пространство является нормированным с нормой $\norm f=\sqrt{(f,f)}$. Приводим без доказательства.
+\ednote{1}{В рукописи стоит $(f,g)\in X$, хотя в этом же определении $(f,g)$ названо числом.}
+% Лекция 23, с. 1
+\heading{Утверждение 3}
+\begin{enumerate}
+\item Скалярное произведение — непрерывная функция на $X\times X$.
+\item Скалярное произведение — счётно-аддитивная функция, т.\,е.
+$\displaystyle\sum_{k=1}^\infty(f,g_k)=\biggl(f,\sum_{k=1}^\infty g_k\biggr)$.
+\end{enumerate}
+\begin{proof}
+$1^\circ$ Пусть $g_k\to g$ при $k\to\infty$ и $f_n\to f$ при $n\to\infty$, $g_k,f_n\in X$. Рассмотрим
+\[
+\begin{aligned}
+ |(f_n,g_k)-(f,g)|
+ &=|(f_n,g_k)-(f,g_k)+(f,g_k)-(f,g)|\\
+ &\le |(f_n-f,g_k)|+|(f,g_k-g)|\\
+ &\le\norm{f_n-f}\cdot\norm{g_k}+\norm f\cdot\norm{g_k-g}
+ \xrightarrow[k\to\infty]{n\to\infty}0.
+\end{aligned}
+\]
+По неравенству Коши — Буняковского $|(f,g)|\le\norm f\cdot\norm g$.
+
+$2^\circ$ Пусть $\displaystyle\sum_{k=1}^\infty g_k=g$, $f\in X$ произволен. Рассмотрим\noteid{2}
+\[
+ \sum_{k=1}^\infty(f,g_k)=\lim_{n\to\infty}\sum_{k=1}^n(f,g_k)
+ =\lim_{n\to\infty}\biggl(f,\sum_{k=1}^n g_k\biggr).
+\]
+\[
+\begin{aligned}
+ \biggl|\biggl(f,\sum_{k=1}^\infty g_k\biggr)-(f,g)\biggr|
+ &=\biggl|\biggl(f,\lim_{n\to\infty}\sum_{k=1}^n g_k\biggr)-(f,g)\biggr|\\
+ &=\biggl|\biggl(f,\lim_{n\to\infty}\sum_{k=1}^\infty g_k-g\biggr)\biggr|
+ \overset{\text{К.\,Б.}}\le\norm f\cdot
+ \biggl\lVert\lim_{n\to\infty}\sum_{k=1}^n g_k-g\biggr\rVert\to0,
+\end{aligned}
+\]
+то есть $\displaystyle\sum_{k=1}^\infty(f,g_k)=(f,g)=\biggl(f,\sum_{k=1}^\infty g_k\biggr)$.
+\end{proof}
+\ednote{2}{Перед оценкой Коши — Буняковского верхний предел суммы равен $\infty$, а в самой оценке стоит $n$.}
+\begin{definition}
+Полное евклидово пространство называется \emph{гильбертовым}.
+\end{definition}
+\heading{Пример}
+Рассмотрим пространство кусочно-непрерывных на $[-\pi,\pi]$ функций $\QL[-\pi,\pi]$.
+Для всякой $f(x)\in\QL[-\pi,\pi]$ функция $f(x)$ непрерывна на
+$[-\pi,\pi]\setminus\{x_0^k\}_{k=1}^{k_0}$, причём в точках $\{x_0^k\}_{k=1}^{k_0}$, $k_0\in\N$, терпит разрыв первого рода и
+\[
+ f(x_0)=\frac{f(x_0+0)+f(x_0-0)}2.
+\]
+\[
+ \forall f\in\QL[-\pi,\pi]\quad\norm f=\biggl(\int_{-\pi}^{\pi}|f(x)|^2\dd x\biggr)^{1/2},\qquad
+ \forall f,g\in\QL[-\pi,\pi]\quad(f,g)=\int_{-\pi}^{\pi}f\cdot g\dd x.
+\]
+\newpage
+\section{Ряды Фурье по ортогональным системам в евклидовых пространствах}
+\subsection{Основные определения}
+\setcounter{definition}{0}
+\begin{definition}
+Пусть $X$ — линейное нормированное пространство. Система элементов $\{f_\alpha\}_{\alpha\in T}\subset X$ называется
+% Лекция 23, с. 2
+\begin{enumerate}
+\item \emph{линейно независимой} (ЛНЗ) на $X$, если для ненулевых элементов системы $\{f_\alpha\}_{\alpha\in T}$ (не более чем счётного числа элементов), $m\in\N$,
+\[
+ \sum_{k=1}^m C_k f_{\alpha_k}=0
+ \quad\Longleftrightarrow\quad\forall k=\overline{1,m}\quad C_k=0,
+\]
+\item \emph{вполне плотной} на $X$, если
+$\forall f\in X,\ \varepsilon>0\quad\exists f_\alpha\in X\Rightarrow\norm{f-f_\alpha}<\varepsilon$,
+\item \emph{линейно плотной} на $X$, если
+$\displaystyle\forall(f\in X,\ \varepsilon>0)\quad\exists g_k\in X,\ \exists C_k\in\R\Rightarrow
+\biggl\lVert\sum_{k=1}^\infty C_k g_k-f\biggr\rVert<\varepsilon$.
+\end{enumerate}
+\end{definition}
+\begin{definition}
+Система ненулевых элементов $\{f_\alpha\}_{\alpha\in T}\subset X$ называется \emph{базисом} в $X$, если для каждого $f\in X$ представление
+\[
+ f=\sum_{k=1}^m C_k f_{\alpha_k}
+ \qquad\biggl/\,f=\sum_{k=1}^\infty C_k f_{\alpha_k}\,\biggr/
+\]
+существует и единственно.
+\end{definition}
+\begin{definition}
+Пусть $E$ — евклидово пространство, $E\subset X$. Система ненулевых элементов
+$\{e_k\}_{k=1}^\infty\subset E\subset X$ называется
+\begin{enumerate}
+\item \emph{ортогональной} (ОС), если $\forall i,j\in\N\colon\ i\ne j\Rightarrow(e_i,e_j)=0$,
+\item \emph{ортонормированной} (ОНС), если
+$\displaystyle(e_i,e_j)=\begin{cases}0,&i\ne j,\\1,&i=j.\end{cases}$
+\end{enumerate}
+\end{definition}
+\begin{definition}
+Система ненулевых элементов $\{e_k\}_{k=1}^\infty\subset E$ называется \emph{ОНБ} в $E$, если
+\begin{enumerate}
+\item $\{e_k\}_{k=1}^\infty$ — базис,
+\item $\{e_k\}_{k=1}^\infty$ — ОНС.
+\end{enumerate}
+\end{definition}
+\begin{stripe}
+\begin{definition}
+Пусть $\{e_k\}_{k=1}^\infty$ — ОНБ в $E$. Каждой $f\in\QL[-\pi,\pi]$ ($f\in E$) поставим в соответствие \emph{ряд Фурье}
+\[
+ f(x)\sim\sum_{k=1}^\infty C_k e_k,\qquad
+ C_k=(f,e_k),\quad k=1,2,\ldots\quad\text{— коэффициенты Фурье}.
+\]
+\end{definition}
+\end{stripe}
+\newpage
+\heading{Утверждение 1}
+Пусть $\{e_k\}_{k=1}^\infty$ — ОНБ и для всякого $f\in E$ ($f\in\QL[-\pi,\pi]$)
+$\displaystyle f\sim\sum_{k=1}^\infty C_k e_k$.
+Тогда существуют единственные $C_k=(f,e_k)$, $k=1,2,\ldots$
+\begin{proof}
+Для любого $m\in\N$
+\[
+ (f,e_m)=\biggl(\sum_{k=1}^\infty C_k e_k,e_m\biggr)
+ =\sum_{k=1}^\infty C_k(e_k,e_m)=C_m,
+\]
+то есть разложение единственно.
+\end{proof}
+% Лекция 23, с. 3
+\section{Ряды Фурье по основной тригонометрической системе}
+\subsection{Основная тригонометрическая система}
+\setcounter{definition}{0}
+\begin{definition}
+Пусть $f(x)\in\QL[-\pi,\pi]$. Рассмотрим систему
+\[
+ \left\{\frac1{\sqrt{2\pi}},\ \frac1{\sqrt\pi}\cos nx,\ \frac1{\sqrt\pi}\sin nx\right\}_{n=1}^\infty.
+\]
+Это ОНС (доказать самостоятельно). Она называется \emph{основной тригонометрической системой}.
+\end{definition}
+Рассмотрим ряд Фурье функции
+\[
+ \keyformula{f(x)=\frac{a_0}2+\sum_{k=1}^\infty(a_k\cos kx+b_k\sin kx)},\tag{$*$}
+\]
+где коэффициенты Фурье по данной тригонометрической системе имеют вид
+\[
+ a_0=\frac1\pi\int_{-\pi}^\pi f(x)\dd x,\quad
+ a_k=\frac1\pi\int_{-\pi}^\pi f(x)\cos kx\dd x,\quad
+ b_k=\frac1\pi\int_{-\pi}^\pi f(x)\sin kx\dd x.
+\]
+\heading{Замечание}
+$1)$ В общем случае $f\in\QL[-L,L]$, $L>0$. Тогда
+\[
+ f(x)=\frac{a_0}2+\sum_{k=1}^\infty
+ \left(a_k\cos\frac{\pi kx}L+b_k\sin\frac{\pi kx}L\right),
+\]
+\[
+ a_0=\frac1L\int_{-L}^L f(x)\dd x,\quad
+ a_k=\frac1L\int_{-L}^L f(x)\cos\frac{\pi kx}L\dd x,\quad
+ b_k=\frac1L\int_{-L}^L f(x)\sin\frac{\pi kx}L\dd x.
+\]
+$2)$ Так как $f(x)\in\QL[-\pi,\pi]$, то она $2\pi$-периодическая.\noteid{3}
+Функции $\cos kx$ и $\sin kx$ тоже $2\pi$-периодические. Следовательно, функция $f(x)$ может быть разложена в ряд Фурье в $\forall x_0\in[x_0-\pi,x_0+\pi]$.
+\ednote{3}{В записи «в $\forall x_0\in[x_0-\pi,x_0+\pi]$» одна буква обозначает и точку, и середину отрезка. Периодичность принята без отдельного условия о продолжении. В $(*)$ и замечании сохранён знак равенства. Условия сходимости даны в п.~3.3.}
+
+\newpage
+\subsection{Выражение частичной суммы ряда Фурье с помощью ядра Дирихле}
+Рассмотрим произвольные $x_0\in[-\pi,\pi]$, $n\in\N$, $f\in\QL[-\pi,\pi]$.\noteid{4}
+\[
+\begin{aligned}
+ S_n(x_0)
+ &=\frac{a_0}2+\sum_{k=1}^n(a_k\cos kx_0+b_k\sin kx_0)\\
+ &=\frac1{2\pi}\int_{-\pi}^\pi f(x)\dd x\\
+ &\quad+\sum_{k=1}^n\left(
+ \frac1\pi\int_{-\pi}^\pi f(x)\cos kx\dd x\,\cos kx_0+
+ \frac1\pi\int_{-\pi}^\pi f(x)\sin kx\dd x\,\sin kx_0\right)\\
+ &=\frac1\pi\int_{-\pi}^\pi f(x)\left[\frac12+\sum_{k=1}^n\cos k(x-x_0)\right]\dd x\\
+ &\underset{\text{Д/З}}{\overset{?}{=}}\,
+ \underbrace{\frac1\pi\int_{-\pi}^\pi f(x)\,
+ \overbrace{\frac{\sin\bigl(\frac{2n+1}2(x-x_0)\bigr)}
+ {2\sin\bigl(\frac12(x-x_0)\bigr)}}^{\text{ядро Дирихле}}\dd x}_{\text{интеграл Дирихле}}.
+\end{aligned}
+\]
+\noindent На полях рукописи $\displaystyle
+ \biggl(\frac12+\sum_{k=1}^n\frac{2\cos kt\cdot\sin\frac t2}{2\sin\frac t2}\biggr)$.
+\ednote{4}{В первой строке вместо $x$ подставлено $x_0$ согласно левой части. В предпоследней строке восстановлен пропущенный множитель $f(x)$. Переход к ядру оставлен в рукописи как домашнее задание.}
+
+\subsection{Теорема о поточечной сходимости ряда Фурье}
+\setcounter{definition}{0}
+\begin{definition}
+Пусть $f(x)\in\QL[-\pi,\pi]$ — кусочно-непрерывная функция на $[-\pi,\pi]$,
+% Лекция 23, с. 4
+$\{x_0^k\}_{k=1}^{k_0}$ — множество точек разрыва первого рода. В этих точках\noteid{5}
+\[
+ f(x_0)=\frac{f(x_0+0)+f(x_0^k-0)}2,\qquad
+ \exists\lim_{x\to x_0+0}f(x)=f(x_0+0),\qquad
+ \exists\lim_{x\to x_0-0}f(x)=f(x_0-0).
+\]
+\end{definition}
+\ednote{5}{В числителе рукописи индекс $k$ стоит только у $x_0$ во втором слагаемом.}
+\begin{definition}
+Пусть $f(x)$ — кусочно-гладкая функция на $[-\pi,\pi]$, т.\,е.
+\begin{enumerate}
+\item $f'(x)$ определена на $[-\pi,\pi]$,
+\item $f'(x)\in\QL[-\pi,\pi]$.
+\end{enumerate}
+\end{definition}
+\heading{Замечание}
+Если $f(x)$ непрерывна на $[-\pi,\pi]$, то для всех $x\in[-\pi,\pi]$
+$\displaystyle f(x)=\frac{f(x_0+0)+f(x_0-0)}2$.\noteid{6}
+Если $f(x)$ $2\pi$-периодическая, тогда
+$\displaystyle\frac{f(-\pi+0)+f(\pi-0)}2=f(\pm\pi)$.
+\ednote{6}{В первой формуле замечания слева стоит $x$, справа — $x_0$. В теореме над $\pm\pi$ на полях также подписаны $\pm L$.}
+
+\begin{stripe}
+\mathspacing{4pt}
+\noindent\textbf{\color{accent}Теорема.}
+Пусть $f(x)$ кусочно-гладкая на отрезке $[-\pi,\pi]$.
+Тогда тригонометрический ряд Фурье функции $f(x)$ сходится в каждой точке отрезка $[-\pi,\pi]$. Для суммы ряда выполняются следующие условия.
+\begin{enumerate}
+\item $\displaystyle\forall x\in(-\pi,\pi)\quad S(x)=\frac{f(x+0)+f(x-0)}2$.
+\item $\displaystyle S(-\pi)=S(\pi)=\frac{f(-\pi+0)+f(\pi-0)}2$.
+\end{enumerate}
+\end{stripe}
+% Далее на с. 4 лекции 23 начинается переход к преобразованию Фурье при L → ∞.
+% На с. 5 эта следующая тема обрывается после «B. f(x) — нечётная».
+\end{document}

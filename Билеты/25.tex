@@ -1,0 +1,177 @@
+% !TeX program = xelatex
+% Лекция 15, с. 3 (замечание 2 и пример). Лекция 17, с. 2–3 (п. 2.3 и начало п. 2.4).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 25. Циркуляция и дивергенция векторного поля}}
+\newcommand{\editor}[1]{\textsuperscript{\textcolor{accent}{\dag#1}}}
+\newcommand{\ednote}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}}
+\begin{document}
+\mathspacing{5pt}
+\setlength{\parskip}{1.5pt}
+\lectureinfo{Математический анализ}{Билет 25}{Циркуляция и дивергенция векторного поля}
+{\small\tableofcontents}
+
+\subsection*{Циркуляция векторного поля по контуру}
+\addcontentsline{toc}{subsection}{Циркуляция векторного поля по контуру}
+\setcounter{remark}{1}
+\begin{remark}
+Величина $\displaystyle\oint_\Gamma P\dd x+Q\dd y+R\dd z$ — циркуляция векторного поля $\vec F$ по контуру $\Gamma$.
+\end{remark}
+
+\noindent\begin{minipage}{.59\linewidth}
+\noindent\textcolor{accent}{\textbf{Пример.}}\enspace Вычислить
+\[
+ \oint_\Gamma (y+z)\dd x+(z+x)\dd y+(x+y)\dd z.
+\]
+
+\[
+ \Gamma\colon\begin{cases}
+ x=a\sin^2t,\\
+ y=2a\sin t\cos t,\\
+ z=a\cos^2t,
+ \end{cases}\qquad 0\le t\le\pi.
+\]
+\end{minipage}\hfill
+\begin{minipage}{.39\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.82]
+\draw[fill=accent!7] (-1.7,0) arc(180:0:1.7 and 1.45) arc(0:-180:1.7 and .61);
+\draw[dashed] (-1.7,0) arc(180:0:1.7 and .61);
+\draw[accent,->,thick] (-1.7,0) arc(180:292:1.7 and .61);
+\draw[accent,->,thick] (0,1.45)--(0,2.28) node[left]{$\normal$};
+\node at (.67,1){$S^+$};\node at (1.45,-.58){$\Gamma$};
+\end{tikzpicture}
+\captionof{figure}{Сторона $S^+$ и обход $\Gamma$}
+\end{minipage}
+
+По формуле Стокса
+\begin{align*}
+ &\oint_\Gamma (y+z)\dd x+(z+x)\dd y+(x+y)\dd z\\
+ &=\iint_S\left(\begin{vmatrix}
+ \vec i&\vec j&\vec k\\
+ \pd{}{x}&\pd{}{y}&\pd{}{z}\\
+ y+z&z+x&x+y
+ \end{vmatrix},\normal\right)\dd S\\
+ &=\iint_S\big[(1-1)\cos\alpha-(1-1)\cos\beta+(1-1)\cos\gamma\big]\dd S=\boxed{0}.
+\end{align*}
+
+\setcounter{section}{2}
+\setcounter{subsection}{2}
+\setcounter{definition}{3}
+\subsection{Поток и дивергенция векторного поля}
+\begin{stripe}\mathspacing{5pt}
+\begin{definition}
+Пусть
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item $S$ — гладкая двусторонняя поверхность без особых точек в $\Omega\subset\R^3$,
+\item $\normal$ — непрерывное поле единичных нормалей, соответствующих выбранной стороне $S$,
+\item $\vec A(M)$ — непрерывное векторное поле на $\Omega$.
+\end{enumerate}
+Тогда величина
+\[
+ \iint_{S^+}\vec A(M)\dd\vec S=\iint_S(\vec A,\normal)\dd S
+\]
+называется \emph{потоком} векторного поля $\vec A(M)$ через выбранную сторону $S^+$ поверхности $S$.
+\end{definition}
+\end{stripe}
+
+\begin{definition}
+Пусть
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item $\Omega$ — некоторая область, $\Omega\subset\R^3$,
+\item $M\in\Omega$ — внутренняя точка,
+\item $\{V\}$ — набор открытых множеств, таких что $M\in V$.
+\end{enumerate}
+Будем говорить, что $\{V\}$ \emph{стягивается в точку} $M$, если для любой последовательности $\{V_n\}_{n=1}^{\infty}\subset\{V\}$
+\[
+ \forall\varepsilon>0\quad\exists N=N(\varepsilon)\colon\quad
+ \forall n>N\ \Rightarrow\ \operatorname{diam} V_n<\varepsilon
+\]
+(или $V_n\subset\underbrace{K_\varepsilon(M)}_{\text{шар}}=\{P\in\R^3\colon\rho(P,M)<\varepsilon\}$).
+\qquad Обозначение: $\{V\}\to M$.
+\end{definition}
+
+\newpage
+\begin{stripe}\mathspacing{5pt}
+\begin{definition}
+Пусть
+\begin{enumerate}[nosep]
+\item $\Omega$ — некоторая область, $\Omega\subset\R^3$,
+\item $M\in\Omega$ — внутренняя точка,
+\item $\{V\}\to M$,
+\item $\vec A(M)$ — непрерывное векторное поле на $\Omega$.
+\end{enumerate}
+Рассмотрим величину
+\[
+ \lim_{\{V\}\to M}\frac{\displaystyle\iint_{S^+}\vec A\dd\vec S}{\mu V}.
+\]
+Если предел существует и конечен, то данную величину назовём \emph{дивергенцией} векторного поля $\vec A$ в точке $M$ и обозначим $\diver\vec A(M)$.
+\end{definition}
+\end{stripe}
+\setcounter{theorem}{1}
+\begin{theorem}
+Пусть
+\begin{enumerate}[nosep]
+\item $Oxyz$ — фиксированная декартова прямоугольная система координат на $\Omega$, $\Omega\subset\R^3$,
+\item точка $M\in\Omega$ — внутренняя,
+\item векторное поле $\vec A(M)$ непрерывно дифференцируемо на $\Omega$, $\vec A(M)=\{P,Q,R\}$.
+\end{enumerate}
+Тогда для любой точки $M\in\Omega$ существует дивергенция
+\[
+ \keyformula{\diver\vec A(M)=\left.\left(\pd P x+\pd Q y+\pd R z\right)\right|_M.}
+\]
+\end{theorem}
+\begin{proof}
+\textbf{1.} Пусть $Oxyz$ — декартова прямоугольная система координат на $\Omega$, а векторное поле $\vec A(M)=\{P,Q,R\}$ непрерывно дифференцируемо на $\Omega$. Тогда по формуле Остроградского — Гаусса
+\begin{align*}
+ \iint_{S^+}\vec A(M)\dd\vec S
+ &=\iiint_V\left(\pd P x+\pd Q y+\pd R z\right)\dd V\\
+ &\overset{\text{по теореме о среднем}}{=}
+ \left.\left(\pd P x+\pd Q y+\pd R z\right)\right|_{N\in\Omega}\cdot\mu V.
+\end{align*}
+\textbf{2.} Рассмотрим
+\[
+ \lim_{\{V\}\to M}\frac{\displaystyle\iint_{S^+}\vec A\dd\vec S}{\mu V}
+ =\lim_{\substack{\{V\}\to M\\N\to M}}
+ \frac{\displaystyle\left.\left(\pd P x+\pd Q y+\pd R z\right)\right|_N\cdot\mu V}{\mu V}
+ =\left.\left(\pd P x+\pd Q y+\pd R z\right)\right|_M,
+\]
+то есть для любой точки $M\in\Omega$ существует
+$\displaystyle\diver\vec A(M)=\left.\left(\pd P x+\pd Q y+\pd R z\right)\right|_M$.
+\end{proof}
+\noindent\textcolor{accent}{\textbf{Замечание.}} Формула Остроградского — Гаусса может быть записана в виде
+\[
+ \iint_{S^+}\vec A\dd\vec S=\iiint_V\diver\vec A\dd V.
+\]
+\subsection{Циркуляция и ротор векторного поля}
+\noindent\begin{minipage}{.78\linewidth}
+\begin{definition}
+Пусть
+\begin{enumerate}[nosep]
+\item $L$ — гладкая кривая,
+\item $\vec e$ — единичный касательный вектор, соответствующий ориентации кривой $L=\overset{\frown}{AB}$,
+\item $\vec A(M)$ — непрерывное векторное поле вдоль $L$.
+\end{enumerate}
+Тогда величина
+\[
+ \int_L\vec A(M)\dd\vec l=\int_L(\vec A(M),\vec e)\dd l
+\]
+называется \emph{циркуляцией} векторного поля $\vec A$ вдоль ориентированной кривой $L$.
+\end{definition}
+\end{minipage}\hfill
+\begin{minipage}{.21\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw (0,0) node[below left]{$A$} .. controls (.32,-.57) and (1,-.38) .. (1.35,0)
+ .. controls (1.9,.60) and (.71,1.10) .. (1.14,1.75)
+ .. controls (1.39,2.13) and (1.83,2.12) .. (2.18,2) node[right]{$B$};
+\foreach \p in {(0,0),(1.35,0),(1.14,1.75),(2.18,2)} \fill \p circle (1.4pt);
+\draw[accent,thick,->] (1.35,0)--(2.08,.80) node[right]{$\vec e$};
+\draw[accent,thick,->] (1.14,1.75)--(1.74,2.66) node[left]{$\vec e$};
+\end{tikzpicture}
+\captionof{figure}{Кривая $L$}
+\end{minipage}
+\end{document}

@@ -1,0 +1,337 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\begin{document}
+\lectureinfo{Математический анализ}{Лекция 12}{Поверхностные интегралы}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\smallskip
+% PAGE 1
+
+\setcounter{section}{1}
+\section{Поверхностный интеграл первого рода}
+\noindent\begin{minipage}{.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=.84,>=Stealth]
+\draw[->] (0,0)--(3.9,0) node[below]{$y$};
+\draw[->] (0,0)--(-1.6,-1.9) node[below]{$x$};
+\draw[->] (0,0)--(0,3.8) node[left]{$z$};
+\node[below] at (0,0){$O$};
+\foreach \x/\y/\h in {.55/-.65/2.1,1.8/-.32/2.8,3.3/-1.25/2,1.95/-1.9/1.58}{
+\draw[dashed,thin,ink!55] (\x,\y)--(\x,\h);}
+\draw (.55,-.65)--(1.8,-.32)--(3.3,-1.25)--(1.95,-1.9)--cycle;
+\draw (1,-1.08)--(2.4,-.69) (1.45,-1.47)--(2.86,-.98)
+ (1,-.53)--(2.42,-1.68) (1.43,-.42)--(2.87,-1.46);
+\filldraw[pattern=north east lines] (1.49,-.94)--(1.95,-.81)--(2.45,-1.13)--(1.94,-1.29)--cycle;
+\draw (2,-1.01)--(3.5,-.69) node[right]{$G_i$};
+\node at (2.8,-1.85){$G$};
+\draw (.55,2.1) .. controls (1,2.7) and (1.32,2.75) .. (1.8,2.8)
+ to[bend left=22] (3.3,2) to[bend right=22] (1.95,1.58) to[bend right=26] (.55,2.1);
+\draw (.967,2.537) to[bend left=22] (2.368,1.854)
+ (1.363,2.73) to[bend left=18] (2.801,1.989)
+ (1.081,2.084) to[bend left=12] (2.387,2.674)
+ (1.537,1.915) to[bend left=14] (2.868,2.418);
+\filldraw[pattern=north east lines,pattern color=accent] (1.59,2.39)--(1.97,2.55)--(2.40,2.32)--(2,2.18)--cycle;
+\fill (1.99,2.36) circle(1.4pt);
+\draw (1.99,2.36)--(2.55,3.28) node[above]{$S_i$};
+\draw (1.99,2.36)--(3.32,2.83) node[right]{$M_i$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.63\linewidth}
+\begin{definition}
+Число $I\in\R$ называется пределом интегральной суммы $\sigma(f,\tau;\{M_i\}_{i=1}^n)$ при
+\[
+ \lambda(\tau)=\max_{1\le i\le n}\operatorname{diam}G_i\to0,
+\]
+если $\forall\varepsilon>0\ \exists\delta=\delta(\varepsilon)>0$ такое, что
+\begin{gather*}
+ \forall\bigl(\tau\colon\lambda(\tau)<\delta,\ \{M_i\}_{i=1}^n\colon M_i\in S_i\bigr)\\
+ \Longrightarrow\quad |\sigma(f,\tau;\{M_i\}_{i=1}^n)-I|<\varepsilon.
+\end{gather*}
+Обозначение
+\[
+ \lim_{\lambda(\tau)\to0}\sigma(f,\tau;\{M_i\}_{i=1}^n)=I.
+\]
+\end{definition}
+\end{minipage}
+
+\begin{definition}
+Если существует конечный $\displaystyle\lim_{\lambda(\tau)\to0}\sigma(f,\tau;\{M_i\}_{i=1}^n)=I\in\R$, то $f(M)$ называется интегрируемой на поверхности $S$, а предел $I$ называется \emph{поверхностным интегралом первого рода} функции $f(M)$ по поверхности $S$ и обозначается
+\[
+ \iint_S f(M)\dd S=\iint_S f(x,y,z)\dd S
+ \overset{\mathrm{def}}{=}\lim_{\lambda(\tau)\to0}\sigma(f,\tau;\{M_i\}_{i=1}^n)=I.
+\]
+\end{definition}
+\subsection*{Свойства интеграла, следующие из определения}
+\stephead{$1^\circ$}{Линейность}
+Пусть $f(M)$ и $g(M)$ интегрируемы на поверхности $S$.
+Тогда для любых $\alpha,\beta\in\R$ функция $\alpha f(M)+\beta g(M)$ интегрируема на $S$ и
+\[
+ \iint_S[\alpha f(M)+\beta g(M)]\dd S
+ =\alpha\iint_S f(M)\dd S+\beta\iint_S g(M)\dd S.
+\]
+\stephead{$2^\circ$}{Аддитивность}
+\textbf{А.} Пусть $f(M)$ интегрируема на поверхности $S=S_1\cup S_2$, где $S_1$ и $S_2$ --- простые гладкие поверхности без общих внутренних точек. Тогда
+\begin{enumerate}
+\item $f(M)$ интегрируема на $S_1$ и $S_2$.
+\item $\displaystyle\iint_S f(M)\dd S=\iint_{S_1}f(M)\dd S+\iint_{S_2}f(M)\dd S$.
+\end{enumerate}
+% PAGE 2
+\textbf{Б.} Пусть $f(M)$ интегрируема на поверхностях $S_1$ и $S_2$, где $S_1$, $S_2$ --- простые гладкие поверхности без общих внутренних точек, $S=S_1\cup S_2$. Тогда
+\begin{enumerate}
+\item $f(M)$ интегрируема на $S$.
+\item $\displaystyle\iint_{S_1}f(M)\dd S+\iint_{S_2}f(M)\dd S=\iint_S f(M)\dd S$.
+\end{enumerate}
+\noindent $3^\circ$ Для поверхностных интегралов также справедливы свойства интегралов, выраженные в неравенствах, неравенство Коши~--- Буняковского и др.
+
+\setcounter{subsection}{1}
+\subsection{Вычисление поверхностного интеграла первого рода}
+\begin{theorem}
+Пусть
+\begin{enumerate}
+\item $S\subset\R^3$ --- простая гладкая поверхность без особых точек с векторным представлением
+\[
+ \vec r=\vec r(u,v)=\{x(u,v),y(u,v),z(u,v)\},\qquad (u,v)\in\overline G,
+\]
+где $\vec r$ взаимно однозначно и взаимно непрерывно на $\overline G$.
+\item $f(M)$, или $f(x,y,z)$, непрерывна на $S$.
+\end{enumerate}
+Тогда
+\begin{enumerate}
+\item $f(M)$ интегрируема на $S$.
+\item Справедливо равенство
+\begin{equation}\tag{*}\label{surf}
+\begin{aligned}
+ \iint_S f(M)\dd S&=\iint_S f(x,y,z)\dd S\\
+ &=\iint_G f(x(u,v),y(u,v),z(u,v))|[\vec r'_u,\vec r'_v]|\dd u\dd v.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\stephead{1}{Разбиения}
+Пусть на $G$ задано разбиение $\tau_G=\{G_i\}_{i=1}^n$ и соответственно на $S$ получили разбиение $\tau_S=\{S_i\}_{i=1}^n$. Из $\lambda(\tau_G)\to0$ следует $\lambda(\tau_S)\to0$, верно и обратное
+\[
+ \lambda(\tau_G)=\max_{1\le i\le n}\operatorname{diam}G_i\to0
+ \quad\Longleftrightarrow\quad
+ \lambda(\tau_S)=\max_{1\le i\le n}\operatorname{diam}S_i\to0.
+\]
+\stephead{2}{Интегральная сумма}
+Выберем точки $M_i\in S_i$ и составим интегральную сумму
+\[
+ \sum_{i=1}^n f(M_i)\mu(S_i).
+\]
+\stephead{3}{Существование двойного интеграла}
+С другой стороны, в силу непрерывности функции $f(M)$ и $\vec r(u,v)$, $\vec r'_u$, $\vec r'_v$ на $G$ существует
+\[
+ \iint_G f(\vec r(u,v))|[\vec r'_u,\vec r'_v]|\dd u\dd v.
+\]
+\stephead{4}{Оценка разности}
+Рассмотрим разность
+\[
+ A=\left|\sum_{i=1}^n f(\vec r(u_i,v_i))\mu(S_i)-\iint_G f(\vec r(u,v))|[\vec r'_u,\vec r'_v]|\dd u\dd v\right|,
+\]
+где $f(M_i)=f(\vec r(u_i,v_i))$. Тогда
+\begin{align*}
+ A&=\Biggl|\sum_{i=1}^n f(\vec r(u_i,v_i))\iint_G |[\vec r'_v,\vec r'_u]|\dd u\dd v\\
+ &\qquad-\sum_{i=1}^n\iint_{G_i}f(\vec r(u,v))|[\vec r'_u,\vec r'_v]|\dd u\dd v\Biggr|.
+\end{align*}
+% PAGE 3
+\begin{align*}
+ A&=\left|\sum_{i=1}^n\iint_{G_i}[f(\vec r(u_i,v_i))-f(\vec r(u,v))]|[\vec r'_u,\vec r'_v]|\dd u\dd v\right|\\
+ &\le\sum_{i=1}^n\iint_{G_i}|f(\vec r(u_i,v_i))-f(\vec r(u,v))|\,|[\vec r'_u,\vec r'_v]|\dd u\dd v.
+\end{align*}
+\stephead{5}{Равномерная непрерывность}
+Функция $f(\vec r(u,v))$ непрерывна на $G$, значит, по теореме Кантора равномерно непрерывна на $\overline G$, то есть
+\begin{gather*}
+ \forall\varepsilon>0\ \exists\delta=\delta(\varepsilon)>0\colon
+ \forall (u,v),(u_i,v_i)\in G_i,\\
+ \rho((u,v),(u_i,v_i))<\delta\quad\Longrightarrow\quad
+ |f(\vec r(u_i,v_i))-f(\vec r(u,v))|<\frac{\varepsilon}{\mu(S)}.
+\end{gather*}
+\stephead{6}{Продолжение оценки}
+\begin{align*}
+ A&\le\sum_{i=1}^n\iint_{G_i}\frac{\varepsilon}{\mu(S)}|[\vec r'_u,\vec r'_v]|\dd u\dd v
+ =\frac{\varepsilon}{\mu(S)}\underbrace{\sum_{i=1}^n\iint_{G_i}|[\vec r'_u,\vec r'_v]|\dd u\dd v}_{\mu(S)}\\
+ &=\frac{\varepsilon}{\mu(S)}\cdot\mu(S)=\varepsilon.
+\end{align*}
+\stephead{7}{Переход к пределу}
+Фиксируем $\varepsilon>0$ и выберем $\delta=\delta(\varepsilon)>0$ так, что $\lambda(\tau_G)<\delta$, то есть $\rho((u,v),(u_i,v_i))<\delta$ и
+\[
+ A=\left|\sum_{i=1}^n f(M_i)\mu(S_i)-\iint_G f(M)|[\vec r'_u,\vec r'_v]|\dd u\dd v\right|<\varepsilon,
+\]
+то есть
+\[
+ \lim_{\lambda(\tau_G)\to0}\sigma(f,\tau_G;\{M_i\}_{i=1}^n)
+ =\iint_G f(M)|[\vec r'_u,\vec r'_v]|\dd u\dd v=I.
+\]
+Следовательно, $f(M)$ интегрируема на $S$ и выполнено \eqref{surf}.
+\end{proof}
+\begin{remark}
+$1^\circ$ Известно, что $|[\vec r'_u,\vec r'_v]|=\sqrt{EG-F^2}$, где $E=(\vec r'_u)^2$, $G=(\vec r'_v)^2$ и $F=(\vec r'_u,\vec r'_v)$. Тогда
+\[
+ \iint_S f(M)\dd S=\iint_G f(M)\sqrt{EG-F^2}\dd u\dd v.
+\]
+$2^\circ$ Пусть $S=\{(x,y,z)\in\R^3\colon (x,y)\in\overline G,\ z=z(x,y)\}$. Тогда
+\begin{align*}
+ \vec r(u,v)&=\vec r(x,y)=\{x,y,z(x,y)\},\\
+ \vec r'_u&=\vec r'_x=\{1,0,z'_x\},\\
+ \vec r'_v&=\vec r'_y=\{0,1,z'_y\},\\
+ [\vec r'_u,\vec r'_v]&=[\vec r'_x,\vec r'_y]=\{-z'_x,-z'_y,1\},\\
+ |[\vec r'_u,\vec r'_v]|&=|[\vec r'_x,\vec r'_y]|=\sqrt{1+(z'_x)^2+(z'_y)^2}.
+\end{align*}
+А формула \eqref{surf} принимает вид
+\[
+ \keyformula{\iint_S f(M)\dd S=\iint_G f(x,y,z(x,y))\sqrt{1+(z'_x)^2+(z'_y)^2}\dd x\dd y}.
+\]
+\end{remark}
+
+% PAGE 4
+\noindent $3^\circ$ Были введены следующие обозначения
+\[
+ [\vec r'_u,\vec r'_v]=\vec n(M)=\{A,B,C\}.
+\]
+Тогда
+\[
+ \iint_S f(M)\dd S=\iint_G f(\vec r(u,v))\sqrt{A^2+B^2+C^2}\dd u\dd v.
+\]
+\stephead{Пример}{Интеграл по сфере}
+Найти $\displaystyle\iint_S f(M)\dd S$, если $f(M)=x^2+y^2$, $S\colon x^2+y^2+z^2=9$.
+
+\noindent\begin{minipage}{.38\linewidth}
+\centering
+\begin{tikzpicture}[scale=.83,>=Stealth]
+\draw[->] (0,0)--(3,0) node[below]{$y$};
+\draw[->] (0,0)--(0,3.05) node[left]{$z$};
+\draw[->] (0,0)--(-2.2,-2.2) node[below]{$x$};
+\path[pattern=north east lines,pattern color=ink!55] (0,0) ellipse (1.7 and .61);
+\draw (0,0) ellipse (1.7 and 2.05);
+\draw[dashed] (-1.7,0) arc(180:0:1.7 and .61);
+\draw (-1.7,0) arc(180:360:1.7 and .61);
+\node at (-.73,.19){$G$};
+\node[below right] at (1.7,0){$3$};
+\node[below] at (-.56,-.56){$3$};
+\draw[->] (2,2.7) node[right]{$S$} to[bend right] (1,1.66);
+\fill (1.36,1.23) circle(1.5pt) node[left]{$M$};
+\draw[accent,->,thick] (1.36,1.23)--(2.28,2.06) node[right]{$\vec n$};
+\draw[thin] (1.49,1.347)--(1.607,1.217)--(1.477,1.10);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.60\linewidth}
+\stephead{1}{Параметризация}
+Введём параметры $u=\varphi$, $v=\theta$.
+\[
+ \begin{cases}
+ x=3\cos\varphi\cos\theta,\\
+ y=3\sin\varphi\cos\theta,\\
+ z=3\sin\theta,
+ \end{cases}
+ \quad\begin{aligned}
+ 0&\le\varphi\le2\pi,\\
+ -\frac{\pi}{2}&\le\theta\le\frac{\pi}{2}.
+ \end{aligned}
+\]
+\end{minipage}
+\begin{align*}
+ \vec r&=\vec r(\varphi,\theta)=\{3\cos\varphi\cos\theta,3\sin\varphi\cos\theta,3\sin\theta\},\\
+ \vec r'_u&=\vec r'_\varphi=\{-3\sin\varphi\cos\theta,3\cos\varphi\cos\theta,0\},\\
+ \vec r'_v&=\vec r'_\theta=\{-3\cos\varphi\sin\theta,-3\sin\varphi\sin\theta,3\cos\theta\},\\
+ \vec n&=[\vec r'_u,\vec r'_v]=[\vec r'_\varphi,\vec r'_\theta]\\
+ &=\begin{vmatrix}
+ \vec i&\vec j&\vec k\\
+ -3\sin\varphi\cos\theta&3\cos\varphi\cos\theta&0\\
+ -3\cos\varphi\sin\theta&-3\sin\varphi\sin\theta&3\cos\theta
+ \end{vmatrix}\\
+ &=\{9\cos\varphi\cos^2\theta,9\sin\varphi\cos^2\theta,9\sin\theta\cos\theta\},\\
+ |\vec n|&=|[\vec r'_\varphi,\vec r'_\theta]|
+ =9|\cos\theta|\sqrt{\underbrace{\underbrace{(\cos^2\varphi+\sin^2\varphi)}_{=1}\cos^2\theta+\sin^2\theta}_{=1}}
+ =9|\cos\theta|.
+\end{align*}
+\begin{align*}
+ I&=\iint_S(x^2+y^2)\dd S=\iint_G(x^2+y^2)|\vec n|\dd x\dd y\\
+ &=\int_0^{2\pi}\dd\varphi\int_{-\pi/2}^{\pi/2}9\cos^2\theta\cdot9\cos\theta\dd\theta\\
+ &=2\pi\cdot81\int_{-\pi/2}^{\pi/2}(1-\sin^2\theta)\dd\sin\theta=216\pi.
+\end{align*}
+\section{Поверхностный интеграл второго рода}
+\subsection{Основные определения. Ориентация поверхности}
+\setcounter{definition}{0}
+\begin{definition}
+Пусть $S\subset\R^3$ --- гладкая поверхность с векторным представлением $\vec r=\vec r(u,v)$, $(u,v)\in\overline G$, где $\vec r$ взаимно однозначно и взаимно непрерывно на $\overline G$.
+Пусть $M$ --- внутренняя точка поверхности $S$. Проведём вектор $\vec n=\vec n(M)$ --- вектор нормали к поверхности $S$ в точке $M$.
+% PAGE 5
+Если поверхность $S$ такова, что в точке $M$ можно провести вектор нормали к внешней стороне поверхности $S$ --- вектор $\vec n^{+}(M)$, а также вектор $\vec n^{-}(M)$ к внутренней стороне поверхности $S$, то в дальнейшем такие поверхности будем называть \emph{двусторонними}.
+
+Иначе говоря, поверхность $S$ назовём двусторонней, если для любой внутренней точки $M$ можно провести замкнутый контур $\gamma$, $M\in\gamma$, целиком лежащий на $S$ и не содержащий границы $\Gamma=\partial S$, и при обходе по контуру вектор $\vec n(M)$ не меняет направление на противоположное.
+В противном случае поверхность $S$ называется \emph{односторонней}.
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.84]
+\draw (-3,-.6) .. controls (-1.9,2.25) and (1.85,2.25) .. (3,-.5)
+ to[bend right=21] (.25,-.9) to[bend right=22] (-3,-.6);
+\draw (0,.58) ellipse (1.21 and .43);
+\node at (2.12,.08){$S$};
+\node at (.3,-.12){$\gamma$};
+\draw[->,accent,thick] (-1.21,.58)--(-1,1.87);
+\draw[->,accent,thick] (-.15,1)--(.04,2.23);
+\fill (1.21,.58) circle(1.6pt) node[right]{$M$};
+\draw[->,accent,thick] (1.21,.58)--(1.32,2.21) node[right]{$\vec n(M)$};
+\end{tikzpicture}
+\end{center}
+\stephead{Примеры}{Сфера, плоскость и лист Мёбиуса}
+\noindent\begin{minipage}{.51\linewidth}
+\centering
+$1.$ Сфера $S\colon x^2+y^2+z^2=R^2$ --- двусторонняя поверхность.
+\[
+ \vec n^{+}=\left\{\frac{x}{R},\frac{y}{R},\frac{z}{R}\right\}.
+\]
+\begin{tikzpicture}[scale=.78,>=Stealth]
+\draw[->] (0,0)--(3,0) node[below]{$y$};
+\draw[->] (0,0)--(0,3.05) node[left]{$z$};
+\draw[->] (0,0)--(-2.2,-2.2) node[below]{$x$};
+\draw (0,0) ellipse (1.7 and 2.05);
+\draw[dashed] (-1.7,0) arc(180:0:1.7 and .61);
+\draw (-1.7,0) arc(180:360:1.7 and .61);
+\node[below right] at (0,0){$O$};
+\fill (1.36,1.23) circle(1.6pt) node[right]{$M$};
+\draw[->,accent,thick] (1.36,1.23)--(2.35,2.13) node[right]{$\vec n^+(M)$};
+\draw[->,accent,thick] (1.36,1.23)--(.55,.5) node[left,fill=white,inner sep=1.5pt,xshift=-1.5pt]{$\vec n^-(M)$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}
+\centering
+$2.$ Плоскость $S\colon Ax+By+Cz+D=0$ --- двусторонняя поверхность.
+\[
+ \vec n(M)=\{A,B,C\}.
+\]
+\begin{tikzpicture}[>=Stealth,scale=.87]
+\draw (-2,-.8)--(-1,.8)--(2,.8)--(1,-.8)--cycle;
+\node at (-1.8,.29){$S$};
+\fill (0,0) circle(1.6pt);
+\draw[accent,->,thick] (0,0)--(0,1.9) node[right]{$\vec n^+(M)$};
+\draw[accent,dashed,thick] (0,0)--(0,-.8);
+\draw[accent,->,thick] (0,-.8)--(0,-1.9) node[right]{$\vec n^-(M)$};
+\end{tikzpicture}
+\end{minipage}
+
+\noindent $3.$ Лист Мёбиуса --- односторонняя поверхность.
+\begin{center}
+\begin{tikzpicture}[scale=.94]
+\draw[pattern=north east lines,pattern color=accent] (0,0) node[below left]{$A$}--(0,.8) node[above left]{$B$}--(4.4,.8) node[above right]{$C$}--(4.4,0) node[below right]{$D$}--cycle;
+\begin{scope}[shift={(8.4,.48)}]
+\path[fill=ink!6] (-2,.45) .. controls (-.95,1.52) and (.96,1.52) .. (2,.45)
+ --(2,-1.02) .. controls (.7,-.85) and (-.62,-.54) .. cycle;
+\draw[pattern=north east lines,pattern color=ink!40] (-2,.45) .. controls (-.95,1.52) and (.96,1.52) .. (2,.45) -- (1.45,.02)
+ .. controls (.55,.46) and (-.55,.46) .. (-1.25,-.02)--cycle;
+\draw (1.45,.02)--(2,.45)--(2,-1.02);
+\path[pattern=north west lines,pattern color=accent!65] (-2,.45) .. controls (-.72,-.55) and (.65,-.84) .. (2,-1.02)
+ -- (2,.45) .. controls (.73,-.65) and (-.7,-1.04) .. (-2,-1.02)--cycle;
+\draw (-2,-1.02)--(-2,.45) .. controls (-1.35,-.06) and (-.69,-.38) .. (-.02,-.59);
+\draw[densely dashed] (-.02,-.59) .. controls (.66,-.81) and (1.33,-.93) .. (2,-1.02);
+\draw (-2,-1.02) .. controls (-.7,-1.04) and (.73,-.65) .. (2,.45);
+\node[left] at (-2,.45){$B$};
+\node[above left] at (-1.68,.74){$D$};
+\node[left] at (-2,-1.02){$A$};
+\node[below] at (-1.68,-1.02){$C$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{document}

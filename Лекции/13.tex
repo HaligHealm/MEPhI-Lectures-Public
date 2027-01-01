@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\begin{document}
+\lectureinfo{Математический анализ}{Лекция 13}{Поверхностный интеграл второго рода}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\smallskip
+% PAGE 1
+
+\setcounter{section}{2}
+\section{Поверхностный интеграл второго рода}
+\setcounter{subsection}{1}
+\stephead{28.10.26}{Замечание}
+$1^\circ$ Пусть $S$ --- двусторонняя поверхность. Обозначим выбранную сторону поверхности $S^+$, соответствующую нормаль $\vec n^+(M)$, а противоположную сторону поверхности $S^-$, поле нормалей $\vec n^-(M)=-\vec n^+(M)$.
+
+$2^\circ$ В дальнейшем будем рассматривать только двусторонние поверхности.
+\setcounter{definition}{1}
+\begin{stripe}\begin{definition}
+Двустороннюю поверхность $S$ назовём \emph{ориентированной}, если выбрана сторона поверхности $S^+$ и соответствующее поле нормалей $\vec n^+(M)$.
+\end{definition}\end{stripe}
+\begin{definition}
+\begin{enumerate}
+\item Пусть
+\begin{enumerate}
+\item $S$ --- простая двусторонняя гладкая поверхность без особых точек с представлением $\vec r=\vec r(u,v)$, $(u,v)\in\overline G$.\footnote{Находимся в рамках условий, введённых для поверхностного интеграла первого рода.}
+\item $S^+$ --- выбранная сторона поверхности.
+\item $\vec n^+(M)$ --- соответствующая нормаль.
+\end{enumerate}
+\item Пусть $\vec F\{P,Q,R\}$ --- вектор-функция, определённая на $S$.
+\item Если существует поверхностный интеграл первого рода
+\[
+ \iint_S(\vec F,\vec n^+(M))\,dS
+ \overset{\mathrm{df}}{:=}\iint_{S^+}\vec F\,d\vec S
+ \overset{\text{обозн.}}{=}\iint_{S^+}P\,dy\,dz+Q\,dx\,dz+R\,dx\,dy,
+\]
+то будем называть его \emph{поверхностным интегралом второго рода} функции $\vec F$ по выбранной стороне $S^+$ поверхности $S$.
+\end{enumerate}
+\end{definition}
+\stephead{Замечание}{$1^\circ$ Определение 3 может быть записано иначе $(**)$}
+Поверхностные интегралы первого рода
+\begin{align*}
+ I_1&=\iint_S P\cos\widehat{\vec n^+\vec i}\,dS,\\
+ I_2&=\iint_S Q\cos\widehat{\vec n^+\vec j}\,dS,\\
+ I_3&=\iint_S R\cos\widehat{\vec n^+\vec k}\,dS
+\end{align*}
+назовём поверхностными интегралами второго рода от функций $P,Q,R$ по выбранной стороне $S^+$ поверхности $S$ и обозначим
+\[
+ I_1=\iint_{S^+}P\,dy\,dz,\qquad
+ I_2=\iint_{S^+}Q\,dx\,dz,\qquad
+ I_3=\iint_{S^+}R\,dx\,dy.
+\]
+А сумму
+\[
+ I_1+I_2+I_3=\iint_{S^+}P\,dy\,dz+Q\,dx\,dz+R\,dx\,dy
+\]
+назовём поверхностным интегралом второго рода от $\vec F\{P,Q,R\}$ по выбранной стороне $S^+$ поверхности $S$.
+% PAGE 2
+$2^\circ$ Если элемент $dS$ рассматривать как площадь малого параллелограмма, то выражения
+\[
+ dS\cos\widehat{\vec n^+\vec i},\quad dS\cos\widehat{\vec n^+\vec j},\quad dS\cos\widehat{\vec n^+\vec k}
+\]
+--- проекции $dS$ на координатные плоскости $yOz$, $xOz$ и $xOy$ соответственно.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.13]
+\draw[->] (0,0)--(5.5,0) node[right]{$y$};
+\draw[->] (0,0)--(-2,-2.8) node[below]{$x$};
+\draw[->] (0,0)--(0,4.2) node[above]{$z$};
+\foreach \x/\y/\a/\b in {1/3/1/-.8,3.4/2.65/3.4/-.8,2.7/1.26/2.7/-1.78,.3/1.61/.3/-1.78,-.57/3/-.57/-.8,-1.27/1.61/-1.27/-1.78,1.57/3.8/1.57/0,3.97/3.45/3.97/0}{
+\draw[thin,ink!45] (\x,\y)--(\a,\b);}
+\draw[thin,ink!50] (1.57,0)--(.3,-1.78) (3.97,0)--(2.7,-1.78);
+\draw[pattern=north east lines,pattern color=accent] (1,-.8) node[above left]{$\widetilde A$}--(3.4,-.8) node[right]{$\widetilde B$}--(2.7,-1.78) node[below right]{$\widetilde C$}--(.3,-1.78) node[below left]{$\widetilde D$}--cycle;
+\draw[pattern=north west lines,pattern color=brown] (-.57,3) node[above left]{$A^*$}--(-.57,2.65) node[right,inner sep=.8pt]{$B^*$}--(-1.27,1.26) node[below left]{$C^*$}--(-1.27,1.61) node[left]{$D^*$}--cycle;
+\draw[pattern=vertical lines,pattern color=brown!60] (1.57,3.8) node[above]{$A^{**}$}--(3.97,3.45) node[right]{$B^{**}$}--(3.97,3.04) node[right]{$C^{**}$}--(1.57,3.39) node[left]{$D^{**}$}--cycle;
+\draw[fill=accent!9] (1,3) node[left]{$A$}--(3.4,2.65) node[right]{$B$}--(2.7,1.26) node[below right]{$C$}--(.3,1.61) node[below]{$D$}--cycle;
+\draw[pattern=north east lines,pattern color=ink!55] (1,3)--(3.4,2.65)--(2.7,1.26)--(.3,1.61)--cycle;
+\draw[<-] (1.9,2.11)--(3,4.52) node[above]{$dS$};
+\draw[<-] (-.94,2.1)--(-2,3.65) node[left]{$dS\cos\widehat{\vec n^+\vec j}$};
+\draw[<-] (3.72,3.32)--(4.85,4.56) node[right]{$dS\cos\widehat{\vec n^+\vec i}$};
+\draw[<-] (1.7,-1.3)--(1.8,-2.5) node[below]{$dS\cos\widehat{\vec n^+\vec k}$};
+\end{tikzpicture}
+\end{center}
+\subsection{Свойства интеграла, следующие из определения}
+$1^\circ$ Пусть $S^-$ --- противоположная выбранной сторона поверхности $S$. Тогда
+\[\iint_{S^-}\vec F\,d\vec S=-\iint_{S^+}\vec F\,d\vec S.\]
+\stephead{$2^\circ$}{Линейность}
+Для любых $\alpha,\beta\in\R$, $\vec F,\vec G$, непрерывных на поверхности $S$ с выбранной стороной $S^+$,
+\begin{align*}
+\iint_{S^+}(\alpha\vec F+\beta\vec G)\,d\vec S
+&=\iint_S(\alpha\vec F+\beta\vec G,\vec n^+(M))\,dS\\
+&=\iint_S(\alpha\vec F,\vec n^+(M))\,dS+\iint_S(\beta\vec G,\vec n^+(M))\,dS\\
+&=\alpha\iint_S(\vec F,\vec n^+(M))\,dS+\beta\iint_S(\vec G,\vec n^+(M))\,dS\\
+&\overset{\mathrm{df}}{=}\alpha\iint_{S^+}\vec F\,d\vec S+\beta\iint_{S^+}\vec G\,d\vec S.
+\end{align*}
+\stephead{$3^\circ$}{Аддитивность}
+Пусть $S$ --- двусторонняя поверхность, $S=S_1\cup S_2$. Выберем сторону $S^+$ поверхности $S$, и пусть $S_1^+$ и $S_2^+$ сохраняют ориентацию $S^+$. Тогда
+\[
+ \iint_{S^+}\vec F\,d\vec S=\iint_{S_1^+}\vec F\,d\vec S+\iint_{S_2^+}\vec F\,d\vec S,
+\]
+где $S_1$ и $S_2$ не имеют общих внутренних точек.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\draw (-2,0) .. controls (-1,1.7) and (1,1.7) .. (2,0)
+ .. controls (1,0) and (.2,-1) .. (0,-1.7)
+ .. controls (-.3,-.7) and (-1,-.2) .. cycle;
+\draw[dashed] (-2,0) to[bend left] (0,-.17) to[bend left] (2,0);
+\draw (0,1.27)--(0,-1.7);
+\node at (-.65,.42){$S_1^+$}; \node at (.65,.42){$S_2^+$};
+\node at (-.52,1.48){$S^+$};
+\foreach \x/\i in {-1.19/1,1.19/2}{
+\draw[accent,->] (\x,.67)--(\x,1.63) node[above]{$\vec n_{\i}^+(M)$};}
+\draw[accent,->] (0,.87)--(0,1.95) node[above]{$\vec n^+(M)$};
+\end{tikzpicture}
+\end{center}
+\begin{remark}
+Интеграл $\iint_{S^+}\vec F\,d\vec S$ называют потоком векторного поля $\vec F\{P,Q,R\}$ через выбранную сторону поверхности $S$.
+\end{remark}
+\subsection{Вычисление поверхностного интеграла второго рода}
+Пусть $S$ --- простая двусторонняя гладкая поверхность без особых точек, $S\subseteq\R^3$, с векторным представлением $\vec r=\vec r(u,v)$, $(u,v)\in\overline G$ ($\vec r$ взаимно однозначна, взаимно непрерывна на $\overline G$).
+% PAGE 3
+Пусть $\vec r'_u,\vec r'_v$ --- касательные векторы.
+\[
+ [\vec r'_u,\vec r'_v]=\begin{vmatrix}
+ \vec i&\vec j&\vec k\\ x'_u&y'_u&z'_u\\ x'_v&y'_v&z'_v
+ \end{vmatrix}=\{A,B,C\}.
+\]
+Тогда единичный вектор нормали $\vec n(M)=\dfrac{[\vec r'_u,\vec r'_v]}{|[\vec r'_u,\vec r'_v]|}$.
+
+Пусть $S^+$ --- выбранная сторона поверхности $S$,
+\begin{align*}
+ \vec n^+(M)&=\pm\frac{[\vec r'_u,\vec r'_v]}{|[\vec r'_u,\vec r'_v]|}\\
+ &=\pm\left\{\frac{A}{\sqrt{A^2+B^2+C^2}},\frac{B}{\sqrt{A^2+B^2+C^2}},\frac{C}{\sqrt{A^2+B^2+C^2}}\right\}
+\end{align*}
+--- единичный вектор к выбранной стороне $S^+$ поверхности $S$.
+
+Пусть $\vec F\{P,Q,R\}$ --- непрерывная вектор-функция на $S$, тогда
+\begin{align*}
+ \iint_{S^+}\vec F\,d\vec S
+ &=\iint_G\left.(\vec F,\vec n^+(M))\right|_{(u,v)}\cdot|[\vec r'_u,\vec r'_v]|\,du\,dv\\
+ &=\pm\iint_G(P\cdot A+Q\cdot B+R\cdot C)\,du\,dv.
+\end{align*}
+\subsection{Некоторые частные случаи}
+\noindent\begin{minipage}{.65\linewidth}
+$1^\circ$ \textbf{А.} Пусть поверхность
+$S=\{(x,y,z)\in\R^3\colon (x,y)\in\overline G,\ z=f(x,y)\}$,
+$f(x,y)$ непрерывна на $\overline G$.
+\begin{align*}
+\vec r&=\vec r(u,v)=\vec r(x,y)=\{x,y,f(x,y)\},\\
+\vec r'_u&=\vec r'_x=\{\overset{\vec i}{1},\overset{\vec j}{0},\overset{\vec k}{f'_x}\},\\
+\vec r'_v&=\vec r'_y=\{0,1,f'_y\},\\
+[\vec r'_u,\vec r'_v]&=[\vec r'_x,\vec r'_y]=\{-f'_x,-f'_y,1\}.
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.77]
+\draw[->] (0,0) node[left]{$O$}--(3.3,0) node[right]{$y$};
+\draw[->] (0,0)--(-1.3,-1.3) node[below]{$x$};
+\draw[->] (0,0)--(0,3.55) node[left]{$z$};
+\draw[thin,ink!60] (.15,-1.12)--(.15,1.9) (2.45,-1.12)--(2.45,1.9);
+\draw[pattern=north east lines,pattern color=ink!40] (1.3,-1.12) ellipse (1.15 and .54);
+\node at (.94,-1.1){$G$};
+\draw (.15,1.9) .. controls (.54,3.7) and (2.22,3.35) .. (2.45,1.9)
+ .. controls (2.22,1.24) and (.45,1.45) .. cycle;
+\draw (.15,1.9) to[bend left=27] (2.45,1.9);
+\draw[accent,->] (.72,2.77)--(.38,3.41) node[above]{$\vec n$};
+\node[right] at (1.85,3.15){$z=f(x,y)$};
+\end{tikzpicture}
+\end{minipage}
+\[
+\iint_{S^+}\vec F\,d\vec S=\iint_G(P(-f'_x)+Q(-f'_y)+R\cdot 1)\,dx\,dy,
+\]
+где $\vec n^+(M)$ --- к внешней стороне поверхности $S$.
+
+\textbf{В.} Пусть $\vec F\{0,0,R\}$ определена на $S$.
+\[\iint_{S^+}\vec F\,d\vec S=\iint_G R\,dx\,dy.\]
+\noindent\begin{minipage}{.62\linewidth}
+$2^\circ$ Пусть $S$ --- цилиндрическое тело, образующая которого параллельна $Oz$, $\vec F\{0,0,R\}$ определена на $S$. Выберем внешнюю сторону $S^+$ и $\vec n^+(M)=\{\cos\alpha,\sin\alpha,0\}$.
+\[\iint_{S^+}\vec F\,d\vec S=0.\]
+\end{minipage}\hfill
+\begin{minipage}{.35\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.78]
+\draw[->] (0,0) node[left]{$O$}--(0,3.5) node[left]{$z$};
+\draw[->] (0,0)--(3.7,.8) node[right]{$y$};
+\draw[->] (0,0)--(3.1,-1.9) node[right]{$x$};
+\draw (1.96,2.53) ellipse (.95 and .43) (1.96,-.54) ellipse (.95 and .43);
+\draw (1.01,2.53)--(1.01,-.54) (2.91,2.53)--(2.91,-.54);
+\node at (1.96,-.54){$G$};
+\draw[<-] (1.05,2.22) to[bend left] (.36,3.05) node[above]{$S$};
+\draw[accent,->] (2.91,1.29)--(4.05,1.29) node[above]{$\vec n^+(M)$};
+\draw (.45,1.36) ellipse (.42 and .22);
+\draw[->,accent] (.12,1.36)--(.79,1.36);
+\draw[thin,ink!60] (1.33,2.21)--(1.33,-.86) (2.43,2.16)--(2.43,-.91);
+\node[above] at (.45,1.47){$S^+$};
+\end{tikzpicture}
+\end{minipage}
+\stephead{Пример}{}
+\noindent\begin{minipage}{.54\linewidth}
+$\vec F\{z,x,-z\}$ и внешняя сторона поверхности $S$.
+\[
+\iint_{S^+}\vec F\,d\vec S\boxed{=}
+\]
+\begin{gather*}
+ S\colon x^2+y^2+z^2=2z+3,\\
+ x^2+y^2+(z-1)^2=2^2.
+\end{gather*}
+\stephead{1}{Введём параметризацию}
+$u=\varphi$, $v=\theta$,
+\[
+\begin{cases}
+x=2\cos\varphi\cos\theta,\\
+y=2\sin\varphi\cos\theta,\\
+z=2\sin\theta+1,
+\end{cases}
+\]
+$G\colon 0\le\varphi\le2\pi$, $-\pi/2\le\theta\le\pi/2$.
+\end{minipage}\hfill
+\begin{minipage}{.43\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.81]
+\draw[ink!60,->] (0,-1)--(-2,-3.3) node[below]{$x$};
+\draw[ink!60,->] (0,-1)--(3.1,-1) node[right]{$y$};
+\draw[ink!60,->] (0,-1)--(0,2.68) node[left]{$z$};
+\draw (0,0) circle (1.84);
+\draw[dashed] (-1.84,0) arc(180:0:1.84 and .66);
+\draw (-1.84,0) arc(180:360:1.84 and .66);
+\draw[accent,->] (0,0) node[above right]{$\widetilde O$}--(0,2.38) node[right]{$\widetilde z$};
+\draw[accent,->] (0,0)--(3,0) node[right]{$\widetilde y$};
+\draw[accent,->] (0,0)--(-1.98,-2.27) node[left]{$\widetilde x$};
+\fill (1.3,1.3) circle(1.3pt) node[left]{$M$};
+\draw[accent,->] (1.3,1.3)--(2.13,2.13) node[above]{$\vec n^+(M)$};
+\draw (1.45,1.45)--(1.56,1.34)--(1.41,1.19);
+\end{tikzpicture}
+\end{minipage}
+
+% PAGE 4
+\newpage
+\begin{align*}
+\vec r(u,v)&=\vec r(\varphi,\theta)=\{2\cos\varphi\cos\theta,2\sin\varphi\cos\theta,2\sin\theta+1\},\\
+\vec r'_\varphi&=\{\overset{\vec i}{-2\sin\varphi\cos\theta},\overset{\vec j}{2\cos\varphi\cos\theta},\overset{\vec k}{0}\},\\
+\vec r'_\theta&=\{-2\cos\varphi\sin\theta,-2\sin\varphi\sin\theta,2\cos\theta\},\\
+\vec n^+(M)&=[\vec r'_\varphi,\vec r'_\theta]
+=\{4\cos\varphi\cos^2\theta,4\sin\varphi\cos^2\theta,4\cos\theta\sin\theta\}.
+\end{align*}
+\begin{align*}
+\boxed{=}\;&4\iint_G\Bigl[\underbrace{(2\sin\theta+1)\cos\varphi\cos^2\theta}_{\to 0}
++\underbrace{2\cos\varphi\cos\theta\sin\varphi\cos^2\theta}_{\to 0}\\
+&\hspace{35mm}-(2\sin\theta+1)\cos\theta\sin\theta\Bigr]\,d\varphi\,d\theta\\
+={}&-4\int_0^{2\pi}d\varphi\int_{-\pi/2}^{\pi/2}(2\sin^2\theta+\sin\theta)\,d\sin\theta\\
+={}&-4\cdot2\pi\left[\frac23\sin^3\theta+\underbrace{\frac{\sin^2\theta}{2}}_{\to 0}\right]_{-\pi/2}^{\pi/2}\\
+={}&-8\pi\cdot\frac43=\boxed{-\frac{32\pi}{3}}.
+\end{align*}
+\section{Формула Остроградского—Гаусса}
+\subsection{Основные определения}
+\end{document}

@@ -1,0 +1,230 @@
+% !TeX program = xelatex
+% Лекция 18, с. 5 (определение 1). Лекция 19, с. 1–4 (формулировка
+% теоремы 1, замечание о пределе, пп. 1.2–1.3 с примерами до § 2).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 31. Дифференцирование и интегрирование интегралов по параметру}}
+\newcommand{\noteid}[1]{\textsuperscript{\textcolor{accent}{$\dagger$#1}}}
+\newcommand{\ednote}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.2\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{$\dagger$#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}\par}
+\newcommand{\leibnizrule}{\frac{\mathrm d}{\mathrm dy}\int_{\varphi(y)}^{\psi(y)} f(x,y)\dd x
+ =\int_{\varphi(y)}^{\psi(y)} f'_y(x,y)\dd x
+ + f(\psi(y),y)\cdot\psi'_y-f(\varphi(y),y)\cdot\varphi'_y}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 31}{Дифференцирование и интегрирование интегралов по параметру}
+\mathspacing{5pt}
+
+% Лекция 18, с. 5
+\section{Собственные интегралы, зависящие от параметра}
+\begin{stripe}
+\mathspacing{5pt}
+\begin{definition}
+Пусть выполнены следующие условия.
+\begin{enumerate}
+\item Функция $f(x,y)$ определена на прямоугольнике
+\[
+ \Pi=\{(x,y)\in\R^2\mid a\le x\le b,\ c\le y\le d\},\qquad a,b,c,d\in\R.
+\]
+\item $f(x,y)$ интегрируема на $[a,b]$ для каждого фиксированного $y\in[c,d]$.
+\item Функции $\varphi(y)$ и $\psi(y)$ непрерывны на $[c,d]$, причём $a\le\varphi(y)\le\psi(y)\le b$.
+\end{enumerate}
+Тогда для каждого $y\in[c,d]$ существует интеграл
+\[
+ J(y)=\int_{\varphi(y)}^{\psi(y)} f(x,y)\dd x,
+\]
+который называется \emph{собственным интегралом, зависящим от параметра} $y\in[c,d]$.
+\end{definition}
+\end{stripe}
+
+% Лекция 19, с. 1 (формулировка теоремы 1)
+\begin{theorem}[непрерывность собственного интеграла, зависящего от параметра]
+Пусть $f(x,y)$ непрерывна на $\Pi$, а $\varphi(y)$ и $\psi(y)$ непрерывны на $[c,d]$.
+Тогда $J(y)$ непрерывна на $[c,d]$.
+\end{theorem}
+
+% Лекция 19, с. 2
+\noindent\textbf{\color{accent}Замечание.} В условиях теоремы~1 возможен предельный переход
+\[
+ \lim_{y\to y_0}J(y)=\lim_{y\to y_0}\int_{\varphi(y)}^{\psi(y)} f(x,y)\dd x
+ =\int_{\lim\limits_{y\to y_0}\varphi(y)}^{\lim\limits_{y\to y_0}\psi(y)}
+ \lim_{y\to y_0} f(x,y)\dd x,
+\]
+если $\Pi$ --- замкнутое множество, $a,b,c,d$ постоянны.
+
+\setcounter{subsection}{1}
+\subsection{Дифференцирование собственного интеграла, зависящего от параметра}
+\begin{theorem}
+Пусть
+\begin{enumerate}
+\item $f(x,y)$ и $f'_y(x,y)$ непрерывны на $\Pi$,
+\item $\varphi(y)$ и $\psi(y)$ дифференцируемы на $[c,d]$.
+\end{enumerate}
+Тогда для каждого $y\in[c,d]$ существует предел
+\[
+ \lim_{\Delta y\to0}\frac{\Delta J(y)}{\Delta y}
+ =\lim_{\Delta y\to0}\frac{J(y+\Delta y)-J(y)}{\Delta y}
+ =\frac{\mathrm d}{\mathrm dy}\int_{\varphi(y)}^{\psi(y)} f(x,y)\dd x,
+\]
+причём
+\[
+ \keyformula{\leibnizrule}
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{1.} Для любых $y,y+\Delta y\in[c,d]$ имеем
+\[
+\begin{aligned}
+ J(y+\Delta y)-J(y)
+ &=\int_{\varphi(y+\Delta y)}^{\psi(y+\Delta y)}f(x,y+\Delta y)\dd x
+ -\int_{\varphi(y)}^{\psi(y)}f(x,y)\dd x\\
+ &=\underbrace{\int_{\varphi(y)}^{\psi(y)}
+ \bigl(f(x,y+\Delta y)-f(x,y)\bigr)\dd x}_{J_1}\\
+ &\quad-\underbrace{\int_{\varphi(y)}^{\varphi(y+\Delta y)}f(x,y+\Delta y)\dd x}_{J_2}
+ +\underbrace{\int_{\psi(y)}^{\psi(y+\Delta y)}f(x,y+\Delta y)\dd x}_{J_3}.
+\end{aligned}
+\]
+% Лекция 19, с. 3
+\newpage
+\mathspacing{4pt}
+\noindent\textbf{2.} В интеграле $J_1$ применим теорему Лагранжа к $f(x,y)\equiv f(y)$
+при фиксированном $x$. Для $J_2$ и $J_3$ применим теорему о среднем,
+$\theta_i\in(0,1)$, $i=1,2,3$.\noteid{1}
+\[
+\begin{aligned}
+ &J(y+\Delta y)-J(y)=\int_{\varphi(y)}^{\psi(y)}
+ f'_y(x,y+\theta_1\Delta y)\,\Delta y\dd x\\
+ &\quad-f\bigl(\varphi(y)+\theta_2(\varphi(y+\Delta y)-\varphi(y)),y\bigr)
+ \cdot(\varphi(y+\Delta y)-\varphi(y))\\
+ &\quad+f\bigl(\psi(y)+\theta_3(\psi(y+\Delta y)-\psi(y)),y\bigr)
+ \cdot(\psi(y+\Delta y)-\psi(y)).
+\end{aligned}
+\]
+
+\noindent\textbf{3.} Домножим на $\dfrac{1}{\Delta y}$ и запишем предел при $\Delta y\to0$.
+\[
+\begin{aligned}
+ &\lim_{\Delta y\to0}\frac{J(y+\Delta y)-J(y)}{\Delta y}
+ =\lim_{\Delta y\to0}\frac{1}{\Delta y}\int_{\varphi(y)}^{\psi(y)}
+ \Delta y\cdot f'_y(x,y+\theta_1\Delta y)\dd x\\
+ &\quad-\lim_{\Delta y\to0} f\bigl(\varphi(y)+
+ \underbrace{\theta_2(\varphi(y+\Delta y)-\varphi(y))}_{\to0},y\bigr)
+ \cdot\underbrace{\lim_{\Delta y\to0}\frac{\varphi(y+\Delta y)-\varphi(y)}{\Delta y}}_{\varphi'_y}\\
+ &\quad+\lim_{\Delta y\to0} f\bigl(\psi(y)+
+ \underbrace{\theta_3(\psi(y+\Delta y)-\psi(y))}_{\to0},y\bigr)
+ \cdot\underbrace{\lim_{\Delta y\to0}\frac{\psi(y+\Delta y)-\psi(y)}{\Delta y}}_{\psi'_y}\\
+ &=\lim_{\Delta y\to0}\int_{\varphi(y)}^{\psi(y)} f'_y(x,y+\theta_1\Delta y)\dd x
+ - f(\varphi(y),y)\cdot\varphi'_y + f(\psi(y),y)\cdot\psi'_y.
+\end{aligned}
+\]
+
+\noindent\textbf{5.} Фиксируем $\varepsilon>0$. Найдётся $\delta=\delta(\varepsilon)>0$ такое,
+что для любых $y_1,y_2\in[c,d]$, $|y_1-y_2|=|\Delta y|<\delta$, выполняется
+\[
+ A=\left|\int_{\varphi(y)}^{\psi(y)}f'_y(x,y+\theta_1\Delta y)\dd x
+ -\int_{\varphi(y)}^{\psi(y)} f'_y(x,y)\dd x\right|<\varepsilon.
+\]
+Докажем это. Функция $f'_y(x,y)$ непрерывна на $[c,d]$ и, по теореме Кантора,
+равномерно непрерывна на $[c,d]$.\noteid{2} Поэтому
+\[
+ |f'_y(x,y+\theta_1\Delta y)-f'_y(x,y)|<\frac{\varepsilon}{2(b-a)},
+\]
+\[
+ A\le\int_{\varphi(y)}^{\psi(y)}
+ |f'_y(x,y+\theta_1\Delta y)-f'_y(x,y)|\dd x
+ <\frac{\varepsilon}{2(b-a)}(b-a)<\varepsilon.
+\]
+Следовательно, существует предел
+\[
+ \lim_{\Delta y\to0}\int_{\varphi(y)}^{\psi(y)} f'_y(x,y+\theta_1\Delta y)\dd x
+ =\int_{\varphi(y)}^{\psi(y)}f'_y(x,y)\dd x.
+\]
+Таким образом, выполнено равенство
+\[
+ \leibnizrule.\qedhere
+\]
+\end{proof}
+\ednote{1}{В шагах 2 и 3 сохранён второй аргумент $y$ из рукописи.
+В $J_2$ и $J_3$ до перехода к пределу этот аргумент равен $y+\Delta y$.
+При $\Delta y\to0$ он стремится к $y$.}
+\ednote{2}{После шага 3 в рукописи сразу идёт шаг 5.
+Для выбора одного $\delta$ при всех $x$ теорему Кантора применяют на всём прямоугольнике
+$\Pi$, где $f'_y$ непрерывна по условию теоремы 2.}
+
+% Лекция 19, с. 4
+\newpage
+\mathspacing{6pt}
+\subsection{Интегрирование собственного интеграла, зависящего от параметра}
+\begin{theorem}
+Пусть
+\begin{enumerate}
+\item $f(x,y)$ непрерывна на множестве $\Pi$,
+\item $\varphi(y)$ и $\psi(y)$ непрерывны на $[c,d]$.
+\end{enumerate}
+Тогда существует интеграл
+\[
+ \keyformula{\int_c^d J(y)\dd y
+ =\int_c^d\left(\int_{\varphi(y)}^{\psi(y)} f(x,y)\dd x\right)\dd y}
+\]
+\end{theorem}
+\begin{proof}
+Функция $J(y)$ непрерывна на $[c,d]$, поэтому $J(y)$ интегрируема на $[c,d]$.
+Значит, существует $\displaystyle\int_c^d J(y)\dd y$.
+\end{proof}
+
+\stephead{а) №\,3713}{Предельный переход}
+\[
+ \lim_{\alpha\to0}\int_\alpha^{1+\alpha}\frac{\dd x}{1+\alpha^2+x^2}.
+\]
+Функция $f(x,\alpha)=\dfrac{1}{1+\alpha^2+x^2}$ непрерывна на
+$\Pi=[-1,2]\times[-1,1]$ по $x$ и $\alpha$.
+Функции $\varphi(\alpha)=\alpha$, $\psi(\alpha)=1+\alpha$ непрерывны на $[-1,1]$.
+В рукописи также отмечены $[0,2]\times[0,1]$ и $[0,1]$.\noteid{3}
+\[
+\begin{aligned}
+ \lim_{\alpha\to0}\int_\alpha^{1+\alpha}\frac{\dd x}{1+\alpha^2+x^2}
+ &=\int_{\lim\limits_{\alpha\to0}\alpha}^{\lim\limits_{\alpha\to0}(1+\alpha)}
+ \left(\lim_{\alpha\to0}\frac{1}{1+\alpha^2+x^2}\right)\dd x\\
+ &=\int_0^1\frac{\dd x}{1+x^2}
+ =\left.\operatorname{arctg} x\right|_0^1=\frac{\pi}{4}.
+\end{aligned}
+\]
+
+\stephead{б) №\,3718.2}{Дифференцирование по параметру}
+Найти $F'(\alpha)$, если
+\[
+ F(\alpha)=\int_{\sin\alpha}^{\cos\alpha} e^{\alpha\sqrt{1-x^2}}\dd x.
+\]
+Применим формулу
+\[
+ \leibnizrule.
+\]
+\begin{enumerate}
+\item Функции
+\[
+ f(x,\alpha)=e^{\alpha\sqrt{1-x^2}},\qquad
+ f'_\alpha=e^{\alpha\sqrt{1-x^2}}\cdot\sqrt{1-x^2}
+\]
+непрерывны на $\Pi=[-1,1]\times[\varepsilon,1]$, $\varepsilon>0$.
+В рукописи также отмечено $[\varepsilon,1-\varepsilon_1]$, $\varepsilon_1>0$.\noteid{3}
+\item Функции $\varphi(\alpha)=\sin\alpha$, $\psi(\alpha)=\cos\alpha$
+дифференцируемы на $[\varepsilon,1]$.
+\item Получаем
+\[
+\begin{aligned}
+ F'_\alpha
+ &=\int_{\sin\alpha}^{\cos\alpha}
+ e^{\alpha\sqrt{1-x^2}}\sqrt{1-x^2}\dd x\\
+ &\quad+e^{\alpha|\sin\alpha|}(-\sin\alpha)
+ -e^{\alpha|\cos\alpha|}\cdot\cos\alpha.
+\end{aligned}
+\]
+\end{enumerate}
+\ednote{3}{Сохранены оба варианта промежутков, записанные чернилами и карандашом.
+В примере а) отрезок $[0,1]$ даёт только правый предел.
+В примере б) при $\alpha>\pi/4$ на указанном отрезке $\sin\alpha>\cos\alpha$,
+то есть порядок пределов обратен принятому в определении 1.}
+% Конец § 1. Далее в лекции 19 на с. 4 начинается § 2.
+\end{document}

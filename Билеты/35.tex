@@ -1,0 +1,289 @@
+% !TeX program = xelatex
+% Лекция 21, с. 4–5 (от п. 3.3). Лекция 22, с. 1–4 (до главы 6).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 35. Интегралы Эйлера. Некоторые свойства Γ- и B-функций}}
+\newcommand{\noteid}[1]{\textsuperscript{\textcolor{accent}{$\dagger$#1}}}
+\newcommand{\ednote}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.2\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{$\dagger$#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}\par}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 35}{Интегралы Эйлера. Некоторые свойства $\Gamma$- и $B$-функций}
+\mathspacing{4pt}
+\setlength{\parskip}{1.5pt}
+% Лекция 21, с. 4
+\setcounter{section}{3}
+\setcounter{subsection}{2}
+\subsection{Гамма- и бета-функции}
+\begin{stripe}
+Рассмотрим интегралы Эйлера
+\[
+\begin{aligned}
+ \Gamma(p)&=\int_0^\infty x^{p-1}e^{-x}\dd x,
+ &p>0 &\quad\text{(гамма-функция)},\\
+ B(p,q)&=\int_0^1 x^{p-1}(1-x)^{q-1}\dd x,
+ &p,q>0 &\quad\text{(бета-функция)}.
+\end{aligned}
+\]
+\end{stripe}
+\stephead{А}{Утверждение 1}
+\begin{enumerate}
+\item $D(\Gamma(p))=(0,+\infty)$.
+\item $D(B(p,q))=(0,+\infty)\times(0,+\infty)$.
+\end{enumerate}
+\begin{proof}
+\textbf{1.} Разобьём интеграл
+\[
+ \Gamma(p)=J(p)=\left[\int_0^1+\int_1^\infty\right]x^{p-1}e^{-x}\dd x
+ =J_1(p)+J_2(p).
+\]
+В интеграле $J_1(p)=\int_0^1 x^{p-1}e^{-x}\dd x$ при
+$p\in[p_0/2,2p_0]$, $p_0>0$, получаем\noteid{1}
+\[
+ |f(x,p)|=|x^{p-1}e^{-x}|\le x^{p_0/2-1},\qquad
+ \int_0^1x^{p_0/2-1}\dd x=\left.\frac{x^{p_0/2}}{p_0/2}\right|_0^1<+\infty.
+\]
+Следовательно, $J_1(p)$ сходится при $p>0$.
+Интеграл $J_2(p)=\int_1^\infty x^{p-1}e^{-x}\dd x$ сходится при всех $p\in\R$.
+Итак, $D(\Gamma(p))=(0,+\infty)$.
+
+\textbf{2.} Аналогично первому случаю рассматриваем
+\[
+ B(p,q)=\left[\int_0^{1/2}+\int_{1/2}^1\right]x^{p-1}(1-x)^{q-1}\dd x.
+ \qedhere
+\]
+\end{proof}
+\ednote{1}{В оценке стоит неравенство, поскольку $e^{-x}\le1$ и $p\ge p_0/2$. Необходимость условий следует из сравнения у нуля с $x^{p-1}$, а для $B$ также у единицы с $(1-x)^{q-1}$. В каждом случае оставшийся множитель имеет конечный положительный предел.}
+
+% Лекция 21, с. 5
+\stephead{В}{Дифференцируемость и непрерывность $\Gamma(p)$ и $B(p,q)$}
+\noindent\textbf{\color{accent}Лемма.}
+Пусть $0<p_0<p_1<\ldots<+\infty$, $n=0,1,2,\ldots$ Тогда интеграл\noteid{2}
+\[
+ J_n(p)=\int_0^\infty e^{-x}(\ln x)^n x^{p-1}\dd x
+\]
+сходится равномерно на каждом отрезке внутри $(0,+\infty)$.
+\begin{proof}
+Для любого $p_0>0$ рассмотрим при $p\in[p_0/2,2p_0]$ обе части интеграла
+\[
+ J_n(p)=\underbrace{\int_0^1 e^{-x}(\ln x)^n x^{p-1}\dd x}_{J_1^*}
+ +\underbrace{\int_1^\infty e^{-x}(\ln x)^n x^{p-1}\dd x}_{J_2^*}.
+\]
+Для подынтегральной функции $F(x,p)$ имеем\noteid{3}
+\[
+\begin{aligned}
+ J_1^*:\quad |F(x,p)|&\le e^{-x}|\ln x|^n x^{p_0/2-1}
+ \le C_1x^{p_0/4-1}=g_1(x),\\
+ J_2^*:\quad |F(x,p)|&\le e^{-x}|\ln x|^n x^{2p_0-1}
+ \le C_2 e^{-x/2}x^{p_0}=g_2(x).
+\end{aligned}
+\]
+Здесь $C_i=C_i(n,p_0)$. По признаку Вейерштрасса обе части сходятся равномерно на $[p_0/2,2p_0]$. Так как $p_0>0$ произвольно, получаем утверждение леммы.
+\end{proof}
+\ednote{2}{В формулировке записано $e^{-px}$, в доказательстве и следствии стоит $e^{-x}$. Оценки дают локальную равномерную сходимость. Любой отрезок внутри $(0,+\infty)$ покрывается конечным числом таких окрестностей. При $n=0$ равномерности на всей полуоси нет, так как $\int_0^\delta x^{p-1}e^{-x}\dd x\ge e^{-\delta}\delta^p/p$ не ограничен при $p\to0+$.}
+\ednote{3}{Уточнены степени в мажорантах. При $0<x\le1$ ограничено $x^{p_0/4}|\ln x|^n$, при $x\ge1$ ограничено $e^{-x/2}x^{p_0-1}|\ln x|^n$. Обе мажоранты интегрируемы.}
+
+% Лекция 21, с. 5 и лекция 22, с. 1 (повтор формулировки)
+\begin{stripe}
+\noindent\textbf{\color{accent}Утверждение 2 (следствие леммы).} Для всех $p\in(0,+\infty)$
+\begin{enumerate}
+\item $\Gamma(p)$ дифференцируема по $p$.
+\item $\displaystyle \Gamma^{(n)}(p)=\int_0^\infty x^{p-1}e^{-x}(\ln x)^n\dd x$.
+\item $\Gamma(p)$ непрерывна на $(0,+\infty)$.
+\end{enumerate}
+\end{stripe}
+\begin{proof}
+\textbf{1.} Докажем непрерывность. Рассмотрим
+\[
+ \Gamma(p)=\int_0^\infty x^{p-1}e^{-x}\dd x
+ =\left[\int_0^1+\int_1^\infty\right]x^{p-1}e^{-x}\dd x=J_1+J_2.
+\]
+Функция $f(x,p)=x^{p-1}e^{-x}$ непрерывна на прямоугольниках
+\[
+ \Pi=[\delta,1]\times[p_0/2,2p_0],\qquad
+ \widetilde\Pi=[1,A]\times[p_0/2,2p_0],
+ \quad 0<\delta<1,\quad A>1,\quad p_0>0.
+\]
+При $p\in[p_0/2,2p_0]$ имеем
+\[
+ J_1:\quad |f(x,p)|\le x^{p_0/2-1}=g_1(x),\qquad
+ J_2:\quad |f(x,p)|\le x^{2p_0-1}e^{-x}=g_2(x).
+\]
+По признаку Вейерштрасса $J_1$ и $J_2$ сходятся равномерно на $[p_0/2,2p_0]$.
+Следовательно, $J=\Gamma(p)$ сходится равномерно на этом отрезке, и $\Gamma(p)$ непрерывна на нём. Так как $p_0>0$ произвольно, $\Gamma(p)$ непрерывна на $(0,+\infty)$.
+
+\textbf{2.} По лемме при $n>0$ интеграл
+$\int_0^\infty x^{p-1}(\ln x)^n e^{-x}\dd x$ сходится равномерно на каждом таком отрезке.
+% Лекция 22, с. 2
+По теореме о дифференцировании несобственного интеграла по параметру
+\[
+ \Gamma'_p=\int_0^\infty x^{p-1}\ln x\,e^{-x}\dd x=\frac{\dd J}{\dd p}.
+\]
+Итак, $\Gamma(p)$ дифференцируема на $(0,+\infty)$. По методу математической индукции получаем равенство из п.~2.
+\end{proof}
+\stephead{}{Формула приведения}
+Для всех $p>0$ интегрируем по частям
+\[
+\begin{aligned}
+ \Gamma(p)&=\frac1p\int_0^\infty px^{p-1}e^{-x}\dd x
+ =\frac1p\int_0^\infty e^{-x}\dd x^p
+ =\frac1p\left[\left.x^pe^{-x}\right|_0^\infty+\int_0^\infty x^pe^{-x}\dd x\right]\\
+ &=\frac1p\left[0+\underbrace{\int_0^\infty x^{(p+1)-1}e^{-x}\dd x}_{\Gamma(p+1)}\right].
+\end{aligned}
+\qquad\keyformula{\Gamma(p+1)=p\,\Gamma(p)}
+\]
+В частности,
+\begin{enumerate}
+\item При $p=n$, $n\in\mathbb N$,
+\[
+ \Gamma(n+1)=n\Gamma(n)=n(n-1)\Gamma(n-1)=\ldots=n!\,\Gamma(1)=n!,
+ \qquad \Gamma(1)=\int_0^\infty e^{-x}\dd x=1.
+\]
+\item При $p=\frac12$ положим $t=\sqrt x$. Тогда
+\[
+\begin{aligned}
+ \Gamma\left(\tfrac12\right)&=\int_0^\infty x^{1/2-1}e^{-x}\dd x
+ =2\int_0^\infty\frac{e^{-x}}{2\sqrt x}\dd x
+ =2\int_0^\infty e^{-(\sqrt x)^2}\dd\sqrt x\\
+ &=2\int_0^\infty e^{-t^2}\dd t=2\cdot\frac{\sqrt\pi}2=\sqrt\pi.
+\end{aligned}
+\]
+\item При $p\in\mathbb N$ и $\alpha\in(0,1]$ получаем\noteid{4}
+\[
+\begin{aligned}
+ \Gamma(p+\alpha)&=(p-1+\alpha)\Gamma(p-1+\alpha)\\
+ &=(p-1+\alpha)(p-2+\alpha)\ldots(1+\alpha)\,\alpha\,\Gamma(\alpha).
+\end{aligned}
+\]
+Таким образом, все значения гамма-функции можно свести к её значениям на промежутке $(0,1]$.
+\end{enumerate}
+\ednote{4}{Для конечного произведения уточнено условие $p\in\mathbb N$. Формулу приведения применяем ровно $p$ раз.}
+
+\begin{enumerate}[start=4]
+\item Для $n\ge1$ имеем
+\[
+ \Gamma\left(n+\tfrac12\right)=\frac{(2n-1)!!}{2^n}\sqrt\pi.
+\]
+Действительно,
+\[
+ \Gamma\left(\tfrac32\right)=\Gamma\left(1+\tfrac12\right)
+ =\tfrac12\Gamma\left(\tfrac12\right)=\frac{\sqrt\pi}2,\qquad
+ \Gamma\left(\tfrac52\right)=\tfrac32\Gamma\left(\tfrac32\right)
+ =\tfrac32\cdot\tfrac12\sqrt\pi,\quad\ldots
+\]
+\end{enumerate}
+
+\stephead{}{Взаимосвязь между $\Gamma(p)$ и $B(p,q)$}
+\begin{stripe}
+\textbf{\color{accent}Утверждение.} При $p,q>0$ справедливо равенство
+\[
+ \keyformula{B(p,q)=\frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p+q)}.}
+\]
+\end{stripe}
+% Лекция 22, с. 3
+\begin{proof}
+\textbf{1.} Напомним определения
+\[
+ \Gamma(p)=\int_0^\infty x^{p-1}e^{-x}\dd x,\quad p>0,\qquad
+ B(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\dd x,\quad p,q>0.
+\]
+Имеем $B(p,q)=B(q,p)$.
+
+\textbf{2.} В интеграле $B(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\dd x$ сделаем замену
+\[
+ x=\frac z{1+z},\qquad \dd x=\frac{1+z-z}{(1+z)^2}\dd z,\qquad
+ (1-x)^{q-1}=\frac1{(1+z)^{q-1}}.
+\]
+При $x=0$ имеем $z=0$, а при $z\to+\infty$ имеем $z/(1+z)\to1$. Тогда
+\[
+ B(p,q)=\int_0^\infty\frac{z^{p-1}}{(1+z)^{p-1}}\cdot
+ \frac1{(1+z)^{q-1}}\cdot\frac1{(1+z)^2}\dd z
+ =\int_0^\infty\frac{z^{p-1}}{(1+z)^{p+q}}\dd z.
+\]
+
+\textbf{3.} В интеграле $\Gamma(p+q)=\int_0^\infty x^{p+q-1}e^{-x}\dd x$ положим
+$x=z(t+1)$, где $t\in(0,+\infty)$~--- параметр. Получим
+\[
+\begin{aligned}
+ \Gamma(p+q)
+ &=\int_0^\infty z^{q-1}z^p(t+1)^{p+q-1}e^{-z(t+1)}(t+1)\dd z\\
+ &=\int_0^\infty z^{q-1}e^{-z}z^p(t+1)^{p+q}e^{-zt}\dd z.
+\end{aligned}
+\]
+Умножим на $t^{p-1}/(1+t)^{p+q}$ и проинтегрируем по $t$:
+\[
+ \Gamma(p+q)\int_0^\infty\frac{t^{p-1}\dd t}{(1+t)^{p+q}}
+ =\int_0^\infty\int_0^\infty z^{q-1}e^{-z}z^pe^{-zt}t^{p-1}\dd z\dd t.
+\]
+Изменим порядок интегрирования\noteid{5} и положим $tz=u\in(0,+\infty)$, $\dd u=z\dd t$.
+Тогда
+\[
+\begin{aligned}
+ \Gamma(p+q)B(p,q)
+ &=\int_0^\infty z^{q-1}e^{-z}
+ \left(\int_0^\infty(zt)^{p-1}e^{-zt}z\dd t\right)\dd z\\
+ &=\int_0^\infty\int_0^\infty z^{q-1}e^{-z}u^{p-1}e^{-u}\dd u\dd z
+ =\Gamma(q)\,\Gamma(p).
+\end{aligned}
+\]
+\end{proof}
+\ednote{5}{В рукописи переход отмечен вопросительным знаком. Подынтегральная функция непрерывна и неотрицательна при $z,t>0$. Поэтому порядок интегрирования можно менять. Первый повторный интеграл конечен, поскольку равен $\Gamma(p+q)B(p,q)$. Замена $u=tz$ выполняется при фиксированном $z$, поэтому внутренний дифференциал после замены равен $\mathrm du$.}
+
+\begin{remark}
+Аналогично гамма-функции получаем следующие свойства бета-функции.
+\begin{enumerate}
+\item $B(p,q)$ непрерывна на $(0,+\infty)\times(0,+\infty)$.
+\item $B(p,q)$ дифференцируема на $(0,+\infty)\times(0,+\infty)$.
+\item Для $n,m=0,1,2,\ldots$ имеем
+\[
+ \frac{\partial^{n+m} B(p,q)}{\partial p^n\partial q^m}
+ =\int_0^1 x^{p-1}(\ln x)^n(1-x)^{q-1}\bigl(\ln(1-x)\bigr)^m\dd x.
+\]
+\end{enumerate}
+\end{remark}
+\begin{stripe}
+\textbf{\color{accent}Формула дополнения.} Для всех $p\in(0,1)$
+\[
+ \keyformula{\Gamma(p)\,\Gamma(1-p)=\frac{\pi}{\sin\pi p}.}
+\]
+\end{stripe}
+\stephead{}{Пример}
+Вычислить произведение
+\[
+ \int_0^1\frac{\dd x}{\sqrt{1-x^4}}\cdot
+ \int_0^1\frac{x^2\dd x}{\sqrt{1-x^4}}.
+\]
+В обоих интегралах перейдём к дифференциалу $x^4$:
+\[
+\begin{aligned}
+ &\frac14\int_0^1\frac{4x^3\dd x}{x^3\sqrt{1-x^4}}\cdot
+ \frac14\int_0^1\frac{4x^3\dd x}{x\sqrt{1-x^4}}\\
+ &\qquad=\frac1{16}\int_0^1\frac{\dd(x^4)}{x^3\sqrt{1-x^4}}\cdot
+ \int_0^1\frac{\dd(x^4)}{x\sqrt{1-x^4}}.
+\end{aligned}
+\]
+Положим $t=x^4$, $x=t^{1/4}$. По определению
+$B(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\dd x$.
+% Лекция 22, с. 4 (до главы 6)
+Получаем
+\[
+\begin{aligned}
+ &\frac1{16}\int_0^1 t^{-3/4}(1-t)^{-1/2}\dd t\cdot
+ \int_0^1 t^{-1/4}(1-t)^{-1/2}\dd t\\
+ &\quad=\frac1{16}B\left(\tfrac14,\tfrac12\right)
+ B\left(\tfrac34,\tfrac12\right)\\
+ &\quad=\frac1{16}
+ \frac{\Gamma(\tfrac14)\,\Gamma(\tfrac12)\,
+ \Gamma(\tfrac34)\,\Gamma(\tfrac12)}
+ {\Gamma(\tfrac34)\,\Gamma(\tfrac54)}.
+\end{aligned}
+\]
+По формуле приведения $\Gamma(1+\alpha)=\alpha\Gamma(\alpha)$ имеем
+$\Gamma(\tfrac54)=\tfrac14\Gamma(\tfrac14)$. Отсюда значение произведения равно
+\[
+ \frac1{16}\frac{\Gamma(\tfrac14)\bigl(\Gamma(\tfrac12)\bigr)^2}
+ {\tfrac14\Gamma(\tfrac14)}
+ =\frac4{16}(\sqrt\pi)^2=\keyformula{\frac\pi4}.
+\]
+\end{document}

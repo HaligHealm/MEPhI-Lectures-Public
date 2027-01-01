@@ -1,0 +1,264 @@
+% !TeX program = xelatex
+% Лекция 11, с. 4–5. Лекция 12, с. 1–4.
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 19. Поверхностный интеграл первого рода}}
+\newcommand{\editor}[1]{\textsuperscript{\textcolor{accent}{\dag#1}}}
+\newcommand{\ednote}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 19}{Поверхностный интеграл первого рода}
+\setcounter{section}{1}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\smallskip
+\section{Поверхностный интеграл первого рода}
+\subsection{Основные определения}
+Пусть $S$ --- простая гладкая поверхность без особых точек с векторным
+% Страница 5
+представлением $\vec r=\vec r(u,v)$, $(u,v)\in\overline G\subset\R^2$.
+Пусть $f(M)$ --- ограниченная функция, определённая на $S$.
+
+Проведём разбиение $\tau=\{G_i\}_{i=1}^n$ и соответствующее ему разбиение поверхности $S$ на $\{S_i\}_{i=1}^n$. Так как $\vec r=\vec r(u,v)$, $(u,v)\in G$, --- взаимно однозначное и взаимно непрерывное отображение, то
+\[
+ \lambda(\tau)=\max_{1\le i\le n}\operatorname{diam}G_i\to0
+ \quad\Longleftrightarrow\quad\max_i\operatorname{diam}S_i\to0.
+\]
+Выберем точки $M_i\in S_i$, $i=\overline{1,n}$, обозначим через $\mu(S_i)$ площадь $S_i$ и составим интегральную сумму
+\[
+ \keyformula{\sigma(f,\tau,\{M_i\}_{i=1}^n)=\sum_{i=1}^n f(M_i)\,\mu(S_i)}.
+\]
+\noindent\begin{minipage}{.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=.84,>=Stealth]
+\draw[->] (0,0)--(3.9,0) node[below]{$y$};
+\draw[->] (0,0)--(-1.6,-1.9) node[below]{$x$};
+\draw[->] (0,0)--(0,3.8) node[left]{$z$};
+\node[below] at (0,0){$O$};
+\foreach \x/\y/\h in {.55/-.65/2.1,1.8/-.32/2.8,3.3/-1.25/2,1.95/-1.9/1.58}{
+\draw[dashed,thin,ink!55] (\x,\y)--(\x,\h);}
+\draw (.55,-.65)--(1.8,-.32)--(3.3,-1.25)--(1.95,-1.9)--cycle;
+\draw (1,-1.08)--(2.4,-.69) (1.45,-1.47)--(2.86,-.98)
+ (1,-.53)--(2.42,-1.68) (1.43,-.42)--(2.87,-1.46);
+\filldraw[pattern=north east lines] (1.49,-.94)--(1.95,-.81)--(2.45,-1.13)--(1.94,-1.29)--cycle;
+\draw (2,-1.01)--(3.5,-.69) node[right]{$G_i$};
+\node at (2.8,-1.85){$G$};
+\draw (.55,2.1) .. controls (1,2.7) and (1.32,2.75) .. (1.8,2.8)
+ to[bend left=22] (3.3,2) to[bend right=22] (1.95,1.58) to[bend right=26] (.55,2.1);
+\draw (.967,2.537) to[bend left=22] (2.368,1.854)
+ (1.363,2.73) to[bend left=18] (2.801,1.989)
+ (1.081,2.084) to[bend left=12] (2.387,2.674)
+ (1.537,1.915) to[bend left=14] (2.868,2.418);
+\filldraw[pattern=north east lines,pattern color=accent] (1.59,2.39)--(1.97,2.55)--(2.40,2.32)--(2,2.18)--cycle;
+\fill (1.99,2.36) circle(1.4pt);
+\draw (1.99,2.36)--(2.55,3.28) node[above]{$S_i$};
+\draw (1.99,2.36)--(3.32,2.83) node[right]{$M_i$};
+\end{tikzpicture}
+\captionof{figure}{Разбиение поверхности $S$}
+\end{minipage}\hfill
+\begin{minipage}{.63\linewidth}
+\begin{stripe}\begin{definition}
+Число $I\in\R$ называется пределом интегральной суммы $\sigma(f,\tau;\{M_i\}_{i=1}^n)$ при
+\[
+ \lambda(\tau)=\max_{1\le i\le n}\operatorname{diam}G_i\to0,
+\]
+если $\forall\varepsilon>0\ \exists\delta=\delta(\varepsilon)>0$ такое, что
+\begin{gather*}
+ \forall\bigl(\tau\colon\lambda(\tau)<\delta,\ \{M_i\}_{i=1}^n\colon M_i\in S_i\bigr)\\
+ \Longrightarrow\quad |\sigma(f,\tau;\{M_i\}_{i=1}^n)-I|<\varepsilon.
+\end{gather*}
+Обозначение
+\[
+ \lim_{\lambda(\tau)\to0}\sigma(f,\tau;\{M_i\}_{i=1}^n)=I.
+\]
+\end{definition}\end{stripe}
+\end{minipage}
+
+\begin{stripe}\begin{definition}
+Если существует конечный $\displaystyle\lim_{\lambda(\tau)\to0}\sigma(f,\tau;\{M_i\}_{i=1}^n)=I\in\R$, то $f(M)$ называется интегрируемой на поверхности $S$, а предел $I$ называется \emph{поверхностным интегралом первого рода} функции $f(M)$ по поверхности $S$ и обозначается
+\[
+ \iint_S f(M)\dd S=\iint_S f(x,y,z)\dd S
+ \overset{\mathrm{def}}{=}\lim_{\lambda(\tau)\to0}\sigma(f,\tau;\{M_i\}_{i=1}^n)=I.
+\]
+\end{definition}\end{stripe}
+\subsection*{Свойства интеграла, следующие из определения}
+\noindent\textcolor{ink}{\textbf{$1^\circ$ Линейность.}}
+Пусть $f(M)$ и $g(M)$ интегрируемы на поверхности $S$.
+Тогда для любых $\alpha,\beta\in\R$ функция $\alpha f(M)+\beta g(M)$ интегрируема на $S$ и
+\[
+ \iint_S[\alpha f(M)+\beta g(M)]\dd S
+ =\alpha\iint_S f(M)\dd S+\beta\iint_S g(M)\dd S.
+\]
+\newpage\noindent\textcolor{ink}{\textbf{$2^\circ$ Аддитивность.}}\par
+\textbf{А.} Пусть $f(M)$ интегрируема на поверхности $S=S_1\cup S_2$, где $S_1$ и $S_2$ --- простые гладкие поверхности без общих внутренних точек. Тогда
+\begin{enumerate}
+\item $f(M)$ интегрируема на $S_1$ и $S_2$.
+\item $\displaystyle\iint_S f(M)\dd S=\iint_{S_1}f(M)\dd S+\iint_{S_2}f(M)\dd S$.
+\end{enumerate}
+% Страница 2
+\textbf{Б.} Пусть $f(M)$ интегрируема на поверхностях $S_1$ и $S_2$, где $S_1$, $S_2$ --- простые гладкие поверхности без общих внутренних точек, $S=S_1\cup S_2$. Тогда
+\begin{enumerate}
+\item $f(M)$ интегрируема на $S$.
+\item $\displaystyle\iint_{S_1}f(M)\dd S+\iint_{S_2}f(M)\dd S=\iint_S f(M)\dd S$.
+\end{enumerate}
+\noindent $3^\circ$ Для поверхностных интегралов также справедливы свойства интегралов, выраженные в неравенствах, неравенство Коши~--- Буняковского и др.
+
+\setcounter{subsection}{1}
+\subsection{Вычисление поверхностного интеграла первого рода}
+\begin{theorem}
+Пусть
+\begin{enumerate}
+\item $S\subset\R^3$ --- простая гладкая поверхность без особых точек с векторным представлением
+\[
+ \vec r=\vec r(u,v)=\{x(u,v),y(u,v),z(u,v)\},\qquad (u,v)\in\overline G,
+\]
+где $\vec r$ взаимно однозначно и взаимно непрерывно на $\overline G$.
+\item $f(M)$, или $f(x,y,z)$, непрерывна на $S$.
+\end{enumerate}
+Тогда
+\begin{enumerate}
+\item $f(M)$ интегрируема на $S$.
+\item Справедливо равенство
+\begin{equation}\tag{*}\label{surf}
+\keyformula{\begin{aligned}
+ \iint_S f(M)\dd S&=\iint_S f(x,y,z)\dd S\\
+ &=\iint_G f(x(u,v),y(u,v),z(u,v))|[\vec r'_u,\vec r'_v]|\dd u\dd v.
+\end{aligned}}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}\leavevmode
+\par\noindent\textcolor{ink}{\textbf{1.}}\enspace Пусть на $G$ задано разбиение $\tau_G=\{G_i\}_{i=1}^n$ и соответственно на $S$ получили разбиение $\tau_S=\{S_i\}_{i=1}^n$. Из $\lambda(\tau_G)\to0$ следует $\lambda(\tau_S)\to0$, верно и обратное
+\[
+ \lambda(\tau_G)=\max_{1\le i\le n}\operatorname{diam}G_i\to0
+ \quad\Longleftrightarrow\quad
+ \lambda(\tau_S)=\max_{1\le i\le n}\operatorname{diam}S_i\to0.
+\]
+\par\noindent\textcolor{ink}{\textbf{2.}}\enspace Выберем точки $M_i\in S_i$ и составим интегральную сумму
+\[
+ \sum_{i=1}^n f(M_i)\mu(S_i).
+\]
+\par\noindent\textcolor{ink}{\textbf{3.}}\enspace С другой стороны, в силу непрерывности функции $f(M)$ и $\vec r(u,v)$, $\vec r'_u$, $\vec r'_v$ на $G$ существует
+\[
+ \iint_G f(\vec r(u,v))|[\vec r'_u,\vec r'_v]|\dd u\dd v.
+\]
+\newpage\noindent\textcolor{ink}{\textbf{4.}}\enspace Рассмотрим разность
+\[
+ A=\left|\sum_{i=1}^n f(\vec r(u_i,v_i))\mu(S_i)-\iint_G f(\vec r(u,v))|[\vec r'_u,\vec r'_v]|\dd u\dd v\right|,
+\]
+где $f(M_i)=f(\vec r(u_i,v_i))$. Тогда
+\begin{align*}
+ A&=\Biggl|\sum_{i=1}^n f(\vec r(u_i,v_i))\iint_G |[\vec r'_v,\vec r'_u]|\dd u\dd v\\
+ &\qquad-\sum_{i=1}^n\iint_{G_i}f(\vec r(u,v))|[\vec r'_u,\vec r'_v]|\dd u\dd v\Biggr|.\quad\text{\editor{1}}
+\end{align*}
+% Страница 3
+\begin{align*}
+ A&=\left|\sum_{i=1}^n\iint_{G_i}[f(\vec r(u_i,v_i))-f(\vec r(u,v))]|[\vec r'_u,\vec r'_v]|\dd u\dd v\right|\\
+ &\le\sum_{i=1}^n\iint_{G_i}|f(\vec r(u_i,v_i))-f(\vec r(u,v))|\,|[\vec r'_u,\vec r'_v]|\dd u\dd v.
+\end{align*}
+\par\noindent\textcolor{ink}{\textbf{5.}}\enspace Функция $f(\vec r(u,v))$ непрерывна на $G$, значит, по теореме Кантора равномерно непрерывна на $\overline G$, то есть
+\begin{gather*}
+ \forall\varepsilon>0\ \exists\delta=\delta(\varepsilon)>0\colon
+ \forall (u,v),(u_i,v_i)\in G_i,\\
+ \rho((u,v),(u_i,v_i))<\delta\quad\Longrightarrow\quad
+ |f(\vec r(u_i,v_i))-f(\vec r(u,v))|<\frac{\varepsilon}{\mu(S)}.
+\end{gather*}
+\par\noindent\textcolor{ink}{\textbf{6.}}\enspace \(\displaystyle\begin{aligned}[t]
+ A&\le\sum_{i=1}^n\iint_{G_i}\frac{\varepsilon}{\mu(S)}|[\vec r'_u,\vec r'_v]|\dd u\dd v
+ =\frac{\varepsilon}{\mu(S)}\underbrace{\sum_{i=1}^n\iint_{G_i}|[\vec r'_u,\vec r'_v]|\dd u\dd v}_{\mu(S)}\\
+ &=\frac{\varepsilon}{\mu(S)}\cdot\mu(S)=\varepsilon.
+\end{aligned}\)
+\par\medskip\noindent\textcolor{ink}{\textbf{7.}}\enspace Фиксируем $\varepsilon>0$ и выберем $\delta=\delta(\varepsilon)>0$ так, что $\lambda(\tau_G)<\delta$, то есть $\rho((u,v),(u_i,v_i))<\delta$ и
+\[
+ A=\left|\sum_{i=1}^n f(M_i)\mu(S_i)-\iint_G f(M)|[\vec r'_u,\vec r'_v]|\dd u\dd v\right|<\varepsilon,
+\]
+то есть
+\[
+ \lim_{\lambda(\tau_G)\to0}\sigma(f,\tau_G;\{M_i\}_{i=1}^n)
+ =\iint_G f(M)|[\vec r'_u,\vec r'_v]|\dd u\dd v=I.
+\]
+Следовательно, $f(M)$ интегрируема на $S$ и выполнено \eqref{surf}.
+\end{proof}
+\begin{remark}
+$1^\circ$ Известно, что $|[\vec r'_u,\vec r'_v]|=\sqrt{EG-F^2}$, где $E=(\vec r'_u)^2$, $G=(\vec r'_v)^2$ и $F=(\vec r'_u,\vec r'_v)$. Тогда
+\[
+ \iint_S f(M)\dd S=\iint_G f(M)\sqrt{EG-F^2}\dd u\dd v.
+\]
+\ednote{1}{В первой сумме пункта 4 надлежит интегрировать по $G_i$, так как $\mu(S_i)$ — площадь отдельного участка. В следующей строке лекции уже стоит $G_i$.}
+\newpage
+\mathspacing{5pt}\setlength{\jot}{2pt}\noindent $2^\circ$ Пусть $S=\{(x,y,z)\in\R^3\colon (x,y)\in\overline G,\ z=z(x,y)\}$. Тогда
+\begin{align*}
+ \vec r(u,v)&=\vec r(x,y)=\{x,y,z(x,y)\},\\
+ \vec r'_u&=\vec r'_x=\{1,0,z'_x\},\qquad \vec r'_v=\vec r'_y=\{0,1,z'_y\},\\
+ [\vec r'_u,\vec r'_v]&=[\vec r'_x,\vec r'_y]=\{-z'_x,-z'_y,1\},\\
+ |[\vec r'_u,\vec r'_v]|&=|[\vec r'_x,\vec r'_y]|=\sqrt{1+(z'_x)^2+(z'_y)^2}.
+\end{align*}
+А формула \eqref{surf} принимает вид
+\[
+ \keyformula{\iint_S f(M)\dd S=\iint_G f(x,y,z(x,y))\sqrt{1+(z'_x)^2+(z'_y)^2}\dd x\dd y}.
+\]
+\end{remark}
+
+% Страница 4
+\noindent $3^\circ$ Были введены следующие обозначения \([\vec r'_u,\vec r'_v]=\vec n(M)=\{A,B,C\}\). Тогда
+\[
+ \iint_S f(M)\dd S=\iint_G f(\vec r(u,v))\sqrt{A^2+B^2+C^2}\dd u\dd v.
+\]
+\par\noindent\textcolor{accent}{\textbf{Пример.}}\enspace
+Найти $\displaystyle\iint_S f(M)\dd S$, если $f(M)=x^2+y^2$, $S\colon x^2+y^2+z^2=9$.
+
+\noindent\begin{minipage}{.38\linewidth}
+\centering
+\begin{tikzpicture}[scale=.72,>=Stealth]
+\draw[->] (0,0)--(3,0) node[below]{$y$};
+\draw[->] (0,0)--(0,3.05) node[left]{$z$};
+\draw[->] (0,0)--(-2.2,-2.2) node[below]{$x$};
+\path[pattern=north east lines,pattern color=ink!55] (0,0) ellipse (1.7 and .61);
+\draw (0,0) ellipse (1.7 and 2.05);
+\draw[dashed] (-1.7,0) arc(180:0:1.7 and .61);
+\draw (-1.7,0) arc(180:360:1.7 and .61);
+\node at (-.73,.19){$G$};
+\node[below right] at (1.7,0){$3$};
+\node[below] at (-.56,-.56){$3$};
+\draw[->] (2,2.7) node[right]{$S$} to[bend right] (1,1.66);
+\fill (1.36,1.23) circle(1.5pt) node[left]{$M$};
+\draw[accent,->,thick] (1.36,1.23)--(2.28,2.06) node[right]{$\vec n$};
+\draw[thin] (1.49,1.347)--(1.607,1.217)--(1.477,1.10);
+\end{tikzpicture}
+\captionof{figure}{Сфера радиуса $3$}
+\end{minipage}\hfill
+\begin{minipage}{.60\linewidth}
+\par\noindent\textcolor{ink}{\textbf{1.}}\enspace Введём параметры $u=\varphi$, $v=\theta$.
+\[
+ \begin{cases}
+ x=3\cos\varphi\cos\theta,\\
+ y=3\sin\varphi\cos\theta,\\
+ z=3\sin\theta,
+ \end{cases}
+ \quad\begin{aligned}
+ 0&\le\varphi\le2\pi,\\
+ -\frac{\pi}{2}&\le\theta\le\frac{\pi}{2}.
+ \end{aligned}
+\]
+\end{minipage}
+\begin{align*}
+ \vec r&=\vec r(\varphi,\theta)=\{3\cos\varphi\cos\theta,3\sin\varphi\cos\theta,3\sin\theta\},\\
+ \vec r'_u&=\vec r'_\varphi=\{-3\sin\varphi\cos\theta,3\cos\varphi\cos\theta,0\},\\
+ \vec r'_v&=\vec r'_\theta=\{-3\cos\varphi\sin\theta,-3\sin\varphi\sin\theta,3\cos\theta\},\\
+ \vec n&=[\vec r'_u,\vec r'_v]=[\vec r'_\varphi,\vec r'_\theta]\\
+ &=\begin{vmatrix}
+ \vec i&\vec j&\vec k\\
+ -3\sin\varphi\cos\theta&3\cos\varphi\cos\theta&0\\
+ -3\cos\varphi\sin\theta&-3\sin\varphi\sin\theta&3\cos\theta
+ \end{vmatrix}\\
+ &=\{9\cos\varphi\cos^2\theta,9\sin\varphi\cos^2\theta,9\sin\theta\cos\theta\},\\
+ |\vec n|&=|[\vec r'_\varphi,\vec r'_\theta]|
+ =9|\cos\theta|\sqrt{\underbrace{\underbrace{(\cos^2\varphi+\sin^2\varphi)}_{=1}\cos^2\theta+\sin^2\theta}_{=1}}
+ =9|\cos\theta|.
+\\[3pt]
+ I&=\iint_S(x^2+y^2)\dd S=\iint_G(x^2+y^2)|\vec n|\dd x\dd y\,\text{\editor{2}}=\int_0^{2\pi}\dd\varphi\int_{-\pi/2}^{\pi/2}9\cos^2\theta\cdot9\cos\theta\dd\theta\\
+ &=2\pi\cdot81\int_{-\pi/2}^{\pi/2}(1-\sin^2\theta)\dd\sin\theta=216\pi.
+\end{align*}
+\ednote{2}{В интеграле по $G$ вместо $dx\,dy$ следует читать $d\varphi\,d\theta$.}
+\end{document}

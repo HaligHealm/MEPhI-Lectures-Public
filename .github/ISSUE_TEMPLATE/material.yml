@@ -1,0 +1,17 @@
+name: Предложить материал
+description: Расскажите, какой конспект, рисунок или исходник вы можете добавить.
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Предмет, семестр и тема
+      placeholder: Оптика, 3-й семестр, интерференция света
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Что у вас есть и кто автор?
+      description: Укажите формат и известно ли разрешение на публикацию. Пока достаточно описания. Не прикладывайте чужие файлы, личные данные или документы.
+    validations:
+      required: true

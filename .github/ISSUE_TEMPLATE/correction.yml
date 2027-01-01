@@ -1,0 +1,18 @@
+name: Ошибка или опечатка
+description: Сообщите, где заметили ошибку в тексте, формуле, рисунке или ссылке.
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Где ошибка?
+      description: Укажите название, номер и страницу или вставьте ссылку.
+      placeholder: Матанализ, экзамен, билет 23, страница 2
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что стоит проверить?
+      description: Опишите проблему. Если знаете исправление или страницу рукописи, добавьте их. Не публикуйте личные данные.
+    validations:
+      required: true

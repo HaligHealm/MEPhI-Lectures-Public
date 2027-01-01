@@ -1,0 +1,301 @@
+% !TeX program = xelatex
+% Лекция 16, с. 3–5. Лекция 17, с. 1–2, 5. Лекция 18, с. 2.
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 28. Потенциальное векторное поле. Критерий потенциальности}}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\rot}{rot}
+\newcommand{\va}{\vec A}
+\newcommand{\mixed}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\lineint}[1]{\int_{#1}\va(M)\dd\vec l}
+\newcommand{\numstep}[1]{\textcolor{accent}{\boxed{\mathstrut #1}}}
+\newcommand{\noteid}[1]{\textsuperscript{\textcolor{accent}{$\dagger$#1}}}
+\newtheorem*{claim}{Утверждение}
+\newtheorem*{notelecture}{Замечание}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 28}{Потенциальное векторное поле. Критерий потенциальности}
+{\small\tableofcontents}
+\smallskip
+
+% Лекция 16, с. 3
+\begin{notelecture}
+\begin{enumerate}[label=\textcolor{accent}{\arabic*$^\circ$}]
+\item Введём оператор $\displaystyle\nabla=\left\{\pd{}x,\pd{}y,\pd{}z\right\}$ — оператор «набла».
+Тогда $\grad U(M)=\nabla U(M)$.
+\item $\grad U(M)=\vec F(M)$ — векторное поле. $U(M)$ называется \emph{потенциалом} векторного поля $\vec F(M)$.
+\end{enumerate}
+\end{notelecture}
+\noindent\textbf{Пример.} Пусть
+\[
+ U(M)=\frac{k}{r},\qquad k=\mathrm{const},\qquad
+ \vec r=\{x,y,z\},\qquad r=|\vec r|=\sqrt{x^2+y^2+z^2}.
+\]
+\begin{align*}
+ \grad U(M)&=\nabla\frac{k}{r}=k\nabla\frac1r
+ =k(-1\cdot r^{-2})\nabla r=-\frac{k}{r^2}\cdot\frac{\vec r}r=-\frac{k\vec r}{r^3},\\
+ \pd rx&=\pd{}x\sqrt{x^2+y^2+z^2}=\frac{x}{\sqrt{x^2+y^2+z^2}}.
+\end{align*}
+
+% Лекция 16, с. 4
+\setcounter{section}{1}
+\section{Векторные поля}
+\subsection{Основные определения}
+\begin{stripe}
+\begin{definition}
+Пусть $\Omega$ — область в $\R^3$.
+
+\emph{Векторным полем} $\vec A(M)$, определённым на $\Omega$, назовём любую векторную функцию \[
+ \vec A=\{P(M),Q,R\}\quad\text{на }\Omega.
+\]
+\end{definition}
+\end{stripe}
+\begin{definition}
+Векторное поле $\va(M)$ называется \emph{непрерывным} (дифференцируемым, непрерывно дифференцируемым) в точке $M_0\in\Omega$ (на области $D\subset\Omega$), если вектор-функция $\va(M)$ обладает этим свойством на $\Omega$.
+
+Векторное поле $\va(M)$ называется \emph{потенциальным} на $\Omega$, если существует скалярное поле $U(M)$ такое, что
+\[
+ \keyformula{\va(M)=\grad U(M).}
+\]
+\end{definition}
+\begin{definition}
+Область $\Omega\subset\R^3$ называется \emph{поверхностно односвязной областью}, если для любого замкнутого контура $\Gamma$, целиком содержащегося в $\Omega$, существует ориентированная поверхность, границей которой является контур $\Gamma$, а сама поверхность целиком содержится в области $\Omega$.
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[scale=.84,draw=ink,thick,>=Stealth,font=\small]
+ \draw[fill=accent!5] (-1.6,0)--(-1.6,-2) arc (180:360:1.6 and .5)--(1.6,0);
+ \draw[dashed] (-1.6,-2) arc (180:0:1.6 and .5);
+ \draw[dashed] (-.46,0)--(-.46,-2) (.46,0)--(.46,-2) (0,-2) ellipse (.46 and .16);
+ \draw[fill=accent!12,even odd rule] (0,0) ellipse (1.6 and .5) (0,0) ellipse (.46 and .16);
+ \draw[accent,->] (1,0) arc (0:315:1 and .33);
+ \draw[accent] (1,0) arc (0:-45:1 and .33);
+ \draw[accent,thin] (1,0)--(1.95,.28) node[right] {$\Gamma$};
+ \draw[accent,dashed] (0,-1.23) ellipse (.46 and .16);
+ \draw[accent,->] (-.46,-1.23) arc (180:349:.46 and .16) node[right] {$\Gamma$};
+ \node[align=center] at (0,-3.15) {Цилиндрический слой не является\\поверхностно односвязной областью};
+ \begin{scope}[xshift=8.6cm,yshift=-1cm]
+ \draw[fill=accent!4] (0,0) circle (1.5);
+ \draw[dashed] (-1.5,0) arc (180:0:1.5 and .16);
+ \draw[fill=accent!18] (-1.3,.75) arc (150:30:1.5) arc (0:-180:1.3 and .35);
+ \draw[thin,accent!65] (-.83,.48) to[bend left=12] (-.53,1.4) (0,.4)--(0,1.5)
+ (.83,.48) to[bend right=12] (.53,1.4) (-.99,1.13) to[bend right=17] (.99,1.13);
+ \draw[accent,->] (-1.3,.75) arc (180:310:1.3 and .35);
+ \draw[accent,thin] (1.13,.575)--(1.86,.42) node[right] {$\Gamma$};
+ \draw[accent,->] (.76,1.03)--(1.48,1.97) node[right] {$S^+$};
+ \node at (1.52,-.82) {$\Omega$};
+ \node[align=center] at (0,-2.15) {Поверхностно односвязная область\\(часть сферы)};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\subsection{Условие потенциальности векторного поля}
+\begin{stripe}
+\begin{theorem}
+Пусть
+\begin{enumerate}
+\item $\Omega$ — поверхностно односвязная область, $\Omega\subset\R^3$,
+\item $\va(M)$ — непрерывно дифференцируемое векторное поле на $\Omega$.
+\end{enumerate}
+Тогда равносильны следующие утверждения.
+\begin{enumerate}[label=\ensuremath{\numstep{\arabic*}},leftmargin=2.2em,itemsep=6pt]
+\item $\displaystyle\oint_\Gamma\va(M)\dd\vec l=0$, где $\Gamma$ — замкнутый контур, $\Gamma\subset\Omega$.
+\item $\displaystyle\lineint{\overset{\frown}{AB}}$ не зависит от пути интегрирования $\overset{\frown}{AB}\subset\Omega$ при фиксированных $A,B\in\Omega$.
+\item $\va(M)$ потенциально на $\Omega$, т.\,е. существует скалярное поле $U(M)$ такое, что $\va(M)=\nabla U(M)$.
+\item $\rot\va(M)=\vec 0$ на $\Omega$.
+\end{enumerate}
+\end{theorem}
+\end{stripe}
+
+% Лекция 16, с. 5
+\noindent\textit{Доказательство.}\quad
+$\numstep1\to\numstep2\to\numstep3\to\numstep4\to\numstep1$.
+
+\medskip
+\noindent\begin{minipage}{.73\linewidth}
+$\numstep1\to\numstep2$.\quad Пусть $\displaystyle\oint_\Gamma\va(M)\dd\vec l=0$. Рассмотрим
+\begin{align*}
+ \oint_{AnBmA}\va(M)\dd\vec l
+ &=\lineint{AnB}+\lineint{BmA}\\
+ &=\lineint{AnB}-\lineint{AmB}=0,
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}{.26\linewidth}
+\centering
+\begin{tikzpicture}[thick,>=Stealth,draw=ink]
+ \draw[accent,->] (0,0) node[below] {$A$} .. controls (.04,.82) and (.2,1.24) .. (.53,1.57) node[left] {$m$};
+ \draw[accent] (.53,1.57) .. controls (.96,2) and (1.39,2.1) .. (2,2);
+ \draw[accent,->] (0,0) .. controls (.83,.02) and (1.26,.15) .. (1.62,.59) node[right] {$n$};
+ \draw[accent] (1.62,.59) .. controls (1.93,.98) and (2.03,1.58) .. (2,2);
+ \draw (2,2) node[above] {$B$}--(3,2) node[right] {$M$};
+ \foreach \p in {(0,0),(2,2),(3,2)} \fill[ink] \p circle (1.5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\noindent т.\,е. $\displaystyle\lineint{AnB}=\lineint{AmB}$.\hfill$\square$
+
+\medskip
+\noindent$\numstep2\to\numstep3$.\quad Пусть $A,B,M\in\Omega$, $B(x,y,z)$, $M(x+\Delta x,y,z)$. Положим
+\[
+ U(M)=\lineint{\overset{\frown}{AM}},\qquad
+ \va(M)=\left.\{P,Q,R\}\right|_M.
+\]
+Тогда
+\[
+ U(M)-U(B)=\lineint{ABM}-\lineint{\overset{\frown}{AB}}
+ =\lineint{\overline{BM}}.
+\]
+На отрезке $BM$ положим $x=t$, $y$ и $z$ постоянны, $t$ изменяется от $x$ до $x+\Delta x$.
+По теореме о среднем
+\[
+ \lineint{\overline{BM}}=\int_x^{x+\Delta x}P(t,y,z)\dd t
+ =P(x+\Delta x\,\theta,y,z)\,\Delta x,\qquad \theta\in(0,1).
+\]
+Следовательно, существует предел
+\[
+ \lim_{\Delta x\to0}\frac{\Delta U}{\Delta x}
+ =\left.\pd U x\right|_B=P(x,y,z).
+\]
+Аналогично получаем $\displaystyle\left.\pd U y\right|_B=Q$, $\displaystyle\left.\pd U z\right|_B=R$.
+Таким образом, существует скалярное поле $U(M)$ такое, что $\va(M)=\grad U(M)$.\hfill$\square$
+
+\newpage
+\mathspacing{6pt}
+\noindent$\numstep3\to\numstep4$.\quad Рассмотрим\noteid{1}
+\begin{align*}
+ \rot\va(M)&=\rot\nabla U(M)=
+ \begin{vmatrix}
+ \vec i&\vec j&\vec k\\
+ \pd{}{x}&\pd{}{y}&\pd{}{z}\\
+ \pd U x&\pd U y&\pd U z
+ \end{vmatrix}\\
+ &=\left\{\mixed U y z-\mixed U z y,\,
+ \mixed U z x-\mixed U x z,\,
+ \mixed U x y-\mixed U y x\right\}=\vec 0
+\end{align*}
+по теореме о смешанных производных.\hfill$\square$
+
+\medskip
+\noindent$\numstep4\to\numstep1$.\quad Пусть $\rot\va(M)=\vec 0$. По теореме Стокса
+\[
+ \oint_\Gamma\va(M)\dd\vec l
+ =\iint_S\bigl(\rot\va(M),\normal\bigr)\dd S=0.\qquad\square
+\]
+\begin{notelecture}
+При выполнении условий теоремы получаем необходимые и достаточные условия потенциальности векторного поля.
+\end{notelecture}
+
+% Лекция 17, с. 1
+\begin{stripe}
+\begin{claim}
+Пусть векторное поле $\va(M)$ потенциально. Тогда его потенциал определяется однозначно с точностью до постоянной.
+\end{claim}
+\end{stripe}
+\begin{proof}
+Пусть векторное поле $\va(M)$ потенциально на $\Omega$ и
+\[
+ \va(M)=\grad U_1(M),\qquad \va(M)=\grad U_2(M),
+\]
+где $U_1(M)$ и $U_2(M)$ — скалярные поля. Тогда
+\[
+ \grad U_1(M)-\grad U_2(M)=\vec 0,
+\]
+\[
+ \left.\begin{aligned}
+ \pd{(U_1(M)-U_2(M))}x&=0,\\
+ \pd{(U_1-U_2)}y&=0,\\
+ \pd{(U_1-U_2)}z&=0
+ \end{aligned}\right\}
+ \quad\Longleftrightarrow\quad U_1(M)-U_2(M)=C,\qquad C=\mathrm{const}.\qedhere
+\]
+\end{proof}
+\stephead{Пример 1}{Упражнение}
+Доказать, что векторное поле
+\[
+ \va=C\,\frac{\vec r}{r^3},\qquad \vec r=\{x,y,z\},\qquad r=|\vec r|,\qquad C=\mathrm{const},
+\]
+потенциально. Найти потенциал.
+
+\stephead{Пример 2}{Проверка потенциальности векторного поля}
+Проверить потенциальность векторного поля
+\[
+ \va=\left\{
+ \underbrace{e^{-z}-y^2z}_{\pd U x},\,
+ \underbrace{-2xyz}_{\pd U y},\,
+ \underbrace{4z^3-xy^2-xe^{-z}}_{\pd U z}
+ \right\}.
+\]
+Найти потенциал.
+\begin{align*}
+ \rot\va&=\begin{vmatrix}
+ \vec i&\vec j&\vec k\\
+ \pd{}x&\pd{}y&\pd{}z\\
+ e^{-z}-y^2z&-2xyz&4z^3-xy^2-xe^{-z}
+ \end{vmatrix}\\
+ &=\vec i\bigl(-2xy-(-2xy)\bigr)-\vec j\bigl(-y^2-e^{-z}-(-e^{-z}-y^2)\bigr)
+ +\vec k\bigl(-2yz-(-2yz)\bigr)=\vec 0.
+\end{align*}
+Следовательно, векторное поле $\va(M)$ потенциально.
+
+\mathspacing{8pt}
+\noindent Найдём потенциал.
+\stephead{1-й метод}{}
+\begin{align*}
+ U&=\int_{x_0}^x P(t,y,z)\dd t+\int_{y_0}^y Q(x_0,t,z)\dd t
+ +\int_{z_0}^z R(x_0,y_0,t)\dd t\\
+ &=\int_{x_0}^x(e^{-z}-y^2z)\dd t+\int_{y_0}^y(-2\cdot 0\cdot t z)\dd t
+ +\int_{z_0}^z(4t^3-0\cdot 0^2-0\cdot e^{-t})\dd t\\
+ &=xe^{-z}-xy^2z+z^4+C.\text{\noteid{2}}
+\end{align*}
+
+% Лекция 17, с. 2
+\stephead{2-й метод}{}
+\begin{align*}
+ \pd U x&=P,\qquad U=\int(e^{-z}-y^2z)\dd x=xe^{-z}-xy^2z+\varphi(y,z),\\
+ \pd U y&=Q=-2xyz\quad\Longrightarrow\quad
+ \pd U y=-2xyz+\varphi'_y,\\
+ &\hspace{42mm}\varphi'_y=0,\qquad\varphi(y,z)=\varphi(z),\\
+ \pd U z&=R=4z^3-xy^2-xe^{-z}\quad\Longrightarrow\quad
+ \pd U z=xe^{-z}(-1)-xy^2+\varphi'_z,\\
+ \varphi'_z&=4z^3,\qquad \varphi=\int 4z^3\dd z=z^4+C.
+\end{align*}
+\[
+ \text{Ответ.}\qquad \keyformula{U=xe^{-z}-xy^2z+z^4+C.}
+\]
+
+% Лекция 17, с. 5
+\setcounter{subsection}{4}
+\setcounter{definition}{8}
+\subsection{Потенциальные и соленоидальные векторные поля}
+\begin{stripe}
+\begin{definition}
+Векторное поле $\va(M)$ на $\Omega$, $\Omega\subset\R^3$, называется \emph{потенциальным}, если существует скалярное поле $U(M)$ такое, что $\va(M)=\grad U(M)$.
+\end{definition}
+\end{stripe}
+Ранее было доказано необходимое и достаточное условие потенциальности. При выполнении условий теоремы~1
+\[
+ \keyformula{\va(M)\text{ потенциально на }\Omega
+ \quad\Longleftrightarrow\quad\rot\va=\vec 0\text{ на }\Omega.}
+\]
+
+% Лекция 18, с. 2
+Векторное поле $\va(M)$ потенциально, если существует $U(M)$ такое, что
+\[
+ \va=\grad U\quad\Longleftrightarrow\quad\rot\va=\vec 0,\qquad
+ [\nabla,\nabla U]=\vec 0.
+\]
+$U$ — потенциал поля $\va$.
+\begin{notelecture}
+\begin{enumerate}[label=\textcolor{accent}{\arabic*$^\circ$}]
+\item Можно доказать, что любое векторное поле представимо в виде
+$\va=\va_1+\va_2$, где $\va_1$ — потенциальное, $\va_2$ — соленоидальное.
+\item Для градиента получены равенства
+$\diver\grad U=\Delta U$, $\rot\grad U=\vec 0$.
+\end{enumerate}
+\end{notelecture}
+
+\begin{explain}
+\noteid{1} В определителе на с.~5 лекции~16 верхняя строка не видна. Векторы $\vec i,\vec j,\vec k$ восстановлены по записи ротора в примере~2 на с.~1 лекции~17.
+
+\noteid{2} На с.~1 лекции~17 при подстановке в $Q$ и $R$ взяты $x_0=y_0=0$. При таком выборе сумма интегралов равна $xe^{-z}-xy^2z+z^4-z_0^4$. Постоянная $-z_0^4$ входит в произвольную постоянную $C$.
+\end{explain}
+\end{document}

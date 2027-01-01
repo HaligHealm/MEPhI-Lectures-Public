@@ -1,0 +1,161 @@
+% !TeX program = xelatex
+% Лекция 19, с. 4–5 (§ 2, п. 2.1). Лекция 20, с. 1–2 (п. 2.3 до начала п. 2.4).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 33. Несобственные интегралы, зависящие от параметра. Признак Вейерштрасса}}
+\newcommand{\noteid}[1]{\textsuperscript{\textcolor{accent}{$\dagger$#1}}}
+\newcommand{\ednote}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.2\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{$\dagger$#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}\par}
+\begin{document}
+\lectureinfo{Математический анализ}{Билет 33}{Несобственные интегралы, зависящие от параметра. Признак Вейерштрасса}
+\mathspacing{5pt}
+
+% Лекция 19, с. 4 (конец страницы)
+\begingroup
+\setlength{\parskip}{1pt}
+\setlist[enumerate]{topsep=1pt,itemsep=1pt}
+\setcounter{section}{1}
+\section{Несобственный интеграл, зависящий от параметра}
+\subsection{Определения. Равномерная сходимость интеграла}
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Пусть
+\begin{enumerate}
+\item функция $f(x,y)$ определена на множестве
+$\Pi=\{(x,y)\in\R^2\mid a\le x<+\infty,\ c\le y\le d\}$,
+% Лекция 19, с. 5
+где $a\in\R$, $-\infty\le c<d\le+\infty$;
+\item для каждого $y\in[c,d]$ сходится интеграл
+\[
+ J(y)=\int_a^{+\infty} f(x,y)\dd x<+\infty. \tag{1}
+\]
+\end{enumerate}
+Тогда $J(y)$ называют \emph{несобственным интегралом первого рода} по параметру $y\in[c,d]$.
+\end{definition}
+\end{stripe}
+
+\noindent\textbf{\color{accent}Замечание.} Аналогично определяются интегралы
+\[
+ J_1(y)=\int_{-\infty}^{a} f(x,y)\dd x,\qquad
+ J_2(y)=\int_{-\infty}^{+\infty} f(x,y)\dd x.
+\]
+Замена $x\mapsto -x$ сводит $J_1$ к интегралу вида~(1), а $J_2=J_1+J$.
+
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Пусть
+\begin{enumerate}
+\item функция $f(x,y)$ определена на множестве
+$\Pi=\{(x,y)\in\R^2\mid a\le x<b,\ c\le y\le d\}$,
+где $a,b\in\R$, $-\infty\le c<d\le+\infty$;
+\item для каждого $y\in[c,d]$ сходится интеграл с особой точкой $b$
+\[
+ \widetilde J(y)=\int_a^{\tikz[baseline=(b.base)]\node[draw,circle,inner sep=.65pt](b){$\scriptstyle b$};} f(x,y)\dd x<+\infty. \tag{2}
+\]
+\end{enumerate}
+Тогда $\widetilde J(y)$ называют \emph{несобственным интегралом второго рода} по параметру $y\in[c,d]$.
+\end{definition}
+\end{stripe}
+
+\noindent\textbf{\color{accent}Замечание.} Будем рассматривать и доказывать теоремы для несобственных интегралов первого рода. Для интегралов второго рода рассуждения аналогичны.
+
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Несобственный интеграл $J(y)=\int_a^{+\infty}f(x,y)\dd x$ называется \emph{равномерно сходящимся} на $Y\subseteq[c,d]$, если
+\[
+ \forall\varepsilon>0\quad\exists A=A(\varepsilon)>a\quad
+ \forall R'>A\quad\forall y\in Y\quad
+ \left|\int_{R'}^{+\infty}f(x,y)\dd x\right|<\varepsilon,
+\]
+что означает $\displaystyle\lim_{R'\to+\infty}\sup_{y\in Y}
+ \left|\int_{R'}^{+\infty}f(x,y)\dd x\right|=0$.
+\end{definition}
+\end{stripe}
+
+\begin{stripe}
+\mathspacing{4pt}
+\begin{definition}
+Несобственный интеграл $J(y)=\int_a^{\tikz[baseline=(b.base)]\node[draw,circle,inner sep=.65pt](b){$\scriptstyle b$};}f(x,y)\dd x$ называется \emph{равномерно сходящимся} на $Y\subseteq[c,d]$, если\noteid{1}
+\[
+ \forall\varepsilon>0\quad\exists\delta=\delta(\varepsilon)>0\quad
+ \forall\gamma\in(0,\delta)\quad\forall y\in Y\quad
+ \left|\int_{b-\gamma}^{b}f(x,y)\dd x\right|<\varepsilon,
+\]
+то есть $\displaystyle\lim_{\gamma\to0+}\sup_{y\in Y}
+ \left|\int_{b-\gamma}^{b}f(x,y)\dd x\right|=0$.
+\end{definition}
+\end{stripe}
+\ednote{1}{В определении~4 рядом с $0<\gamma<\delta$ осталось условие $R'>A$ из определения~3. Оно опущено, поскольку нижний предел здесь равен $b-\gamma$.}
+
+\endgroup
+\newpage
+% Лекция 20, с. 1 (после критерия Коши, п. 2.2)
+\setcounter{subsection}{2}
+\setcounter{theorem}{1}
+\setlength{\parskip}{1pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt}
+\mathspacing{4pt}
+\subsection{Признак Вейерштрасса равномерной сходимости}
+\begin{theorem}
+Пусть
+\begin{enumerate}
+\item $f(x,y)$ непрерывна на $\Pi=\{(x,y)\in\R^2\mid a\le x<+\infty,\ c\le y\le d\}$;
+\item $f(x,y)$ интегрируема по $x$ на $[a,A]$ при любом $A>a$ для каждого $y\in[c,d]$;
+\item существует $g(x)$ такая, что $|f(x,y)|\le g(x)$ при всех $x\in[a,+\infty)$ и $y\in[c,d]$;
+\item интеграл $\displaystyle\int_a^{+\infty}g(x)\dd x$ сходится.
+\end{enumerate}
+Тогда интеграл $\displaystyle J(y)=\int_a^{+\infty}f(x,y)\dd x$ сходится равномерно на $[c,d]$.
+\end{theorem}
+
+% Лекция 20, с. 2
+\begin{proof}
+\begin{enumerate}
+\item Интеграл $\int_a^{+\infty}g(x)\dd x$ сходится. По критерию Коши
+\[
+ \forall\varepsilon>0\quad\exists A=A(\varepsilon)>a\quad
+ \forall R',R''>A\qquad\left|\int_{R'}^{R''}g(x)\dd x\right|<\varepsilon.
+\]
+\item Зафиксируем $\varepsilon>0$ и найдём такое $A=A(\varepsilon)$. При $A<R'\le R''$ для любого $y\in[c,d]$ имеем\noteid{2}
+\[
+ \left|\int_{R'}^{R''}f(x,y)\dd x\right|
+ \le\int_{R'}^{R''}|f(x,y)|\dd x
+ \le\int_{R'}^{R''}|g(x)|\dd x
+ =\left|\int_{R'}^{R''}g(x)\dd x\right|<\varepsilon.
+\]
+\end{enumerate}
+Таким образом, выполнен критерий Коши, и интеграл сходится равномерно на $[c,d]$.
+\end{proof}
+\noindent\textbf{\color{accent}Замечание.} Фактически доказана и абсолютная сходимость.\noteid{3}
+
+\ednote{2}{В цепочке оценок пределы упорядочены. При $R''<R'$ достаточно поменять их местами, так как модуль интеграла при этом не меняется.}
+\ednote{3}{Отдельного определения в п.~2.1 нет. При фиксированном $y$ абсолютная сходимость $J(y)$ означает сходимость $\int_a^{+\infty}|f(x,y)|\dd x$. Для этого интеграла та же оценка даёт критерий Коши равномерно по $y$.}
+
+\par\medskip\noindent\textbf{\color{accent}Пример.} Докажем равномерную сходимость на $\R$ интеграла
+\[
+ J(\alpha)=\int_{-\infty}^{+\infty}\frac{\cos(\alpha x)}{1+x^2}\dd x.
+\]
+\begin{enumerate}
+\item Разобьём интеграл в точке $0$:
+\[
+ J(\alpha)=\lim_{A\to+\infty}\int_{-A}^{0}\frac{\cos(\alpha x)}{1+x^2}\dd x
+ +\lim_{B\to+\infty}\int_0^{B}\frac{\cos(\alpha x)}{1+x^2}\dd x.
+\]
+\item Зафиксируем $\alpha\in[c,d]\subset\R$. Тогда
+\[
+ \left|\frac{\cos(\alpha x)}{1+x^2}\right|\le\frac{1}{1+x^2}=g(x).
+\]
+\item Интеграл от мажоранты сходится:
+\[
+ \lim_{A\to+\infty}\int_{-A}^{0}\frac{\dd x}{1+x^2}
+ +\lim_{B\to+\infty}\int_0^B\frac{\dd x}{1+x^2}=\pi<+\infty.
+\]
+По признаку Вейерштрасса интеграл сходится равномерно на $[c,d]$.\noteid{4}
+\end{enumerate}
+\noindent\textbf{\color{accent}Замечание.} Для доказательства рассмотренных теорем на $[A,+\infty)$ требуется дополнительное исследование.
+\ednote{4}{В рукописи вывод сделан для $[c,d]$. В этом примере одна и та же мажоранта подходит для всех $\alpha\in\R$, поэтому на обеих полуосях границы хвостов можно выбрать сразу для всех $\alpha\in\R$.}
+\end{document}
