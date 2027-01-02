@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+% ОДУ. Лекция 5, с. 3–8 (после Риккати). Лекция 6, с. 1 (верх страницы).
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 14. Уравнения в полных дифференциалах. Интегрирующий множитель}}
+\begin{document}
+\lectureinfo{ОДУ и ряды}{Билет 14}{Уравнения в полных дифференциалах. Интегрирующий множитель}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\mathspacing{4pt}\setlength{\jot}{2pt}
+\smallskip
+% Лекция 5
+% PAGE 3
+\setcounter{section}{3}
+\section{Уравнения в полных дифференциалах}
+\begin{stripe}
+\begin{definition}
+Уравнение $M(x,y)\,dx+N(x,y)\,dy=0$ называют \emph{уравнением в полных
+дифференциалах}, если существует функция $U(x,y)$ такая, что
+% PAGE 4
+\[
+ dU(x,y)=M(x,y)\,dx+N(x,y)\,dy.
+\]
+\end{definition}
+\end{stripe}
+Вдоль решения $dU=0$, поэтому общий интеграл имеет вид $U(x,y)=C$.
+Чтобы распознать такое уравнение, достаточно сравнить две производные.
+
+\begin{theorem}
+Пусть в односвязной области $D$ непрерывны $M$, $N$, $\partial M/\partial y$
+и $\partial N/\partial x$. Для существования $U$ в $D$ необходимо и достаточно, чтобы
+\begin{equation}
+ \frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}
+ \quad\text{в }D.\tag{$\Delta$}\label{criterion}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\textbf{Необходимость.} Если $U$ существует, то $M=U_x$, $N=U_y$.
+Непрерывные смешанные производные равны, откуда
+\[
+ M_y=\frac{\partial^2 U}{\partial y\,\partial x}
+ =\frac{\partial^2 U}{\partial x\,\partial y}=N_x.
+\]
+
+\textbf{Достаточность.} Пусть выполнено \eqref{criterion}. Сначала восстановим $U$
+по $U_x=M$ в прямоугольнике внутри $D$. При интегрировании по $x$ постоянная
+может зависеть от $y$. Её находим из условия $U_y=N$:
+\begin{align*}
+ U&=\int M(x,y)\,dx+\varphi(y),\\
+ U_y&=\frac{\partial}{\partial y}\int M(x,y)\,dx+\varphi'(y)
+     =\int M_y\,dx+\varphi'(y)=N(x,y),\\
+ \varphi'(y)&=N-\int M_y\,dx,\qquad
+ \varphi(y)=\int N\,dy-\int\left(\int M_y\,dx\right)dy+C.
+\end{align*}
+Правая часть равенства для $\varphi'$ действительно не зависит от $x$,
+так как её производная по $x$ равна $N_x-M_y=0$.
+% PAGE 5
+Выберем фиксированные нижние пределы в прямоугольнике. Тогда с точностью до постоянной
+\[
+ U=\int M\,dx+\int N\,dy-\int\left(\int M_y\,dx\right)dy.
+\]
+Проверим обе производные, используя \eqref{criterion}:
+\begin{align*}
+ U_x&=M+\int N_x\,dy-\int\frac{\partial}{\partial x}
+       \left(\int M_y\,dx\right)dy=M+\int(N_x-M_y)\,dy=M,\\
+ U_y&=\int M_y\,dx+N-\int M_y\,dx=N.
+\end{align*}
+Так получаем $U$ локально.\textsuperscript{\textcolor{accent}{\dag1}}
+\end{proof}
+\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag1\ \textbf{Граница доказательства.}}
+Уточнён выбор пределов интегрирования. В произвольной области прямоугольник
+между фиксированной и переменной точками может выйти за её пределы.
+Переход к единой функции $U$ на всей односвязной области $D$ в рукописи не доказан.
+\end{minipage}
+
+\newpage
+\subsection{Восстановление функции по одной из производных}
+\stephead{Пример 3}{Сначала интегрируем по переменной $x$}
+\[
+ \underbrace{(e^y+2xy)}_{M}\,dx+\underbrace{(e^y+x)x}_{N}\,dy=0.
+\]
+Проверим условие \eqref{criterion} на всей плоскости:
+\[
+ M_y=e^y+2x,\qquad N_x=(xe^y+x^2)'_x=e^y+2x.
+\]
+Восстановим $U$ и определим оставшуюся функцию $\varphi$:
+\begin{align*}
+ U&=\int M\,dx+\varphi(y)
+ =\int(e^y+2xy)\,dx+\varphi(y)=xe^y+x^2y+\varphi(y),\\
+ U_y&=xe^y+x^2+\varphi'(y)=xe^y+x^2=N.
+\end{align*}
+Значит, $\varphi'(y)=0$, $\varphi(y)=\mathrm{const}$. Включая эту постоянную
+в правую часть равенства $U=C$, получаем
+\[
+ \keyformula{xe^y+x^2y=C}.
+\]
+
+\stephead{Пример 4}{Сначала интегрируем по переменной $y$}
+\[
+ \underbrace{\left(\frac{x}{\sqrt{x^2+y^2}}+y\right)}_{M}\,dx+
+ \underbrace{\left(x+y^2+\frac{y}{\sqrt{x^2+y^2}}\right)}_{N}\,dy=0.
+\]
+Исключим начало координат, где обращаются в нуль знаменатели.
+В остальных точках
+\[
+ M_y=-\frac{2xy}{2(x^2+y^2)^{3/2}}+1
+ =1-\frac{2xy}{2(x^2+y^2)^{3/2}}=N_x.
+\]
+% PAGE 6
+На этот раз начнём с $U_y=N$. Тогда неизвестная функция зависит от $x$:
+\begin{align*}
+ U&=\int N\,dy+\varphi(x)
+ =\int\left(x+y^2+\frac{y}{\sqrt{x^2+y^2}}\right)dy+\varphi(x)\\
+ &=xy+\frac{y^3}{3}+\sqrt{x^2+y^2}+\varphi(x),\\
+ U_x&=y+\frac{x}{\sqrt{x^2+y^2}}+\varphi'(x)=M.
+\end{align*}
+Отсюда $\varphi'(x)=0$, $\varphi(x)=\mathrm{const}$ и
+$U=xy+y^3/3+\sqrt{x^2+y^2}+C$. Общий интеграл
+\[
+ \keyformula{xy+\frac{y^3}{3}+\sqrt{x^2+y^2}+C=0},\qquad (x,y)\ne(0,0).
+ \text{\textsuperscript{\textcolor{accent}{\dag2}}}
+\]
+\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag2\ \textbf{Область применимости.}}
+Плоскость без начала координат не односвязна. Одного равенства $M_y=N_x$
+здесь недостаточно для ссылки на теорему во всей области. Найденная формула
+задаёт одну функцию на всей проколотой плоскости, и обе её производные проверены.
+\end{minipage}
+
+\newpage
+\section{Решение уравнений с интегрирующим множителем}
+\stephead{Пример 5}{Как подобрать множитель}
+\[
+ (x^2+y^2+x)\,dx+y\,dy=0.
+\]
+Имеем $M_y=2y$, $N_x=0$. Равенство \eqref{criterion} не выполняется тождественно.
+Попробуем сделать левую часть полным дифференциалом, сохранив решения.
+
+\begin{stripe}
+\begin{definition}
+Функцию $\mu(x,y)$, при умножении на которую уравнение $M\,dx+N\,dy=0$
+переходит в уравнение в полных дифференциалах
+\[
+ \underbrace{\mu(x,y)M}_{M_\mu}\,dx+\underbrace{\mu(x,y)N}_{N_\mu}\,dy=0,
+\]
+называют \emph{интегрирующим множителем}. Для равносильности уравнений
+берём $\mu\ne0$ в рассматриваемой области.
+\end{definition}
+\end{stripe}
+Сначала ищут множитель одной переменной, $\mu(x)$ или $\mu(y)$.
+В нашем случае $M_y=2N$, поэтому попробуем $\mu(x)$:
+\[
+ \mu(x)(x^2+y^2+x)\,dx+\mu(x)y\,dy=0,\qquad
+ (M_\mu)_y=2y\mu(x)=y\mu'(x)=(N_\mu)_x.
+\]
+Равенство должно выполняться при всех $y$. Сравнение коэффициентов при $y$
+даёт $\mu'=2\mu$, а при $y=0$ равенство также верно. Тогда
+\[
+ \int\frac{d\mu}{\mu}=\int 2\,dx,\qquad
+ \ln|\mu|=2x+C_3,\qquad \mu=Ce^{2x},\quad C\ne0.
+\]
+% PAGE 7
+Возьмём $C=1$. Теперь уравнение на всей плоскости имеет вид
+\[
+ e^{2x}(x^2+y^2+x)\,dx+e^{2x}y\,dy=0.
+\]
+Восстанавливаем $U$ по коэффициенту при $dy$:
+\begin{align*}
+ U&=\int e^{2x}y\,dy+\varphi(x)=\frac{y^2e^{2x}}2+\varphi(x),\\
+ U_x&=y^2e^{2x}+\varphi'(x)=e^{2x}(x^2+y^2+x),\qquad
+ \varphi'(x)=e^{2x}(x^2+x).
+\end{align*}
+Дважды интегрируем по частям, понижая степень многочлена:
+\begin{align*}
+ \varphi(x)&=\int e^{2x}(x^2+x)\,dx
+ =\frac12\left[(x^2+x)e^{2x}-\int(2x+1)e^{2x}\,dx\right]\\
+ &=\frac{x^2+x}{2}e^{2x}-\frac14\int(2x+1)\,d(e^{2x})\\
+ &=\frac{x^2+x}{2}e^{2x}-\frac{2x+1}{4}e^{2x}+\frac14\int 2e^{2x}\,dx\\
+ &=\frac{x^2+x}{2}e^{2x}-\frac{2x+1}{4}e^{2x}+\frac{e^{2x}}4+C
+ =\frac{2x^2}{4}e^{2x}+C=\frac{x^2e^{2x}}2+C.
+\end{align*}
+Получаем $U=e^{2x}(y^2/2+x^2/2)+C$. Общий интеграл
+\[
+ \keyformula{e^{2x}\left(\frac{y^2}{2}+\frac{x^2}{2}\right)+C=0}.
+\]
+
+\newpage
+\stephead{Пример 5}{Второй способ решения}
+В исходном уравнении выделим дифференциал суммы квадратов:
+\[
+ (x^2+y^2+x)\,dx+y\,dy=(x^2+y^2)\,dx+
+ \underbrace{(x\,dx+y\,dy)}_{\frac12\,d(x^2+y^2)}=0.
+\]
+Положим $z=x^2+y^2$. Тогда $z\,dx+\frac12\,dz=0$, то есть $2z\,dx=-dz$.
+При $z\ne0$ разделяем переменные:
+\[
+ \int(-2)\,dx=\int\frac{dz}{z},\qquad C_1-2x=\ln|z|.
+\]
+% PAGE 8
+Отсюда $z=Ce^{-2x}$ при $C\ne0$. Потерянное при делении решение $z=0$
+также удовлетворяет уравнению для $z$ и соответствует $C=0$.
+Возвращаясь к $x,y$ и переобозначая постоянную, получаем тот же ответ
+\[
+ \keyformula{e^{2x}(x^2+y^2)=C}.\text{\textsuperscript{\textcolor{accent}{\dag3}}}
+\]
+\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag3\ \textbf{Возврат к исходным переменным.}}
+В уравнении для $z$ постоянная произвольна. Вещественные кривые в плоскости
+$(x,y)$ получаются при $C>0$. При $C=0$ остаётся только точка $(0,0)$,
+при $C<0$ вещественных точек нет.
+\end{minipage}
+
+\stephead{Пример 6}{Как распознать дифференциал частного}
+\[
+ (x+y^2)\,dx-2xy\,dy=0,\qquad x\,dx+(y^2\,dx-2xy\,dy)=0.
+\]
+Положим $t=y^2$, тогда $dt=2y\,dy$ и
+\[
+ x\,dx+(t\,dx-x\,dt)=0,\qquad x\,dx=-(t\,dx-x\,dt).
+\]
+В скобках стоит числитель дифференциала частного. Сравним деление на $x^2$
+при $x\ne0$ и на $t^2$ при $t\ne0$:
+\[
+ \frac{dx}{x}=-\frac{t\,dx-x\,dt}{x^2}=d\!\left(\frac{t}{x}\right),
+ \qquad
+ \frac{x\,dx}{t^2}=-\frac{t\,dx-x\,dt}{t^2}=-d\!\left(\frac{x}{t}\right).
+\]
+Первый вариант удобнее, поскольку слева остаётся только $x$.
+Тем самым $1/x^2$ служит интегрирующим множителем.\textsuperscript{\textcolor{accent}{\dag4}}
+% Лекция 6
+% PAGE 1
+Интегрируем и возвращаемся к $t=y^2$:
+\[
+ \int\frac{dx}{x}=\int d\!\left(\frac{t}{x}\right),\qquad
+ \ln|x|=\frac{t}{x}+C=\frac{y^2}{x}+C,\qquad x=C_2 e^{t/x},\quad C_2\ne0.
+\]
+Проверим исключённую прямую $x=0$ в исходном уравнении.
+На ней $dx=0$ и $2xy=0$, поэтому она тоже является интегральной кривой.
+Итак, ответ в симметрической форме
+\[
+ \keyformula{x=C_2e^{y^2/x}\quad (x\ne0,\ C_2\ne0)
+ \qquad\text{или}\qquad x=0}.
+\]
+\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag4\ \textbf{Связь с методом множителя.}}
+В конце лекции 5 указана возможность применить множитель. Из выполненного деления
+видно, что при $x\ne0$ левая часть после умножения равна $d(\ln|x|-y^2/x)$.
+На с.~1 лекции 6 повторён тот же расчёт. Прямая $x=0$ записана отдельно,
+поскольку подставить её в показатель $y^2/x$ нельзя.
+\end{minipage}
+\end{document}

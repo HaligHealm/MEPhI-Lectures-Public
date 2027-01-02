@@ -1,0 +1,395 @@
+% !TeX program = xelatex
+% ОДУ. Лекция 1, с. 6–8 (теоремы 6–8 и примеры), с. 5 (отсылка в комментарии 6).
+% Прошлый семестр. Лекция 13, с. 12–17 (Даламбер), 17–21 (Коши), 21–22 (Раабе).
+% Границы проверены по с. 5, 9 лекции 1 и с. 11, 23 лекции 13.
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 3. Признаки Даламбера и Коши в допредельной и предельной формах. Признак Раабе}}
+\begin{document}
+\lectureinfo{ОДУ}{Билет 3}{Знакоположительные ряды. Признаки Коши, Даламбера и Раабе}
+\noindent\begin{minipage}[t][109pt][t]{\linewidth}
+\small\setcounter{tocdepth}{1}\tableofcontents
+\end{minipage}\par
+\mathspacing{5pt}
+\smallskip
+% ОДУ. Лекция 1
+% PAGE 6
+\section{Признак Коши}
+\subsection{Предельная форма}
+\setcounter{theorem}{5}
+\begin{theorem}[Признак Коши]
+Пусть для знакоположительного ряда существует предел
+\[
+ \sum_{k=1}^{\infty}a_k,\qquad a_k>0,\qquad
+ \keyformula{\lim_{k\to\infty}\sqrt[k]{a_k}=p}.
+\]
+Если $p>1$, ряд расходится. При $p=1$ вопрос остаётся открытым.
+Если $p<1$, ряд сходится.
+\end{theorem}
+% Прошлый семестр. Лекция 13
+% PAGE 17
+\begin{proof}
+Обозначим индекс через $n$, а предел $\lim\limits_{n\to\infty}\sqrt[n]{a_n}$ через $q$.
+% PAGE 18
+\stephead{I}{$q>1$}
+Возьмём $0<\varepsilon<q-1$. Тогда $r_0=q-\varepsilon>1$ и
+\[
+ \forall n>N(\varepsilon)\qquad \sqrt[n]{a_n}>q-\varepsilon=r_0.
+\]
+\begin{center}
+\begin{tikzpicture}[accent,thick]
+\draw (-.8,0)--(7,0);
+\draw (0,0) circle(1.6pt) node[below=3pt]{$1$};
+\draw (2.18,.16) arc(145:215:.28) node[pos=.5,above=6pt]{$q-\varepsilon$};
+\draw (5.82,.16) arc(35:-35:.28) node[pos=.5,above=6pt]{$q+\varepsilon$};
+\draw[densely dotted] (2.15,0)--(5.85,0);
+\draw (4,.11)--(4,-.11) node[below=12pt]{$q$};
+\foreach \x/\i in {3.15/1,4.85/2}{
+ \fill (\x,0) circle(1.7pt) node[below=2pt]{$a_{N+\i}$};}
+\end{tikzpicture}\textsuperscript{\textcolor{accent}{\dag1}}
+\end{center}
+Итак, $a_n^{1/n}>r_0$, откуда $a_n>r_0^n>1$. Начиная с некоторого
+номера все члены ряда больше единицы. Поэтому $a_n\not\to0$, и ряд
+расходится по необходимому условию сходимости.
+% PAGE 19
+\stephead{II}{$q<1$}
+Возьмём $\varepsilon=(1-q)/2$. Так как $q<1$, получим
+\[
+ \forall n>N\qquad \sqrt[n]{a_n}<q+\varepsilon
+ =q+\frac12-\frac q2=\frac12+\frac q2=r_0<1.
+\]
+\begin{center}
+\begin{tikzpicture}[accent,thick]
+\draw (-.8,0)--(7,0);
+\draw (0.18,.16) arc(145:215:.28) node[pos=.5,above=6pt]{$q-\varepsilon$};
+\draw (3.82,.16) arc(35:-35:.28) node[pos=.5,above=6pt]{$q+\varepsilon$};
+\draw (2,.1)--(2,-.1) node[below]{$q$};
+\draw (6,0) circle(1.6pt) node[below=3pt]{$1$};
+\end{tikzpicture}
+\end{center}
+Следовательно, $a_n<r_0^n$ при $n>N$. Члены $1\cdot r_0^n$ образуют
+бесконечно убывающую геометрическую прогрессию. Её сумма конечна.
+По признаку сравнения сходится и меньший ряд $\sum_{n=N}^{\infty}a_n$,
+а по лемме о сходимости остатка сходится весь ряд $\sum_{n=1}^{\infty}a_n$.
+\end{proof}
+\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag1\ \textbf{Комментарий к рисунку.}}
+Подписи $a_{N+1}$ и $a_{N+2}$ на рисунке со с.~18 лекции 13 условны.
+В окрестность $q$ попадают корни $\sqrt[N+1]{a_{N+1}}$ и $\sqrt[N+2]{a_{N+2}}$.
+\end{minipage}
+
+\newpage
+% Прошлый семестр. Лекция 13
+% PAGE 20
+\subsection{Допредельная форма}
+Пусть $a_n>0$. Рассмотрим ряд $\sum_{n=1}^{\infty}a_n$.
+\begin{enumerate}
+\item Если $\sqrt[n]{a_n}\ge1$ для всех $n>N_0$, то ряд расходится.
+\item Если найдётся $q<1$ такое, что $\sqrt[n]{a_n}\le q$ для всех
+$n>N_0$, то ряд сходится.
+\end{enumerate}
+\begin{proof}\textsuperscript{\textcolor{accent}{\dag2}}
+В первом случае $a_n\ge1$ при $n>N_0$. Слагаемые не стремятся к нулю,
+а сумма, начиная с номера $N_0+1$, неограниченно возрастает.
+
+Во втором случае каждое слагаемое, начиная с номера $N_0+1$,
+не превосходит всё более высокой степени числа $q<1$.
+\[
+ 0<a_n\le q^n,\qquad
+ \sum_{n=N_0+1}^{\infty}q^n=\frac{q^{N_0+1}}{1-q}.
+\]
+По сравнению с геометрическим рядом сходится остаток, а значит, и весь ряд.
+\end{proof}
+\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag2\ \textbf{Восстановление доказательства.}}
+На с.~20 лекции 13 даны пояснения о поведении слагаемых.
+Сравнение с геометрическим рядом выписано по доказательству на с.~19.
+\end{minipage}
+
+\subsection{Примеры применения признака Коши}
+% ОДУ. Лекция 1
+% PAGE 6
+\stephead{Пример}{Степень в числителе и показательная функция в знаменателе}
+Вспомним, что $\lim\limits_{k\to\infty}\sqrt[k]{k^\alpha}=1$. Рассмотрим ряд
+\[
+ \sum_{k=1}^{\infty}\frac{k^5}{2^k},\qquad a_k=\frac{k^5}{2^k}.
+\]
+Получаем
+\[
+ \lim_{k\to\infty}\sqrt[k]{a_k}
+ =\lim_{k\to\infty}\frac{\sqrt[k]{k^5}}{2}=\frac12.
+\]
+Ряд сходится. Но если в выражение для $a_k$ входит факториал,
+пользоваться этим признаком неудобно.
+
+% Прошлый семестр. Лекция 13
+% PAGE 20
+\stephead{Пример}{Корень не имеет предела}
+\[
+ \sum_{n=1}^{\infty}\left(\frac1{(-1)^n+3}\right)^n.
+\]
+% PAGE 21
+Извлечём корень из $a_n$ для чётных и нечётных номеров
+\[
+ n=2k\colon\quad\sqrt[n]{a_n}=\frac14,\qquad
+ n=2k+1\colon\quad\sqrt[n]{a_n}=\frac12.
+\]
+Хотя предела у $\sqrt[n]{a_n}$ нет, в обоих случаях
+$\sqrt[n]{a_n}\le q=\frac12<1$. По допредельному признаку Коши ряд сходится.
+В степень $n$ возводим либо $1/2$, либо $1/4$. Обе последовательности
+$2^{-n}$ и $2^{-2n}$ стремятся к нулю, вторая быстрее.
+
+\newpage
+% ОДУ. Лекция 1
+% PAGE 7
+\section{Признак Даламбера}
+\subsection{Предельная форма}
+\begin{theorem}[Признак Даламбера]
+Пусть для ряда с положительными членами существует предел
+\[
+ \sum_{k=1}^{\infty}a_k,\qquad a_k>0,\qquad
+ \keyformula{\lim_{k\to\infty}\frac{a_{k+1}}{a_k}=p}.
+\]
+Если $p>1$, ряд расходится. При $p=1$ признак не даёт ответа.
+Если $p<1$, ряд сходится.
+\end{theorem}
+% Прошлый семестр. Лекция 13
+% PAGE 12
+\begin{proof}
+В обозначениях прошлого семестра рассмотрим ряд
+\begin{equation}
+ \sum_{n=1}^{\infty}a_n,\qquad a_n>0. \tag{1}\label{series}
+\end{equation}
+Пусть $\displaystyle\lim_{n\to\infty}\frac{a_{n+1}}{a_n}=q$.
+\stephead{I}{$q>1$}
+Для любого $\varepsilon>0$ найдётся $N(\varepsilon)$ такое, что при $n>N(\varepsilon)$
+\[
+ q-\varepsilon<\frac{a_{n+1}}{a_n}<q+\varepsilon.
+\]
+Возьмём $\varepsilon<q-1$, тогда $1<q-\varepsilon$.
+\begin{center}
+\begin{tikzpicture}[accent,thick]
+\draw (-.8,0)--(7,0);
+\draw (0,0) circle(1.6pt) node[below=3pt]{$1$};
+\draw (2.18,.16) arc(145:215:.28) node[pos=.5,above=6pt]{$q-\varepsilon$};
+\draw (5.82,.16) arc(35:-35:.28) node[pos=.5,above=6pt]{$q+\varepsilon$};
+\draw[densely dotted] (2.15,.09)--(5.85,.09);
+\draw (4,.1)--(4,-.1) node[below]{$q$};
+\end{tikzpicture}
+\end{center}
+% PAGE 13
+Получаем $a_{n+1}>(q-\varepsilon)a_n>a_n$. Начиная с некоторого номера
+последовательность $a_n$ монотонно возрастает. Так как $a_n>0$,
+то $a_n\not\to0$. По необходимому условию сходимости ряд \eqref{series} расходится.
+
+\stephead{II}{$q<1$}
+Возьмём $\varepsilon=(1-q)/2$. Тогда найдётся номер $N$, начиная с которого
+\[
+ \frac{a_{n+1}}{a_n}<q+\varepsilon=\frac12-\frac q2+q
+ =\frac12+\frac q2=r_0<1.
+\]
+\begin{center}
+\begin{tikzpicture}[accent,thick]
+\draw (-.8,0)--(7,0);
+\draw (.18,.16) arc(145:215:.28) node[pos=.5,above=6pt]{$q-\varepsilon$};
+\draw (3.82,.16) arc(35:-35:.28) node[pos=.5,above=6pt]{$q+\varepsilon$};
+\draw[densely dotted] (.15,.09)--(3.85,.09);
+\draw (2,0) circle(1.6pt) node[below=3pt]{$q$};
+\draw (6,0) circle(1.6pt) node[below=3pt]{$1$};
+\end{tikzpicture}
+\end{center}
+% PAGE 14
+Из $a_{n+1}<r_0a_n$ последовательно получаем
+\begin{align*}
+ a_{N+1}&<a_Nr_0=b_1,\\
+ a_{N+2}&<a_{N+1}r_0<a_Nr_0^2=b_2,\\
+ a_{N+3}&<a_{N+2}r_0<a_{N+1}r_0^2<a_Nr_0^3=b_3,\\
+ a_{N+k}&<a_Nr_0^k=b_k.
+\end{align*}
+Члены $b_k$ образуют бесконечно убывающую геометрическую прогрессию
+\[
+ \sum_{k=1}^{\infty}b_k=\sum_{k=1}^{\infty}a_Nr_0^k
+ =\frac{a_Nr_0}{1-r_0}.
+\]
+По сравнению сходится и ряд из меньших членов $a_{N+k}$. По лемме
+о сходимости остатка сходится весь ряд \eqref{series}.
+\end{proof}
+
+\newpage
+% Прошлый семестр. Лекция 13
+% PAGE 15
+\subsection{Допредельная форма}
+Для ряда \eqref{series} с $a_n>0$ справедливы следующие утверждения.
+\begin{enumerate}
+\item Если существует $n_0\in\mathbb N$ такое, что при всех $n>n_0$
+$\dfrac{a_{n+1}}{a_n}\ge1$, то ряд расходится.
+\item Если существуют $q<1$ и $n_0\in\mathbb N$ такие, что при всех $n>n_0$
+$\dfrac{a_{n+1}}{a_n}<q$, то ряд сходится.
+\end{enumerate}
+\begin{proof}
+Аналогично предыдущей теореме.\textsuperscript{\textcolor{accent}{\dag3}}
+Положим $N=n_0+1$. В первом случае
+\[
+ a_{N+k}\ge a_{N+k-1}\ge\ldots\ge a_N>0,\qquad k\ge1.
+\]
+Не выполнено необходимое условие сходимости. Во втором случае
+\[
+ a_{N+k}<q a_{N+k-1}<\ldots<q^k a_N,\qquad
+ \sum_{k=1}^{\infty}a_Nq^k=\frac{a_Nq}{1-q}.
+\]
+По признаку сравнения сходится остаток ряда, а с ним и весь ряд.
+\end{proof}
+\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag3\ \textbf{Восстановление доказательства.}}
+На с.~15 лекции 13 дана только отсылка к предельной форме.
+Обе цепочки неравенств восстановлены по рассуждению на с.~13–14.
+\end{minipage}
+
+\subsection{Примеры применения признака Даламбера}
+% ОДУ. Лекция 1
+% PAGE 7
+\stephead{Пример}{Ряд с факториалами}
+Для ряда $\displaystyle\sum_{n=1}^{\infty}\frac{(2n+1)!}{(n!)^2\cdot3^n}$ имеем
+\begin{align*}
+ \lim_{n\to\infty}\frac{a_{n+1}}{a_n}
+ &=\lim_{n\to\infty}\frac{(2n+3)!}{((n+1)!)^2\cdot3^{n+1}}
+   \cdot\frac{(n!)^2\cdot3^n}{(2n+1)!}\\
+ &=\lim_{n\to\infty}\frac{(2n+2)(2n+3)}{(n+1)(n+1)\cdot3}
+ =\frac43>1.
+\end{align*}
+Ряд расходится.
+
+% Прошлый семестр. Лекция 13
+% PAGE 15
+% PAGE 16
+% ОДУ. Лекция 1
+% PAGE 7
+\stephead{Пример 1}{Предел отношения равен единице}
+Для ряда $\displaystyle\sum_{n=1}^{\infty}\frac1{n^2}$ получаем
+\[
+ \frac{a_{n+1}}{a_n}=\frac{n^2}{(n+1)^2}
+ =\frac{n^2}{n^2+2n+1}
+ =\frac1{1+\frac2n+\frac1{n^2}}\xrightarrow[n\to\infty]{}1.
+\]
+% PAGE 8
+Определить сходимость ряда не удалось. Признаки Коши и Даламбера
+дают грубую оценку и срабатывают не всегда.\textsuperscript{\textcolor{accent}{\dag4}}
+
+\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag4\ \textbf{Комментарий к рукописи.}}
+На с.~16 лекции 13 у стрелки записано $n\to0$, а в примечании предложено
+различать подход к единице слева и справа. Здесь $n\to\infty$, как на с.~7 лекции 1.
+При подходе слева одного неравенства $a_{n+1}/a_n<1$ недостаточно.
+Чтобы применить допредельный признак сходимости, нужна общая оценка сверху числом $q<1$.
+При подходе справа выполняется условие расходимости.
+\end{minipage}
+
+\newpage
+% Прошлый семестр. Лекция 13
+% PAGE 16
+\stephead{Пример 2}{Ряд со степенью десяти}
+\[
+ \sum_{n=1}^{\infty}\frac{10^n}{n!},\qquad
+ \frac{a_{n+1}}{a_n}=\frac{10^{n+1}}{(n+1)!}\cdot\frac{n!}{10^n}
+ =\frac{10}{n+1}\xrightarrow[n\to\infty]{}0.
+\]
+Так как $0<1$, ряд сходится. Признак Даламбера удобно использовать
+для исследования рядов с факториалами.
+
+\stephead{Пример 3}{Сокращение факториалов}
+Рассмотрим ряд $\displaystyle\sum_{n=1}^{\infty}\frac{n!\,(2n-1)!}{(3n)!}$. Тогда
+\begin{align*}
+ \frac{a_{n+1}}{a_n}
+ &=\frac{(n+1)!\,(2n+1)!}{(3n+3)!}
+ \cdot\frac{(3n)!}{(2n-1)!\,n!}\\
+% PAGE 17
+ &=\frac{(n+1)(2n+1)\cdot2n}{(3n+1)(3n+2)(3n+3)}\\
+ &=\frac{(1+\frac1n)(2+\frac1n)\cdot2}
+ {(3+\frac1n)(3+\frac2n)(3+\frac3n)}
+ \xrightarrow[n\to\infty]{}\frac4{27}<1.
+\end{align*}
+Ряд сходится.
+
+% ОДУ. Лекция 1
+% PAGE 8
+% Прошлый семестр. Лекция 13
+% PAGE 21
+\medskip
+\section{Признак Раабе}
+\begin{theorem}[Признак Раабе, без доказательства]
+Пусть для ряда с положительными членами существует предел
+\[
+ \sum_{n=1}^{\infty}a_n,\qquad a_n>0,\qquad
+ \keyformula{\lim_{n\to\infty}n\left(\frac{a_n}{a_{n+1}}-1\right)=p}.
+\]
+Если $p>1$, ряд сходится. При $p=1$ вопрос остаётся открытым.
+Если $p<1$, ряд расходится.
+\end{theorem}
+% ОДУ. Лекция 1
+% PAGE 8
+Если $p<0$, то начиная с некоторого номера $a_n$ возрастают и ряд расходится.
+
+\stephead{Пример}{Возвращение к ряду из обратных квадратов}
+Для $\displaystyle\sum_{n=1}^{\infty}\frac1{n^2}$ имеем $a_n=1/n^2$.
+По признаку Раабе\textsuperscript{\textcolor{accent}{\dag5}}
+\begin{align*}
+ \lim_{n\to\infty}n\left(\frac{a_n}{a_{n+1}}-1\right)
+ &=\lim_{n\to\infty}n\left(\frac{(n+1)^2}{n^2}-1\right)\\
+ &=\lim_{n\to\infty}\frac{2n+1}{n^2}\cdot n=2>1.
+\end{align*}
+Ряд сходится.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag5\ \textbf{Комментарий к рукописи.}}
+На с.~8 лекции 1 слева записано $\lim_{n\to\infty}a_{n+1}/a_n$.
+Это предел из признака Даламбера, равный здесь единице.
+По подстановке справа восстановлено выражение из признака Раабе.
+\end{minipage}
+
+\newpage
+% Прошлый семестр. Лекция 13
+% PAGE 22
+\stephead{Пример}{Ряд с показателем $3/2$}
+Пусть $a_n=\dfrac1{n^{3/2}}$. Вычислим отношение
+\[
+ \frac{a_n}{a_{n+1}}=\frac1{n^{3/2}}\cdot(n+1)^{3/2}.
+\]
+Вычтем единицу и разделим числитель и знаменатель на $n^{3/2}$
+\begin{align*}
+ \frac{a_n}{a_{n+1}}-1
+ &=\frac{(n+1)^{3/2}-n^{3/2}}{n^{3/2}}\\
+ &=\frac{\left(1+\frac1n\right)^{3/2}-1}{1}
+ =\left(1+\frac1n\right)^{3/2}-1.
+\end{align*}
+При $t\to0$ воспользуемся эквивалентностью
+\[
+ (1+t)^\alpha-1\sim\alpha t.
+\]
+Тогда
+\begin{align*}
+ \lim_{n\to\infty}n\left(\frac{a_n}{a_{n+1}}-1\right)
+ &=\lim_{n\to\infty}n\left(\left(1+\frac1n\right)^{3/2}-1\right)\\
+ &=\lim_{n\to\infty}n\cdot\frac{3}{2n}=\frac32>1.
+\end{align*}
+Следовательно, ряд $\displaystyle\sum_{n=1}^{\infty}\frac1{n^{3/2}}$ сходится.
+
+\stephead{Итог}{Ряд с произвольным показателем\textsuperscript{\textcolor{accent}{\dag6}}}
+\[
+ \keyformula{\sum_{n=1}^{\infty}\frac1{n^\alpha}
+ \quad\begin{cases}
+ \text{сходится},&\alpha>1,\\
+ \text{расходится},&\alpha\le1.
+ \end{cases}}
+\]
+\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag6\ \textbf{Комментарий к рукописи.}}
+На с.~22 лекции 13 итог дан для всех $\alpha$. При $\alpha=1$ предел
+в признаке Раабе равен единице. Расходимость гармонического ряда
+установлена отдельно на с.~5 лекции 1.
+\end{minipage}
+\end{document}

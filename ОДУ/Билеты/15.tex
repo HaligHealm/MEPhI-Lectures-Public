@@ -1,0 +1,518 @@
+% !TeX program = xelatex
+% Источники: ОДУ, лекция 6, с. 1–6, от заголовка после примера билета 14.
+% С. 4–6 от уравнения Лагранжа — общие с билетом 13.
+\documentclass[11pt,a4paper]{article}
+\usepackage{lecture}
+\hypersetup{pdftitle={Билет 15. Методы решения уравнений первого порядка, не разрешённых относительно производной}}
+\newcommand{\marknote}[1]{\textsuperscript{\textcolor{accent}{\dag#1}}}
+\newcommand{\msnote}[2]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag#1\ \textbf{Комментарий к рукописи.}} #2
+\end{minipage}\par}
+\begin{document}
+\lectureinfo{ОДУ и ряды}{Билет 15}{Уравнения первого порядка, не разрешённые относительно производной}
+{\small\setcounter{tocdepth}{1}\tableofcontents}
+\mathspacing{4pt}\setlength{\jot}{2pt}
+\smallskip
+% Лекция 6
+% PAGE 1
+\section{Разрешение относительно производной}
+В уравнении $y'=f(x,y)$ точка $(x,y)$ определяет наклон графика.
+В общем случае
+\[
+ \keyformula{\Phi(x,y,y')=0},\qquad p=y',
+\]
+уравнение $\Phi(x,y,p)=0$ при тех же $x,y$ может иметь несколько вещественных
+корней по $p$. Поэтому в начальной точке указывают и наклон.
+
+\begin{theorem}
+Пусть $\Phi(x_0,y_0,y'_0)=0$ и область $D\subset\R^3$ содержит точку
+$M_0=(x_0,y_0,y'_0)$. Предположим, что в $D$
+\begin{enumerate}
+\item $\Phi(x,y,p)$ непрерывна,
+\item $\Phi_p$ непрерывна и $\Phi_p\ne0$,\marknote{1}
+\item существует $M$ такое, что $|\Phi_y|\le M$.
+\end{enumerate}
+Тогда при некотором $h>0$ на $I=(x_0-h,x_0+h)$ существует единственное
+локальное решение $y=\varphi(x)$, для которого
+\[
+ (x,\varphi(x),\varphi'(x))\in D,\quad
+ \begin{cases}
+ \Phi(x,\varphi(x),\varphi'(x))=0,\quad x\in I,\\
+ \varphi(x_0)=y_0,\qquad \varphi'(x_0)=y'_0.
+ \end{cases}
+\]
+\end{theorem}
+\msnote{1}{На с.~1 записано $\Phi_p\ne0$. Для применения теоремы добавлена непрерывность $\Phi_p$. Тогда в малой окрестности $|\Phi_p|\ge m>0$ и у выбранной ветви $p=f(x,y)$ имеем $|f_y|=|\Phi_y/\Phi_p|\le M/m$.}
+
+\stephead{I}{Производную можно выразить через $x,y$}
+Решаем каждое из уравнений $y'=\psi_i(x,y)$ отдельно. Получаем семейства
+$G_i(x,y,C)=0$, $i=1,\ldots,k$.
+\stephead{Пример}{Две ветви}
+\[
+ 2(y')^2+6xy'-yy'-3xy=0,\qquad 2p^2+(6x-y)p-3xy=0.
+\]
+\[
+ p=\frac{y-6x\pm\sqrt{y^2-12xy+36x^2+24xy}}4
+ =\frac{y-6x\pm|y+6x|}4.
+\]
+Те же корни сразу видны из разложения $2(p-y/2)(p+3x)=0$.
+\begin{align*}
+ y'=\frac y2&\quad\Longrightarrow\quad
+ \frac{dy}{y}=\frac{dx}{2},\quad \ln|y|=\frac x2+C,\quad
+ \keyformula{y=C_1e^{x/2}},\\
+ y'=-3x&\quad\Longrightarrow\quad dy=-3x\,dx,\qquad
+ \keyformula{y=-\frac32x^2+C_2}.
+\end{align*}
+Решение $y=0$, исключённое при делении на $y$, входит в первое семейство при $C_1=0$.
+
+% PAGE 2
+\newpage
+\noindent\begin{minipage}{.47\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.28]
+\draw[->] (-2.45,0)--(2.56,0) node[right]{$x$};
+\draw[->] (0,-1.2)--(0,2.52) node[left]{$y$};
+\draw[accent,thick,domain=-2.3:1.75,samples=60] plot (\x,{exp(\x/2)});
+\draw[ink,thick,domain=-1.13:1.13,samples=60] plot (\x,{1-1.5*\x*\x});
+\fill (0,1) circle(1.4pt) node[above left]{$1$};
+\node[accent] at (-1.24,1.58) {$y=e^{x/2}$};
+\node[ink,fill=white,inner sep=1pt] at (.1,-.83) {$y=1-\frac32x^2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.51\linewidth}
+При $C_1=C_2=1$ оба графика проходят через точку $(0,1)$. В ней
+\[
+ 2p^2-p=0,\qquad p=0\quad\text{или}\quad p=\frac12.
+\]
+У параболы $y'_0=0$, у экспоненты $y'_0=1/2$.
+Для каждого из этих наклонов $\Phi_p=4p-1\ne0$. Единственность при заданном
+$y'_0$ сохраняется.
+\end{minipage}
+
+\stephead{Пример}{Группировка слагаемых}
+\begin{align*}
+ (y')^3+y^2-y(y')^2-yy'&=0,\\
+ \bigl((y')^3-y(y')^2\bigr)+(y^2-yy')&=0,\\
+ -(y')^2(y-y')+y(y-y')&=0,\\
+ (y'-y)\bigl((y')^2-y\bigr)&=0.
+\end{align*}
+При $y\ge0$ получаем $(y'-y)(y'-\sqrt y)(y'+\sqrt y)=0$.
+При $y<0$ возможна только первая ветвь.
+\begin{align*}
+ y'=y&\ \Longrightarrow\ \frac{dy}{y}=dx
+ &&\Longrightarrow\ y=Ce^x,\\
+ y'=\sqrt y&\ \Longrightarrow\ \frac{dy}{\sqrt y}=dx
+ &&\Longrightarrow\ 2\sqrt y=x+C,\quad y=\frac{(x+C)^2}4,\quad x>-C,\\
+ y'=-\sqrt y&\ \Longrightarrow\ \frac{dy}{\sqrt y}=-dx
+ &&\Longrightarrow\ 2\sqrt y=C-x,\quad y=\frac{(C-x)^2}4,\quad x<C.
+\end{align*}
+Нулевое решение входит в $Ce^x$ при $C=0$.\marknote{2}
+\msnote{2}{Ограничение $y\ge0$ относится только к извлечению корня. В вершине параболы обе ветви имеют производную нуль. Их можно соединять между собой или с участком $y=0$. Вообще при соединении решений проверяют совпадение значений и производных в точке стыка.}
+
+\section{Метод введения параметра}
+\stephead{II}{Уравнение разрешено относительно $y$}
+Если $y=\varphi(x,y')$, вводим $p=y'$ и используем $dy=p\,dx$.
+Дифференцируя $y=\varphi(x,p)$, получаем
+\[
+ p\,dx=\varphi_x\,dx+\varphi_p\,dp,\qquad
+ dx=\frac{\varphi_x}{p}\,dx+\frac{\varphi_p}{p}\,dp\quad(p\ne0).
+\]
+В первой записи делить на $p$ не нужно. Если можно взять $p$ за независимую
+переменную, решаем уравнение для $x(p)$ и возвращаемся к $y$
+\[
+ (p-\varphi_x)\frac{dx}{dp}=\varphi_p,\qquad
+ \keyformula{\begin{cases}
+ x=\psi(p,C),\\
+ y=\varphi(\psi(p,C),p).
+ \end{cases}}
+\]
+В частности, для $y=\varphi(y')$ имеем $p\,dx=\varphi'(p)\,dp$, откуда
+\[
+ x=\int\frac{\varphi'(p)}p\,dp+C,\qquad y=\varphi(p)\qquad(p\ne0).
+\]
+
+% PAGE 3
+\newpage
+\stephead{Пример}{Уравнение без $x$}
+\[
+ y=\ln(1+(y')^2)=\ln(1+p^2),\qquad
+ p\,dx=dy=\frac{2p}{1+p^2}\,dp.
+\]
+При $p\ne0$ находим $dx=2\,dp/(1+p^2)$. Поэтому
+\[
+ \keyformula{\begin{cases}
+ x=2\arctan p+C,\\
+ y=\ln(1+p^2)
+ \end{cases}}\qquad\text{или}\qquad \keyformula{y=0}.\text{\marknote{3}}
+\]
+\msnote{3}{На с.~3 при сокращении на $p$ потеряна постоянная ветвь $p=0$, $y=\ln1=0$. В параметрическом ответе $dx/dp=2/(1+p^2)>0$ и при $p=0$, поэтому эта точка входит в график. Во всех примерах проверяем $dy/dp=p\,dx/dp$ и берём участки с $dx/dp\ne0$. При постоянном $p=c$ отдельно подставляем $y=cx+b$ в исходное уравнение.}
+
+\subsection{Уравнение разрешено относительно $x$}
+Если $x=\varphi(y,y')=\varphi(y,p)$, при $p\ne0$ имеем
+\[
+ \frac{dy}{p}=dx=\varphi_y\,dy+\varphi_p\,dp,\qquad
+ dy=p\varphi_y\,dy+p\varphi_p\,dp.
+\]
+Второе равенство следует и непосредственно из $dy=p\,dx$. Теперь ищем $y(p)$
+\[
+ (1-p\varphi_y)\frac{dy}{dp}=p\varphi_p,\qquad
+ \keyformula{\begin{cases}
+ y=\psi(p,C),\\
+ x=\varphi(\psi(p,C),p).
+ \end{cases}}
+\]
+В частности, для $x=\varphi(y')$ имеем $dx=\varphi'(p)\,dp$, откуда
+\[
+ y=\int p\varphi'(p)\,dp+C,\qquad x=\varphi(p).
+\]
+\stephead{Пример}{Уравнение без $y$}
+\[
+ x=(y')^2-2y'+2=p^2-2p+2,\qquad dx=(2p-2)\,dp,
+\]
+\[
+ dy=(2p^2-2p)\,dp,\qquad
+ \keyformula{\begin{cases}
+ y=\dfrac23p^3-p^2+C,\\
+ x=p^2-2p+2.
+ \end{cases}}
+\]
+Так как $x=1+(p-1)^2$, графики при $x>1$ задаются отдельно для $p<1$
+и $p>1$. При $p=1$ имеем $x=1$, границу обеих ветвей.
+Постоянное $p$ дало бы постоянное $x$.
+
+\stephead{Пример}{Сведение к уравнению Бернулли}
+\[
+ (y')^3+y^2=xyy',\qquad p=y',\qquad
+ x=\frac{p^3}{yp}+\frac{y^2}{yp}=\frac{p^2}{y}+\frac yp\qquad(yp\ne0).
+\]
+При $p=0$ из уравнения следует $y=0$, и наоборот. Сразу записываем решение $y=0$.
+Для остальных ветвей дифференцируем и сокращаем одинаковые члены
+\[
+ dx=\frac{2p}{y}\,dp-\frac{p^2}{y^2}\,dy+\frac{dy}{p}-\frac{y}{p^2}\,dp,
+ \qquad dx=\frac{dy}{p}.
+\]
+
+\newpage
+\subsection{Решение уравнения для $y(p)$}
+Умножая оставшееся равенство на $y^2p^2$, получаем
+\[
+ 2p^3y\,dp-p^4\,dy-y^3\,dp=0,\qquad
+ p^4\,dy=2p^3y\,dp-y^3\,dp.
+\]
+Это уравнение Бернулли с показателем $3$.\marknote{4} Теперь штрих означает
+производную по $p$.
+\[
+ \keyformula{\frac{dy}{dp}-\frac2p y=-\frac{y^3}{p^4}},\qquad
+% PAGE 4
+ \frac{y'}{y^3}-\frac2p\frac1{y^2}=-\frac1{p^4}.
+\]
+Положим $t=1/y^2$. Тогда $t'=-2y'/y^3$ и
+\[
+ -\frac12t'-\frac2p t=-\frac1{p^4},
+ \qquad t'+\frac4p t=\frac2{p^4}.
+\]
+Решаем однородное уравнение и варьируем постоянную
+\[
+ \frac{dt}{t}=-\frac{4\,dp}{p},\qquad t=\frac{C}{p^4},
+ \qquad t=\frac{C(p)}{p^4}.
+\]
+Подстановка в неоднородное уравнение даёт
+\[
+ \frac{C'(p)}{p^4}-\frac{4C(p)}{p^5}+\frac4p\frac{C(p)}{p^4}
+ =\frac2{p^4},\qquad C'(p)=2,\qquad C(p)=2p+C.
+\]
+Следовательно, $1/y^2=(2p+C)/p^4$. Возвращаясь к $x=p^2/y+y/p$, получаем
+\[
+ \keyformula{\begin{cases}
+ y=\varepsilon\dfrac{p^2}{\sqrt{2p+C}},\\[5pt]
+ x=\varepsilon\left(\sqrt{2p+C}+\dfrac{p}{\sqrt{2p+C}}\right)
+ \end{cases}}
+ \quad \varepsilon=\pm1,\qquad\text{или}\qquad \keyformula{y=0}.
+\]
+\msnote{4}{Внизу с.~3 при делении на $p^4$ коэффициент при $y$ должен быть $2/p$, как в начале с.~4. Знаки в ответе связаны, поскольку оба слагаемых в выражении для $x$ меняют знак вместе с $y$. При $C=0$ и $p>0$ получаем $x=3\varepsilon\sqrt{p/2}$, откуда $p=2x^2/9$ и $y=2x^3/27$. В начале координат $y=y'=0$, так что обе ветви соединяются в решение, проходящее через $p=0$.}
+\[
+ 2p+C>0,\qquad
+ \frac{dx}{dp}=\varepsilon\frac{3p+2C}{(2p+C)^{3/2}},\qquad
+ \frac{dy}{dp}=\varepsilon\frac{p(3p+2C)}{(2p+C)^{3/2}}.
+\]
+На участках с $3p+2C\ne0$ отношение производных равно $p$. При $p=0$ и $C>0$
+формулы дают $y=0$, $dy/dx=0$ и удовлетворяют исходному уравнению.
+При $3p+2C=0$ внутри области параметра $x(p)$ меняет направление, поэтому
+ветви рассматриваем по отдельности.
+
+\begin{stripe}
+\textbf{Связь с билетом №\,13.} В последнем примере понадобились подстановка
+Бернулли и вариация постоянной. Далее на с.~4--6 той же лекции разбираются
+уравнения Лагранжа и Клеро. Оба имеют вид $y=\varphi(x,p)$, причём правая
+часть линейна по $x$. Выбор метода зависит от коэффициента при $x$.
+\end{stripe}
+\newpage
+\section{Уравнение Лагранжа}
+\emph{Уравнение Лагранжа} разрешено относительно $y$ и линейно по $x$ при
+фиксированной производной
+\[
+ \keyformula{y=xf(y')+\varphi(y')},\qquad f,\varphi\in C^1,\quad f(p)\not\equiv p.
+\]
+Здесь роль независимой переменной удобно отвести наклону $p=y'$.
+Действительно, $y$ уже выражен через $x,p$, а соотношение $dy=p\,dx$
+позволит исключить $y$.
+
+\stephead{1}{Постоянный наклон}
+Если $p=c$, то $y=xf(c)+\varphi(c)$ --- прямая с производной $f(c)$.
+Следовательно, проверяем все корни уравнения\textsuperscript{\textcolor{accent}{\dag5}}
+\[
+ \keyformula{c=f(c)\quad\Longrightarrow\quad y=cx+\varphi(c)}.
+\]
+
+\stephead{2}{Переменный наклон}
+Дифференцируем $y=xf(p)+\varphi(p)$ и собираем члены с $dx$
+\begin{align*}
+ p\,dx=dy&=f(p)\,dx+xf'(p)\,dp+\varphi'(p)\,dp,\\
+ (p-f(p))\,dx-xf'(p)\,dp&=\varphi'(p)\,dp.
+\end{align*}
+Там, где $p$ служит параметром и $p-f(p)\ne0$, делим на $dp$ и получаем
+линейное уравнение для $x(p)$
+\[
+ \keyformula{(p-f(p))\frac{dx}{dp}-f'(p)x=\varphi'(p)},\qquad
+ y(p)=x(p)f(p)+\varphi(p).
+\]
+На участках с $dx/dp\ne0$ эта пара задаёт график $y(x)$.
+Действительно, выведенное уравнение обеспечивает $dy/dp=p\,dx/dp$,
+так что $dy/dx=p$. В исключённых точках продолжение проверяем отдельно.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag5\ \textbf{Комментарий к рукописи.}} На с.~4 лекции 6 случай постоянного наклона разобран в примере. Общая проверка вынесена до деления на $dp$, при котором теряются все такие прямые.
+\end{minipage}
+
+\stephead{Пример}{Уравнение Лагранжа}
+\begin{align*}
+ y&=2xy'-(y')^2=2xp-p^2,\\
+ p\,dx=dy&=2x\,dp+2p\,dx-2p\,dp,\\
+ px'_p+2x&=2p.
+\end{align*}
+Условие $c=2c$ даёт только $c=0$, значит, $y=0$. При $p\ne0$ имеем
+\[
+ x'_p+\frac2p x=2,\qquad \frac{dx}{x}=-\frac{2\,dp}{p}
+ \quad\text{для однородного уравнения}.
+\]
+Из $x=C/p^2$ вариацией постоянной получаем $x=C(p)/p^2$. Тогда
+\[
+ \frac{C'(p)}{p^2}-\frac{2C(p)}{p^3}+\frac{2C(p)}{p\cdot p^2}=2,
+ \qquad C'(p)=2p^2,\qquad C(p)=\frac23p^3+C.
+\]
+\[
+ \keyformula{\begin{cases}
+ x=\dfrac23p+\dfrac{C}{p^2},\\[4pt]
+ y=2\left(\dfrac23p+\dfrac{C}{p^2}\right)p-p^2=\dfrac{p^2}{3}+\dfrac{2C}{p}
+ \end{cases}}\qquad\text{или}\qquad y=0.
+\]
+Берём $p\ne0$, $dx/dp=2/3-2C/p^3\ne0$. При $C=0$ ветвь $y=3x^2/4$
+продолжается через $x=0$, что проверяется подстановкой.
+
+\newpage
+% PAGE 5
+\section{Уравнение Клеро}
+Если $f(p)\equiv p$, коэффициент при $dx/dp$ в уравнении Лагранжа
+тождественно равен нулю. Получаем \emph{уравнение Клеро}
+\[
+ \keyformula{y=xy'+\varphi(y')},\qquad y=xp+\varphi(p),\qquad p=y'.
+\]
+При любом фиксированном $p$ правая часть задаёт прямую наклона $p$.
+Чтобы выяснить, может ли наклон меняться, сравним дифференциал этой записи
+с $dy=p\,dx$. Для $\varphi\in C^1$ имеем
+\[
+ p\,dx=dy=p\,dx+x\,dp+\varphi'(p)\,dp,\qquad
+ (x+\varphi'(p))\,dp=0.
+\]
+
+\stephead{1}{Семейство прямых}
+При $dp=0$ имеем $p=C$. Для каждого $C$ из области определения $\varphi$
+производная полученной прямой равна $C$, поэтому общее решение имеет вид
+\[
+ \keyformula{y=Cx+\varphi(C)}.
+\]
+
+\stephead{2}{Огибающая}
+На участках, где $p$ служит параметром, должно выполняться $x+\varphi'(p)=0$.
+Подстановка в $y=xp+\varphi(p)$ даёт кандидата на особое решение
+\[
+ \keyformula{\begin{cases}
+ x=-\varphi'(p),\\
+ y=\varphi(p)-p\varphi'(p).
+ \end{cases}}
+\]
+Проверим, что параметр действительно равен производной.\textsuperscript{\textcolor{accent}{\dag6}}
+Пусть $\varphi\in C^2$ и $\varphi''(p)\ne0$. Тогда
+\[
+ \frac{dx}{dp}=-\varphi''(p)\ne0,\qquad
+ \frac{dy}{dp}=\varphi'(p)-\varphi'(p)-p\varphi''(p)=-p\varphi''(p),
+ \qquad \frac{dy}{dx}=p.
+\]
+Следовательно, кривая локально задаёт функцию $y(x)$, удовлетворяющую
+исходному уравнению. При $dx/dp=0$ это деление невозможно.
+Нужно отдельно выяснить, получается ли график решения.
+
+\begin{stripe}
+\textbf{Почему это огибающая?}
+Возьмём точку кривой с параметром $p_0$. Она лежит на прямой
+$y=p_0x+\varphi(p_0)$, и наклон кривой в этой точке тоже равен $p_0$.
+Значит, прямая семейства с $C=p_0$ касается кривой. Меняя $p_0$,
+получаем все точки касания.
+\end{stripe}
+Через каждую такую точку проходят два различных решения с одинаковой
+производной. Одно из них --- касательная, другое --- сама огибающая.
+Они различны, поскольку вдоль огибающей наклон меняется.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag6\ \textbf{Комментарий к рукописи.}} На с.~5 касание показано для параболы. Здесь дана проверка в общем случае. Условие $\varphi''\ne0$ достаточно для регулярности параметризации. Если $\varphi(p)=ap+b$, формулы дают только точку $(-a,b)$, которая сама по себе решением не является.
+\end{minipage}
+
+\newpage
+\mathspacing{4pt}
+\subsection{Пример. Семейство прямых и парабола}
+\[
+ y=xy'+(y')^2,\qquad dy=x\,dp+p\,dx+2p\,dp,\qquad (x+2p)\,dp=0.
+\]
+$1)$ Если $dp=0$, то $p=C$ и $y=Cx+C^2$.
+
+$2)$ Если $x=-2p$, то
+\[
+ \begin{cases}
+ x=-2p,\\
+ y=xp+p^2
+ \end{cases}
+ \quad\Longrightarrow\quad
+ p=-\frac12 x,\qquad y=x\left(-\frac12\right)x+\frac14 x^2=-\frac14 x^2.
+\]
+\noindent\begin{minipage}{.43\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,scale=.78]
+\draw[->] (-3.75,0)--(3.82,0) node[right]{$x$};
+\draw[->] (0,-3.39)--(0,2.1) node[left]{$y$};
+\draw[ink,thick,domain=-3.48:3.48,samples=60] plot (\x,{-.25*\x*\x});
+\draw[accent,thick] (-3.7,-3.12)--(.15,1.885) (-.75,1.75)--(3.72,-2.72);
+\draw (2,-.08)--(2,.08) node[above]{$x_0$};
+\fill (2,-1) circle(1.7pt) (-2.6,-1.69) circle(1.7pt);
+\node[fill=white,inner sep=1pt] at (-.1,-1.48) {$y=-\frac14 x^2$};
+\node[accent,fill=white,inner sep=1pt] at (.7,-2.78) {$y=Cx+C^2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}
+\textcolor{accent}{\textbf{Касательная.}} Запишем $y-y_0=y'_0(x-x_0)$.
+\[
+ y=-\frac{x^2}{4},\qquad y'=-\frac{x}{2},\qquad y'_0=-\frac{x_0}{2}.
+\]
+\begin{align*}
+ y+\frac{x_0^2}{4}&=-\frac{x_0}{2}(x-x_0),\\
+ y&=-\frac{x_0}{2}x+\frac{x_0^2}{2}-\frac{x_0^2}{4}\\
+ &=-\frac{x_0}{2}x+\left(-\frac{x_0}{2}\right)^2.
+\end{align*}
+Полагая $-\dfrac{x_0}{2}=C$, получим $y=Cx+C^2$.
+\end{minipage}
+
+В точке касания нарушается единственность решения задачи Коши.
+\subsection{Особые решения и их проверка}
+\begin{stripe}\begin{definition}
+Решение называют \emph{особым}, если через каждую его точку проходит другое локальное
+решение с тем же наклоном, не совпадающее с данным ни в какой окрестности
+этой точки.\textsuperscript{\textcolor{accent}{\dag7}}
+\end{definition}\end{stripe}
+Пусть $\Phi(x,y,p)=0$, $p=y'$, $\Phi\in C^1$. При $\Phi_p\ne0$ локально получаем
+ветвь $p=f(x,y)$. Здесь $f_y=-\Phi_y/\Phi_p$ ограничена, так как $|\Phi_y|\le M$
+и $|\Phi_p|$ отделён от нуля в малой окрестности. На этой ветви решение единственно.
+Поэтому для поиска особых решений исключаем $p$ из системы
+\[
+ \keyformula{\Phi(x,y,p)=0,\qquad \Phi_p(x,y,p)=0}.
+\]
+Полученные \emph{$p$-дискриминантные кривые} $\varphi(x,y)=0$ проверяем подстановкой
+$y(x)$ и $y'(x)$ в исходное уравнение. Затем в каждой точке проверяем наличие
+другого решения с тем же наклоном.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag7\ \textbf{Комментарий к рукописи.}} Уточнён смысл неединственности в определении на с.~5.
+Одного пересечения при разных наклонах недостаточно. Разным простым корням по $p$ отвечают разные ветви.
+\end{minipage}
+
+% PAGE 6
+\stephead{Проверка}{Дискриминантная кривая для семейства прямых}
+\[
+ \begin{cases}
+ y-xp-p^2=0,\\
+ -x-2p=0
+ \end{cases}
+ \quad\Longrightarrow\quad p=-\frac{x}{2},\qquad
+ y=-\frac{x^2}{2}+\frac{x^2}{4}=-\frac{x^2}{4}.\text{\textsuperscript{\textcolor{accent}{\dag8}}}
+\]
+Подстановка даёт тождество $-x^2/4=x(-x/2)+x^2/4$. В каждой точке параболы
+с абсциссой $x_0$ её касается прямая $y=Cx+C^2$ при $C=-x_0/2$.
+Значит, $y=-x^2/4$ --- \textbf{особое решение}.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag8\ \textbf{Комментарий к рукописи.}}
+В промежуточной строке на с.~6 после сложения записано $-x^2/2$. В следующей строке и при проверке стоит верный результат $-x^2/4$.
+\end{minipage}
+
+\newpage
+\mathspacing{4pt}
+\subsection{Пример. Семейство окружностей}
+\[
+ \keyformula{y^2\bigl(1+(y')^2\bigr)=1}.
+\]
+Из уравнения следует $0<|y|\le1$. Выразим производную
+\[
+ 1+(y')^2=\frac1{y^2},\qquad
+ (y')^2=\frac1{y^2}-1=\frac{1-y^2}{y^2},\qquad
+ y'=\pm\frac{\sqrt{1-y^2}}{y}.
+\]
+При $0<|y|<1$ разделим переменные и проинтегрируем
+\[
+ \frac{y\,dy}{\sqrt{1-y^2}}=\pm dx,\qquad
+ -\sqrt{1-y^2}=\pm x+C,\qquad
+ 1-y^2=(x+C)^2.
+\]
+Переобозначив постоянную после возведения в квадрат, получаем семейство окружностей
+\[
+ \keyformula{(x+C)^2+y^2=1}.
+\]
+Графиками решений служат верхние и нижние полуокружности $y=\pm\sqrt{1-(x+C)^2}$
+при $|x+C|<1$. Концы исключены, так как там $y=0$. Вершины $(-C,\pm1)$ входят в графики. Из $y'=-(x+C)/y$ видно, что в них $y'=0$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.04]
+\draw[->] (-3.66,0)--(4.5,0) node[right]{$x$};
+\draw[->] (0,-1.95)--(0,2.02) node[left]{$y$};
+\foreach \c in {-2,.55,2.1}{
+ \draw[ink,thick] (\c,0) circle(1);
+ \fill[ink] (\c,0) circle(1.5pt);}
+\draw[accent,thick] (-3.48,1)--(3.87,1) node[right]{$y=1$};
+\draw[accent,thick] (-3.48,-1)--(3.87,-1) node[right]{$y=-1$};
+\end{tikzpicture}
+\end{center}
+\stephead{Особые решения}{Дискриминантные кривые}
+Вернёмся к значениям $y=\pm1$, исключённым при делении на $\sqrt{1-y^2}$.
+\[
+ \begin{cases}
+ y^2(1+p^2)=1,\\
+ 2py^2=0.
+ \end{cases}
+\]
+При $p=0$ из первого уравнения получаем $y^2=1$. Случай $y=0$
+исходному уравнению не удовлетворяет.\textsuperscript{\textcolor{accent}{\dag9}}
+\[
+ \keyformula{y=\pm1}\qquad\text{--- особые решения.}
+\]
+У обеих прямых $y'=0$ и $y^2(1+(y')^2)=1$. В каждой точке $(x_0,\pm1)$
+полуокружность касается прямой при $C=-x_0$, поэтому решение не единственно.
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize\textcolor{accent}{\rule{.20\linewidth}{.45pt}}\par
+\noindent\textcolor{accent}{\dag9\ \textbf{Комментарий к рукописи.}}
+На с.~6 прямая $y=0$ названа дискриминантной кривой. Она удовлетворяет только второму уравнению системы. В первом при $y=0$ получается $0=1$, поэтому эту прямую исключаем.
+\end{minipage}
+
+\stephead{Повторение}{Выбор метода}
+\begin{enumerate}
+\item Если $p=\psi_i(x,y)$, решаем уравнение для каждой допустимой ветви.
+\item Если выражается $y$ или $x$, проверяем $p=c$, затем из $dy=p\,dx$ находим $x(p)$ или $y(p)$.
+\item При $f(p)\not\equiv p$ решаем линейное уравнение для $x(p)$, при $f(p)\equiv p$ ищем прямые и огибающую.
+\item Подстановкой проверяем случаи, исключённые при делении, и кривые из $\Phi=\Phi_p=0$.
+\end{enumerate}
+\end{document}
